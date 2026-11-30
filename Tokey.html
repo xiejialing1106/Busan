@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027 日本東京＆河口湖箱根｜5天4夜 富士自駕庭園慢旅</title>
+  <title>2027 日本東京＆河口湖箱根｜5天4夜 富士自駕慢旅</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans TC & Noto Sans JP -->
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- 清爽日系純色視覺系統（嚴格不使用任何 CSS 漸層） -->
+  <!-- 清爽日系純色視覺系統（嚴禁任何 CSS 漸層） -->
   <script>
     tailwind.config = {
       theme: {
@@ -27,23 +27,22 @@
             },
             fuji: {
               blue: '#2B5B84',    // 富士山藍（主點綴色：頁首飾條、選中按鈕、Day膠囊、進度條）
-              hover: '#1E4363',   // 富士山藍懸停
-              deep: '#1E3A5F',    // 深靛藍（主要標題）
+              hover: '#1F4463',   // 富士山藍懸停
               tint: '#EBF1F6',    // 柔和淺藍底塊（未選中膠囊、標籤底色）
             },
             torii: {
               accent: '#B84A39',  // 鳥居赤陶紅（導航與MapCode高對比按鈕）
-              hover: '#9C3D2E',   // 鳥居赤陶紅懸停
+              hover: '#9B3D2E',   // 鳥居赤陶紅懸停
               tint: '#FBECE9',    // 柔和赤陶底
             },
-            slateInk: {
-              main: '#2C353F',    // 深石板灰（內文主色）
-              sub: '#5E6C7B',     // 中灰藍（次要說明）
+            ink: {
+              main: '#1E293B',    // 高對比主文字色
+              sub: '#475569',     // 次要說明文字色
             },
-            warmTip: {
-              bg: '#FDF5E8',      // 暖杏底（公休日與貼心提醒區塊）
+            alertBox: {
+              bg: '#FDF5E8',      // 暖杏底（提醒與貼心備註區塊）
+              border: '#E6D3B3',  // 暖杏邊框
               text: '#8C5319',    // 深琥珀字
-              border: '#E8D2B0',  // 暖杏邊框
             }
           }
         }
@@ -59,7 +58,7 @@
       transition: font-size 0.2s ease;
     }
 
-    /* 大字體 A+ 模式：等比放大全站字級與增加行高，方便家人手機閱讀 */
+    /* 大字體 A+ 模式：等比放大全站字級與增加行高，方便手機閱讀 */
     html.large-font {
       font-size: 19px;
       line-height: 1.8;
@@ -78,7 +77,7 @@
 
     body {
       background-color: #F5F7FA;
-      color: #2C353F;
+      color: #1E293B;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
@@ -102,7 +101,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-fuji-tint selection:text-fuji-deep">
+<body class="min-h-screen flex flex-col antialiased selection:bg-fuji-tint selection:text-ink-main">
 
   <!-- ==================== 頂部固定導覽列（頁首 4px 富士山藍細飾條＋純白底） ==================== -->
   <header class="sticky top-0 z-40 bg-white border-t-4 border-t-fuji-blue border-b border-b-mist-border">
@@ -110,8 +109,8 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="text-xl flex-shrink-0" aria-hidden="true">🗻</span>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-lg font-black text-fuji-deep tracking-tight truncate">2027 日本東京＆河口湖箱根｜5天4夜</h1>
-          <p class="text-xs text-slateInk-sub font-medium hidden sm:block truncate">富士自駕庭園慢旅・淺草今半壽喜燒・零生魚片多元熟食</p>
+          <h1 class="text-sm sm:text-lg font-black text-ink-main tracking-tight truncate">2027 日本東京＆河口湖箱根｜5天4夜</h1>
+          <p class="text-xs text-ink-sub font-medium hidden sm:block truncate">河口湖連住3晚・富士五湖＆箱根自駕慢旅・零生魚片熟食</p>
         </div>
       </div>
 
@@ -122,7 +121,7 @@
           標準字
         </button>
         <button id="btnFontLarge" type="button" onclick="setFontSize('large')"
-          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-slateInk-sub hover:text-fuji-deep hover:bg-white">
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white">
           大字體 A+
         </button>
       </div>
@@ -132,24 +131,24 @@
   <!-- ==================== 日系純白主視覺卡片 ==================== -->
   <section class="bg-white border-b border-mist-border">
     <div class="max-w-5xl mx-auto px-4 py-7 sm:py-10">
-      <div class="inline-flex flex-wrap items-center gap-2 bg-fuji-tint text-fuji-deep border border-mist-border px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
-        <span>🗻 Day 1 & Day 5 彈性留白</span>
+      <div class="inline-flex flex-wrap items-center gap-2 bg-fuji-tint text-fuji-blue border border-mist-border px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
+        <span>🏨 東京1晚 ＋ 河口湖連住3晚</span>
         <span class="opacity-40">|</span>
-        <span>Day 2–4 東京庭園＆富士箱根48H自駕</span>
+        <span>Day 2–5 富士箱根72H自駕慢旅</span>
       </div>
 
-      <h2 class="text-2xl sm:text-4xl font-black text-fuji-deep leading-tight tracking-tight mb-3">
-        2027 日本東京＆河口湖箱根<br class="sm:hidden"> 5天4夜 富士自駕庭園慢旅
+      <h2 class="text-2xl sm:text-4xl font-black text-ink-main leading-tight tracking-tight mb-3">
+        2027 日本東京＆河口湖箱根<br class="sm:hidden"> 5天4夜 富士自駕慢旅
       </h2>
-      <p class="text-slateInk-sub text-sm sm:text-base max-w-2xl leading-relaxed mb-5">
-        配合尚未確定的航班時間，將核心行程精華集中於 Day 2～Day 4、頭尾兩天完全彈性留白；精簡寺院神社（東京僅留淺草寺、富士與箱根精選新倉富士淺間與箱根神社）、極簡購物，並享用淺草今半壽喜燒與河口湖箱根全熟食料理。
+      <p class="text-ink-sub text-sm sm:text-base max-w-2xl leading-relaxed mb-5">
+        主打河口湖周邊深度慢遊！第 1 晚住東京市區、第 2～4 晚直接「連住河口湖 3 晚」免天天拖行李換飯店，自駕暢遊富士五湖與箱根，最後一天退房回東京還車搭機；全程精選熟食美食、全面避開生魚片。
       </p>
 
       <div class="flex flex-wrap gap-2">
-        <span class="bg-fuji-tint text-fuji-deep border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">💰 旅費即時人數試算</span>
-        <span class="bg-fuji-tint text-fuji-deep border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🖼️ 實景照片大圖燈箱</span>
+        <span class="bg-fuji-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">💰 旅費即時人數試算</span>
+        <span class="bg-fuji-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🖼️ 實景照片大圖燈箱</span>
         <span class="bg-torii-tint text-torii-accent border border-torii-accent/20 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🚗 內建車機 TEL／MapCode</span>
-        <span class="bg-fuji-tint text-fuji-deep border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🥩 零生魚片全熟食＆日文卡</span>
+        <span class="bg-fuji-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🍲 零生魚片全熟食＆日文卡</span>
       </div>
     </div>
   </section>
@@ -164,12 +163,12 @@
           <span class="text-center leading-tight">每日行程＆旅費試算</span>
         </button>
         <button type="button" onclick="switchMainTab('food')" id="tab-food"
-          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
           <span class="text-lg" aria-hidden="true">🍲</span>
           <span class="text-center leading-tight">多元熟食＆日文求助卡</span>
         </button>
         <button type="button" onclick="switchMainTab('prep')" id="tab-prep"
-          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
           <span class="text-lg" aria-hidden="true">🧳</span>
           <span class="text-center leading-tight">12項清單＆四大攻略</span>
         </button>
@@ -188,41 +187,41 @@
         <div class="bg-fuji-tint border-b border-mist-border p-5 sm:p-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-1.5 bg-white border border-mist-border text-fuji-deep px-3 py-1 rounded-full text-xs font-black">
+              <div class="inline-flex items-center gap-1.5 bg-white border border-mist-border text-ink-main px-3 py-1 rounded-full text-xs font-black">
                 <span>💰 5天4夜預估旅費總覽</span>
                 <span class="text-mist-border">|</span>
                 <span id="budgetModeBadge" class="text-fuji-blue">每人 (1人)</span>
               </div>
-              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-fuji-deep" id="budgetTotalRange">
-                NT$35,000 ～ NT$49,000 / 人
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-ink-main" id="budgetTotalRange">
+                NT$38,000 ～ NT$53,000 / 人
               </h3>
-              <p class="text-sm sm:text-base text-slateInk-sub font-bold" id="budgetSuggested">
-                ✨ 建議抓 <span class="text-fuji-deep underline decoration-fuji-blue decoration-2 underline-offset-4">NT$41,000 / 人</span>（含河口湖溫泉一泊二食、48H自駕分攤與淺草今半壽喜燒）
+              <p class="text-sm sm:text-base text-ink-sub font-bold" id="budgetSuggested">
+                ✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-fuji-blue decoration-2 underline-offset-4">NT$44,000 / 人</span>（含 1 晚東京＋3 晚河口湖溫泉住宿與 4 天 3 夜自駕分攤）
               </p>
             </div>
 
             <!-- 5 顆人數即時試算切換按鈕 -->
             <div class="bg-white border border-mist-border rounded-2xl p-2.5 flex flex-col gap-2 flex-shrink-0">
-              <span class="text-xs font-bold text-slateInk-sub px-1">👥 點選即時試算同行總花費與車型：</span>
+              <span class="text-xs font-bold text-ink-sub px-1">👥 點選即時試算同行總花費與車型：</span>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5" role="group" aria-label="旅費人數試算切換">
                 <button type="button" onclick="setBudgetPeople(1)" data-people="1"
                   class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-blue text-white">
                   每人 (1人)
                 </button>
                 <button type="button" onclick="setBudgetPeople(2)" data-people="2"
-                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
                   2人同行
                 </button>
                 <button type="button" onclick="setBudgetPeople(4)" data-people="4"
-                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
                   4人同行
                 </button>
                 <button type="button" onclick="setBudgetPeople(5)" data-people="5"
-                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
                   5人同行
                 </button>
                 <button type="button" onclick="setBudgetPeople(6)" data-people="6"
-                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60">
+                  class="budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60">
                   6人同行
                 </button>
               </div>
@@ -234,9 +233,37 @@
         <div class="p-5 sm:p-6 bg-white space-y-4">
           <div id="budgetItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-          <div class="bg-warmTip-bg border border-warmTip-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-warmTip-text font-medium leading-relaxed flex items-start gap-2">
+          <div class="bg-alertBox-bg border border-alertBox-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-alertBox-text font-medium leading-relaxed flex items-start gap-2">
             <span class="text-base flex-shrink-0">🚐</span>
             <p id="budgetVehicleNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🏨 住宿配置重點橫幅（東京1晚＋河口湖連住3晚） -->
+      <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl" aria-hidden="true">🏨</span>
+          <h3 class="text-lg sm:text-xl font-black text-ink-main">4 晚住宿黃金配置（免天天收行李換飯店）</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-mist-bg border border-mist-border rounded-2xl p-4 space-y-1.5">
+            <div class="inline-block bg-fuji-tint text-fuji-blue border border-mist-border px-2.5 py-0.5 rounded-lg text-xs font-black">
+              第 1 晚｜東京市區住宿（住 1 晚）
+            </div>
+            <h4 class="font-black text-ink-main text-base">東京市區飯店（新宿西側 / 上野 / 東京車站周邊）</h4>
+            <p class="text-xs sm:text-sm text-ink-sub leading-relaxed">
+              下飛機進市區住 1 晚輕鬆休息，選在新宿西側或交通大站周邊，隔天早上步行即可取車直上中央自動車道往富士山，最省時間。
+            </p>
+          </div>
+          <div class="bg-mist-bg border border-mist-border rounded-2xl p-4 space-y-1.5">
+            <div class="inline-block bg-fuji-blue text-white px-2.5 py-0.5 rounded-lg text-xs font-black">
+              第 2～4 晚｜河口湖溫泉／景觀飯店「連住 3 晚」
+            </div>
+            <h4 class="font-black text-ink-main text-base">河口湖湖畔溫泉旅館／景觀飯店（連住 3 晚免換宿）</h4>
+            <p class="text-xs sm:text-sm text-ink-sub leading-relaxed">
+              免天天收行李換飯店！以河口湖為基地自駕暢遊富士五湖與箱根（開車往箱根僅約 1–1.5 小時），每晚回同一間旅館泡溫泉看富士山最惬意。
+            </p>
           </div>
         </div>
       </div>
@@ -244,36 +271,36 @@
       <!-- 每日行程篩選列與內容 -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-xl sm:text-2xl font-black text-fuji-deep flex items-center gap-2">
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
             <span>🗓️</span> 5天4夜 慢旅行程總覽
           </h3>
-          <span class="text-xs sm:text-sm font-bold text-slateInk-sub">💡 點擊景點照片可開啟大圖燈箱與車機導航卡</span>
+          <span class="text-xs sm:text-sm font-bold text-ink-sub">💡 點擊景點照片可開啟大圖燈箱與車機導航卡</span>
         </div>
 
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="篩選每日行程">
           <button type="button" onclick="filterDay('all')" data-day="all"
             class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-fuji-blue text-white">
-            全部 5 天
+            全部 (5天)
           </button>
           <button type="button" onclick="filterDay(1)" data-day="1"
-            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            Day 1 抵達彈性日
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            Day 1 抵東京住1晚
           </button>
           <button type="button" onclick="filterDay(2)" data-day="2"
-            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            Day 2 濱離宮×今半×淺草晴空塔
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            Day 2 河口湖第1晚
           </button>
           <button type="button" onclick="filterDay(3)" data-day="3"
-            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            Day 3 自駕河口湖巡禮
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            Day 3 富士五湖連住
           </button>
           <button type="button" onclick="filterDay(4)" data-day="4"
-            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            Day 4 箱根鳥居×海賊船×大涌谷
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            Day 4 箱根一日自駕
           </button>
           <button type="button" onclick="filterDay(5)" data-day="5"
-            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            Day 5 返程彈性日
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            Day 5 返東京搭機
           </button>
         </div>
 
@@ -289,10 +316,10 @@
       <!-- 五大熟食美食分類 -->
       <div class="space-y-5">
         <div>
-          <h3 class="text-xl sm:text-2xl font-black text-fuji-deep flex items-center gap-2">
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
             <span>🍲</span> 多元熟食美食（全面避開生魚片與生食）
           </h3>
-          <p class="text-sm text-slateInk-sub mt-1">涵蓋淺草今半百年和牛壽喜燒、河口湖鄉土鍋物、箱根黑玉子與炭烤星鰻飯、晴空塔與銀座經典熟食、濱離宮茶屋與和菓子，每間皆附「🚗 導航 / MapCode 卡」。</p>
+          <p class="text-sm text-ink-sub mt-1">涵蓋甲州餺飥鍋物、百年和牛壽喜燒與燒肉、鰻魚飯與炸豬排、富士箱根特色熟食及拉麵定食，每間皆附「🚗 導航 / MapCode 卡」。</p>
         </div>
 
         <!-- 美食類別快速篩選 -->
@@ -301,25 +328,25 @@
             class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-fuji-blue text-white">
             全部 (5大類)
           </button>
-          <button type="button" onclick="filterFood('sukiyaki')" data-food="sukiyaki"
-            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            🥩 百年和牛壽喜燒
-          </button>
           <button type="button" onclick="filterFood('houtou')" data-food="houtou"
-            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            🍲 河口湖鄉土鍋物
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            🍲 甲州餺飥鍋物
           </button>
-          <button type="button" onclick="filterFood('hakone_unagi')" data-food="hakone_unagi"
-            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            🥚 箱根＆海味熟食
+          <button type="button" onclick="filterFood('sukiyaki_bbq')" data-food="sukiyaki_bbq"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            🥩 和牛壽喜燒＆燒肉
           </button>
-          <button type="button" onclick="filterFood('tokyo_classic')" data-food="tokyo_classic"
-            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            🍱 東京經典熟食名店
+          <button type="button" onclick="filterFood('unagi_katsu')" data-food="unagi_katsu"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            🍱 鰻魚飯＆炸豬排
           </button>
-          <button type="button" onclick="filterFood('chaya_wagashi')" data-food="chaya_wagashi"
-            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint">
-            🍵 日式茶屋與和菓子
+          <button type="button" onclick="filterFood('fuji_hakone_special')" data-food="fuji_hakone_special"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            🥚 富士箱根特色熟食
+          </button>
+          <button type="button" onclick="filterFood('ramen_teishoku')" data-food="ramen_teishoku"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint">
+            🍜 拉麵＆日式定食
           </button>
         </div>
 
@@ -327,13 +354,13 @@
         <div id="mustEatContainer" class="space-y-6"></div>
       </div>
 
-      <!-- 6 張全螢幕放大日文點餐＆自駕求助卡 -->
+      <!-- 6 張全螢幕放大日文溝通求助卡 -->
       <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm">
         <div class="flex items-start gap-3 mb-5">
           <span class="text-3xl flex-shrink-0" aria-hidden="true">🗣️</span>
           <div>
-            <h3 class="text-xl font-black text-fuji-deep">日文點餐＆自駕求助卡（點擊全螢幕放大給店員或加油站看）</h3>
-            <p class="text-sm text-slateInk-sub mt-1">收錄不吃生魚片、壽喜燒不沾生蛋／溫泉旅館換全熟食、不要芥末與七味粉、靠背椅子座位、常溫開水／熱茶及加油站普通汽油加滿專用語。</p>
+            <h3 class="text-xl font-black text-ink-main">日文溝通求助卡（點擊全螢幕放大給店員或加油站看）</h3>
+            <p class="text-sm text-ink-sub mt-1">收錄不吃生魚片與生食、壽喜燒／溫泉旅館全熟食不附生蛋、不加芥末與辛辣物、有靠背椅子座位、常溫水／熱茶及加油站普通汽油加滿專用語。</p>
           </div>
         </div>
         <div id="orderingCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -348,13 +375,13 @@
       <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-xl font-black text-fuji-deep flex items-center gap-2">
+            <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
               <span>✅</span> 12 項自駕＆慢旅打包清單
             </h3>
-            <p class="text-sm text-slateInk-sub mt-1">勾選狀態自動儲存於瀏覽器，出發前務必核對「台灣駕照正本＋駕照日文譯本＋護照（缺一不可）」！</p>
+            <p class="text-sm text-ink-sub mt-1">勾選狀態自動儲存於瀏覽器，出發前務必核對「台灣駕照正本＋駕照日文譯本＋護照（缺一不可）」！</p>
           </div>
           <button type="button" onclick="resetChecklist()"
-            class="self-start sm:self-center text-xs sm:text-sm font-bold text-fuji-deep hover:bg-mist-border/60 bg-fuji-tint px-4 py-2 rounded-xl border border-mist-border transition-colors">
+            class="self-start sm:self-center text-xs sm:text-sm font-bold text-ink-main hover:bg-mist-border/60 bg-fuji-tint px-4 py-2 rounded-xl border border-mist-border transition-colors">
             ↺ 重設勾選紀錄
           </button>
         </div>
@@ -362,7 +389,7 @@
         <!-- 富士山藍純色進度條 -->
         <div class="bg-mist-bg rounded-2xl p-4 mb-5 border border-mist-border">
           <div class="flex items-center justify-between text-sm font-bold mb-2">
-            <span class="text-slateInk-main">打包完成進度</span>
+            <span class="text-ink-main">打包完成進度</span>
             <span id="checklistProgressText" class="text-fuji-blue font-black">0 / 12 項 (0%)</span>
           </div>
           <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-mist-border">
@@ -377,10 +404,10 @@
       <!-- 四大可展開/收合的實用攻略 -->
       <div class="space-y-4">
         <div>
-          <h3 class="text-xl font-black text-fuji-deep flex items-center gap-2">
+          <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
             <span>📌</span> 四大實用攻略（點擊展開／收合）
           </h3>
-          <p class="text-sm text-slateInk-sub mt-1">涵蓋日本自駕取還車與加油、淺草今半排隊與旅館全熟食備註、河口湖箱根停車雨備及機場進出住宿建議。</p>
+          <p class="text-sm text-ink-sub mt-1">涵蓋日本自駕證件與 ETC 租車攻略、東京⇄河口湖⇄箱根塞車與停車避雷、河口湖連住 3 晚溫泉禮儀與熟食預約、羽田/成田機場進出交通時間對照。</p>
         </div>
 
         <div id="guidesAccordion" class="space-y-3"></div>
@@ -392,19 +419,19 @@
 
   <!-- ==================== 頁尾 ==================== -->
   <footer class="bg-white border-t border-mist-border mt-10 py-6 px-4 text-center">
-    <p class="text-sm font-bold text-fuji-deep">🗻 祝您與家人 2027 東京＆河口湖箱根自駕庭園慢旅平安順心、晴空見富士 🗻</p>
-    <p class="text-xs text-slateInk-sub mt-1">小撇步：手機開啟本網頁後可「加入主畫面」，開車前隨時點開「🚗 導航 / MapCode 卡」輸入車機 TEL 或 MapCode。</p>
+    <p class="text-sm font-bold text-ink-main">🗻 祝您與家人 2027 東京＆河口湖箱根自駕慢旅平安順心、晴空見富士 🗻</p>
+    <p class="text-xs text-ink-sub mt-1">小撇步：手機開啟本網頁後可「加入主畫面」，開車前隨時點開「🚗 導航 / MapCode 卡」輸入車機 TEL 或 MapCode。</p>
   </footer>
 
   <!-- ==================== 彈窗 1：實景照片大圖燈箱 Modal ==================== -->
-  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slateInk-main/85" onclick="closeModalOnBackdrop(event, 'photoModal')" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink-main/85" onclick="closeModalOnBackdrop(event, 'photoModal')" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
     <div class="modal-animate bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-mist-border flex flex-col max-h-[92vh]">
       <div class="bg-white border-b border-mist-border px-5 py-3.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h4 id="photoModalTitle" class="font-black text-fuji-deep text-base sm:text-lg truncate"></h4>
-          <p id="photoModalJp" class="font-jp text-xs font-bold text-slateInk-sub truncate"></p>
+          <h4 id="photoModalTitle" class="font-black text-ink-main text-base sm:text-lg truncate"></h4>
+          <p id="photoModalJp" class="font-jp text-xs font-bold text-ink-sub truncate"></p>
         </div>
-        <button type="button" onclick="closeModal('photoModal')" class="w-10 h-10 rounded-full bg-fuji-tint hover:bg-mist-border flex items-center justify-center font-black text-fuji-deep text-lg flex-shrink-0" aria-label="關閉大圖">
+        <button type="button" onclick="closeModal('photoModal')" class="w-10 h-10 rounded-full bg-fuji-tint hover:bg-mist-border flex items-center justify-center font-black text-ink-main text-lg flex-shrink-0" aria-label="關閉大圖">
           ✕
         </button>
       </div>
@@ -414,14 +441,14 @@
       </div>
 
       <div class="bg-white border-t border-mist-border px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p id="photoModalCaption" class="text-xs sm:text-sm text-slateInk-sub font-bold leading-relaxed"></p>
+        <p id="photoModalCaption" class="text-xs sm:text-sm text-ink-sub font-bold leading-relaxed"></p>
         <div class="flex items-center gap-2 flex-shrink-0">
           <button type="button" id="photoModalNavBtn"
             class="bg-torii-accent hover:bg-torii-hover text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5">
             <span>🚗</span> 導航 / MapCode 卡
           </button>
           <button type="button" onclick="closeModal('photoModal')"
-            class="bg-fuji-tint hover:bg-mist-border text-fuji-deep font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
+            class="bg-fuji-tint hover:bg-mist-border text-ink-main font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
             關閉
           </button>
         </div>
@@ -430,7 +457,7 @@
   </div>
 
   <!-- ==================== 彈窗 2：日本導航 / MapCode 卡 Modal (#B84A39 鳥居赤陶紅) ==================== -->
-  <div id="navModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateInk-main/75" onclick="closeModalOnBackdrop(event, 'navModal')" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
+  <div id="navModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/75" onclick="closeModalOnBackdrop(event, 'navModal')" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
     <div class="modal-animate bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 border-torii-accent">
       <div class="bg-torii-accent px-5 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2">
@@ -444,31 +471,31 @@
 
       <div class="p-5 sm:p-7 space-y-5">
         <div class="text-center space-y-2 pb-4 border-b border-dashed border-mist-border">
-          <span class="inline-block bg-fuji-tint text-fuji-deep border border-mist-border px-3 py-1 rounded-full text-xs font-bold">
+          <span class="inline-block bg-fuji-tint text-ink-main border border-mist-border px-3 py-1 rounded-full text-xs font-bold">
             日本車機導航：輸入「TEL 電話號碼」或「MapCode」最精準
           </span>
-          <p id="navJpName" class="font-jp text-2xl sm:text-3xl font-black text-fuji-deep leading-snug break-keep pt-1"></p>
-          <p id="navZhName" class="text-sm font-bold text-slateInk-sub"></p>
+          <p id="navJpName" class="font-jp text-2xl sm:text-3xl font-black text-ink-main leading-snug break-keep pt-1"></p>
+          <p id="navZhName" class="text-sm font-bold text-ink-sub"></p>
         </div>
 
         <!-- 電話號碼與 MapCode 雙欄可點擊複製卡片 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button type="button" onclick="copyNavField('tel')"
             class="bg-fuji-tint hover:bg-mist-border/70 border border-mist-border rounded-2xl p-3.5 text-center transition-colors">
-            <p class="text-xs font-bold text-slateInk-sub mb-1">📞 車機電話號碼 (點擊複製)</p>
-            <p id="navTel" class="font-mono text-lg sm:text-xl font-black text-fuji-deep tracking-wide"></p>
+            <p class="text-xs font-bold text-ink-sub mb-1">📞 車機電話號碼 (點擊複製)</p>
+            <p id="navTel" class="font-mono text-lg sm:text-xl font-black text-fuji-blue tracking-wide"></p>
           </button>
           <button type="button" onclick="copyNavField('mapcode')"
             class="bg-fuji-tint hover:bg-mist-border/70 border border-mist-border rounded-2xl p-3.5 text-center transition-colors">
-            <p class="text-xs font-bold text-slateInk-sub mb-1">📍 參考 MapCode (點擊複製)</p>
-            <p id="navMapCode" class="font-mono text-lg sm:text-xl font-black text-fuji-deep tracking-wide"></p>
+            <p class="text-xs font-bold text-ink-sub mb-1">📍 參考 MapCode (點擊複製)</p>
+            <p id="navMapCode" class="font-mono text-lg sm:text-xl font-black text-fuji-blue tracking-wide"></p>
           </button>
         </div>
 
         <!-- 日文完整地址與自駕停車提醒 -->
-        <div class="bg-mist-bg border border-mist-border rounded-2xl p-4 text-sm text-slateInk-main space-y-1.5">
-          <p class="font-jp"><span class="font-black text-fuji-deep">🏠 日文地址：</span><span id="navJpAddress"></span></p>
-          <p id="navNoteWrap" class="hidden"><span class="font-black text-warmTip-text">💡 自駕停車提醒：</span><span id="navNote" class="text-slateInk-sub"></span></p>
+        <div class="bg-mist-bg border border-mist-border rounded-2xl p-4 text-sm text-ink-main space-y-1.5">
+          <p class="font-jp"><span class="font-black text-ink-main">🏠 日文地址：</span><span id="navJpAddress"></span></p>
+          <p id="navNoteWrap" class="hidden"><span class="font-black text-alertBox-text">💡 自駕停車提醒：</span><span id="navNote" class="text-ink-sub"></span></p>
         </div>
 
         <!-- 一鍵複製按鈕＋Google 地圖開啟連結 -->
@@ -484,13 +511,13 @@
         </div>
 
         <a id="navGoogleMapsLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
-          class="w-full bg-white hover:bg-fuji-tint text-fuji-deep font-black py-3.5 px-4 rounded-2xl text-sm transition-colors border-2 border-fuji-blue flex items-center justify-center gap-2">
+          class="w-full bg-white hover:bg-fuji-tint text-fuji-blue font-black py-3.5 px-4 rounded-2xl text-sm transition-colors border-2 border-fuji-blue flex items-center justify-center gap-2">
           <span>🗺️</span>
           <span>在 Google 地圖開啟</span>
         </a>
 
         <button type="button" onclick="closeModal('navModal')"
-          class="w-full bg-mist-bg hover:bg-mist-border/70 text-slateInk-main font-bold py-3 rounded-2xl text-sm transition-colors border border-mist-border">
+          class="w-full bg-mist-bg hover:bg-mist-border/70 text-ink-main font-bold py-3 rounded-2xl text-sm transition-colors border border-mist-border">
           關閉視窗
         </button>
       </div>
@@ -498,14 +525,14 @@
   </div>
 
   <!-- ==================== 彈窗 3：全螢幕高對比日文求助卡 Modal ==================== -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateInk-main/80" onclick="closeModalOnBackdrop(event, 'orderModal')" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/80" onclick="closeModalOnBackdrop(event, 'orderModal')" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-animate bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border-2 border-mist-border">
-      <div class="bg-fuji-tint border-b border-mist-border border-t-4 border-t-fuji-blue px-5 py-4 flex items-center justify-between text-fuji-deep">
+      <div class="bg-fuji-tint border-b border-mist-border border-t-4 border-t-fuji-blue px-5 py-4 flex items-center justify-between text-ink-main">
         <div class="flex items-center gap-2">
           <span class="text-2xl">🗣️</span>
           <span id="orderModalTitle" class="font-black text-base sm:text-lg">日文溝通求助卡（直接全螢幕出示給店員／加油站人員）</span>
         </div>
-        <button type="button" onclick="closeModal('orderModal')" class="w-10 h-10 rounded-full bg-white border border-mist-border hover:bg-mist-border/50 flex items-center justify-center font-black text-fuji-deep text-lg" aria-label="關閉">
+        <button type="button" onclick="closeModal('orderModal')" class="w-10 h-10 rounded-full bg-white border border-mist-border hover:bg-mist-border/50 flex items-center justify-center font-black text-ink-main text-lg" aria-label="關閉">
           ✕
         </button>
       </div>
@@ -513,12 +540,12 @@
       <div class="p-6 sm:p-9 text-center space-y-5 bg-white">
         <div id="orderEmoji" class="text-5xl sm:text-6xl"></div>
         <div class="py-5 border-y border-dashed border-mist-border space-y-3">
-          <p id="orderJpText" style="font-size: clamp(1.6rem, 4vw, 2.5rem);" class="font-jp font-black text-fuji-deep leading-snug break-keep"></p>
-          <p id="orderRomaji" class="text-xs sm:text-sm font-medium text-slateInk-sub"></p>
+          <p id="orderJpText" style="font-size: clamp(1.6rem, 4vw, 2.5rem);" class="font-jp font-black text-ink-main leading-snug break-keep"></p>
+          <p id="orderRomaji" class="text-xs sm:text-sm font-medium text-ink-sub"></p>
         </div>
         <div class="bg-fuji-tint border border-mist-border rounded-2xl p-4">
-          <p id="orderZhText" class="text-lg sm:text-xl font-black text-fuji-deep"></p>
-          <p id="orderSubText" class="text-sm text-slateInk-sub mt-1"></p>
+          <p id="orderZhText" class="text-lg sm:text-xl font-black text-ink-main"></p>
+          <p id="orderSubText" class="text-sm text-ink-sub mt-1"></p>
         </div>
         <button type="button" onclick="closeModal('orderModal')"
           class="w-full bg-torii-accent hover:bg-torii-hover text-white font-bold py-4 rounded-2xl text-base transition-colors">
@@ -529,14 +556,14 @@
   </div>
 
   <!-- 輕量提示 Toast（無 alert） -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-slateInk-main text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[92vw] text-center">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink-main text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[92vw] text-center">
     <span>✅</span>
     <span id="toastMsg">已複製到剪貼簿</span>
   </div>
 
   <script>
     /* ============================================================
-       1. 5天4夜預估旅費基準資料（單人 NT$35,000 ～ NT$49,000，建議抓 NT$41,000 / 人）
+       1. 5天4夜預估旅費基準資料（單人 NT$38,000 ～ NT$53,000，建議抓 NT$44,000 / 人）
        ============================================================ */
     const budgetItemsData = [
       {
@@ -551,61 +578,61 @@
       {
         id: "hotel",
         icon: "🏨",
-        title: "② 4晚住宿（東京市區3晚＋河口湖溫泉旅館1晚含一泊二食）",
+        title: "② 住宿 4 晚（東京市區 1 晚＋河口湖溫泉飯店連住 3 晚）",
         type: "perPerson",
-        min: 12500,
-        max: 17500,
-        note: "約 NT$12,500～17,500 / 人（雙人房分攤，含河口湖溫泉旅館全熟食會席一泊二食）"
+        min: 14500,
+        max: 20500,
+        note: "約 NT$14,500～20,500 / 人（雙人房分攤，河口湖連住 3 晚含早晚餐溫泉一泊二食）"
       },
       {
         id: "car",
         icon: "🚗",
-        title: "③ 48小時日本租車＋ETC過路費＋油資（依人數分攤）",
+        title: "③ 4 天 3 夜（72H）自駕租車＋ETC 過路費＋油資",
         type: "perCar",
-        singleBaselineMin: 1800,
-        singleBaselineMax: 2500,
-        carMin: 9500,
-        carMax: 13000,
-        note: "總車資約 NT$9,500～13,000 / 車（含48H租車、NOC全險、中央道/箱根ETC與油資，依同行人數分攤）"
+        singleBaselineMin: 2500,
+        singleBaselineMax: 3500,
+        carMin: 12500,
+        carMax: 17000,
+        note: "總車資約 NT$12,500～17,000 / 車（72H租車含NOC全險、中央道/箱根ETC與油資，依同行人數分攤）"
       },
       {
         id: "food",
-        icon: "🥩",
-        title: "④ 餐飲美食（含淺草今半和牛壽喜燒、甲州餺飥麵、熟食定食等）",
+        icon: "🍲",
+        title: "④ 每日多元熟食餐飲（甲州餺飥麵、淺草今半壽喜燒、熟食定食等）",
         type: "perPerson",
         min: 6500,
         max: 9000,
-        note: "約 NT$6,500～9,000 / 人（含淺草今半午間御膳、河口湖餺飥麵、茶屋抹茶與東京熟食餐）"
+        note: "約 NT$6,500～9,000 / 人（涵蓋午餐、茶屋抹茶、黑玉子與東京熟食餐，全面避開生食）"
       },
       {
         id: "tickets",
         icon: "🎫",
-        title: "⑤ 景點門票＆船票纜車（晴空塔、濱離宮、海賊船特別船室、纜車等）",
+        title: "⑤ 景點門票與海賊船纜車（海賊船頭等艙、纜車、晴空塔、濱離宮等）",
         type: "perPerson",
-        min: 2200,
+        min: 2500,
         max: 3000,
-        note: "約 NT$2,200～3,000 / 人（含晴空塔天望甲板、濱離宮、海賊船頭等艙、空中纜車與市區地鐵）"
+        note: "約 NT$2,500～3,000 / 人（含蘆之湖海賊船特別船室、大涌谷纜車、西湖合掌村與地鐵交通）"
       },
       {
         id: "misc",
         icon: "📶",
-        title: "⑥ 網卡、旅平險與雜支",
+        title: "⑥ 網卡保險雜支（5日日本高速 eSIM、旅平險、停車場費）",
         type: "perPerson",
         min: 1000,
         max: 1500,
-        note: "約 NT$1,000～1,500 / 人（5日日本高速 eSIM 網卡、海外旅遊平安險與神社香油錢）"
+        note: "約 NT$1,000～1,500 / 人（日本 5 日高速不降速網卡、旅平險與神社參拜香油錢）"
       }
     ];
 
     const vehicleRecommendations = {
-      1: "【車型＆行李箱配置參考（1人基準以4～5人分攤車資試算）】4人同行建議租用 7 人座休旅車（如 Toyota Noah / Voxy / Sienta），第三排收折可輕鬆放進 4 件 24–26 吋行李箱！",
-      2: "【2人同行車型建議】推薦租用緊湊型房車或小型 SUV（如 Toyota Yaris Cross / Corolla Touring / Honda Fit），車身靈巧好停箱根與河口湖停車場，後座放倒可輕鬆容納 2 件 26–28 吋大行李箱。",
-      4: "【4人同行車型建議】強烈建議租用 7 人座休旅車（如 Toyota Noah / Voxy / Nissan Serena），將第三排座椅收折後，全車 4 人乘坐寬敞不擁擠，且能穩妥平放 4 件 24–26 吋行李箱！",
-      5: "【5人同行車型建議】務必預訂 7～8 人座 MPV（如 Toyota Noah / Voxy / Nissan Serena），將第三排座椅收折一半，建議搭配 3 件 24 吋中箱＋2 件登機箱或軟殼行李袋，空間最餘裕。",
-      6: "【6人同行車型建議】建議預訂大型 8 人座 MPV（如 Toyota Alphard / Noah 8人座 / Serena），6 人滿載時行李空間有限，建議每人攜帶 24 吋以下軟殼行李箱或登機箱，並將部分大行李寄放東京飯店（第 4 晚回原飯店入住最省空間）。"
+      1: "【車型＆行李箱配置參考（1人基準以4～5人分攤72H車資試算）】4～5 人同行建議租用 7～8 人座 Minivan 休旅車（如 Toyota Noah / Voxy / Nissan Serena），第三排收折後可輕鬆平放 4 件 24–26 吋行李箱！",
+      2: "【2人同行車型建議】推薦租用緊湊型 SUV 或旅行車（如 Toyota Yaris Cross / Corolla Touring / Honda Fit），車身靈巧好停箱根與河口湖停車場，後廂可輕鬆放進 2 件 26–28 吋大行李箱。",
+      4: "【4人同行車型建議】強烈建議租用 7～8 人座 Minivan 休旅車（如 Toyota Noah / Voxy / Nissan Serena），將第三排座椅收折後，全車 4 人乘坐寬敞不擁擠，且能穩妥平放 4 件 24–26 吋行李箱！",
+      5: "【5人同行車型建議】務必預訂 7～8 人座 Minivan（如 Toyota Noah / Voxy / Nissan Serena），將第三排座椅收折一半，建議搭配 3 件 24 吋中箱＋2 件登機箱或軟殼行李袋，乘坐與行李空間最餘裕。",
+      6: "【6人同行車型建議】建議預訂大型 8 人座 MPV（如 Toyota Alphard / Noah 8人座 / Serena），6 人滿載時後廂深度有限，建議每人攜帶 24 吋以下軟殼行李箱或登機箱，並可將部分大行李寄放東京第 1 晚飯店（第 5 天回東京取件再赴機場）。"
     };
 
-    const SUGGESTED_PER_PERSON = 41000;
+    const SUGGESTED_PER_PERSON = 44000;
     let currentPeopleCount = 1;
 
     function formatTWD(num) {
@@ -618,7 +645,7 @@
         const isActive = Number(btn.dataset.people) === count;
         btn.className = isActive
           ? "budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-blue text-white"
-          : "budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60";
+          : "budget-people-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60";
       });
       renderBudget();
     }
@@ -628,8 +655,8 @@
       let totalMax = 0;
 
       if (currentPeopleCount === 1) {
-        totalMin = 35000;
-        totalMax = 49000;
+        totalMin = 38000;
+        totalMax = 53000;
       } else {
         budgetItemsData.forEach((item) => {
           if (item.type === "perPerson") {
@@ -650,7 +677,7 @@
       document.getElementById("budgetModeBadge").textContent = currentPeopleCount === 1 ? "每人 (1人)" : `${currentPeopleCount}人同行`;
       document.getElementById("budgetTotalRange").textContent = `${formatTWD(totalMin)} ～ ${formatTWD(totalMax)} ${unitLabel}`;
       document.getElementById("budgetSuggested").innerHTML =
-        `✨ 建議抓 <span class="text-fuji-deep underline decoration-fuji-blue decoration-2 underline-offset-4">${formatTWD(suggestedTotal)} ${unitLabel}</span>（含河口湖溫泉一泊二食、48H自駕分攤與淺草今半壽喜燒）`;
+        `✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-fuji-blue decoration-2 underline-offset-4">${formatTWD(suggestedTotal)} ${unitLabel}</span>（含 1 晚東京＋3 晚河口湖溫泉住宿與 4 天 3 夜自駕分攤）`;
 
       document.getElementById("budgetItemsGrid").innerHTML = budgetItemsData.map((item) => {
         let rangeText = "";
@@ -662,7 +689,7 @@
         } else {
           if (currentPeopleCount === 1) {
             rangeText = `${formatTWD(item.singleBaselineMin)}～${formatTWD(item.singleBaselineMax)}`;
-            subHint = `<span class="block text-[11px] font-bold text-fuji-blue mt-0.5">整車約 NT$9,500～13,000 分攤</span>`;
+            subHint = `<span class="block text-[11px] font-bold text-fuji-blue mt-0.5">整車72H約 NT$12,500～17,000 分攤</span>`;
           } else {
             const perShareMin = Math.round(item.carMin / currentPeopleCount);
             const perShareMax = Math.round(item.carMax / currentPeopleCount);
@@ -676,14 +703,14 @@
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-2.5">
                 <span class="text-xl flex-shrink-0 mt-0.5">${item.icon}</span>
-                <h4 class="font-black text-fuji-deep text-sm sm:text-base leading-snug">${item.title}</h4>
+                <h4 class="font-black text-ink-main text-sm sm:text-base leading-snug">${item.title}</h4>
               </div>
               <div class="flex-shrink-0 text-right">
-                <span class="font-black text-slateInk-main text-sm sm:text-base whitespace-nowrap">${rangeText}</span>
+                <span class="font-black text-ink-main text-sm sm:text-base whitespace-nowrap">${rangeText}</span>
                 ${subHint}
               </div>
             </div>
-            <p class="text-xs sm:text-sm text-slateInk-sub pl-8 leading-relaxed">${item.note}</p>
+            <p class="text-xs sm:text-sm text-ink-sub pl-8 leading-relaxed">${item.note}</p>
           </div>
         `;
       }).join("");
@@ -692,281 +719,302 @@
     }
 
     /* ============================================================
-       2. 每日行程資料（頭尾彈性留白＋Day 2–4 精華慢旅・含高清實景照片與 MapCode）
+       2. 每日行程資料（東京1晚＋河口湖連住3晚＋72H自駕・含高清實景照片與 MapCode）
        ============================================================ */
     const itineraryData = [
       {
         day: 1,
-        area: "抵達東京・彈性自由日",
-        title: "抵達東京・彈性自由日（班機時間未定，暫不排固定景點）",
-        subtitle: "保持第一天完全彈性不趕行程，無論訂到早班機、午班機或晚班機都能從容銜接",
-        dayNotice: "✈️ 機場進市區時間參考：【羽田機場】搭東京單軌電車或京急線進市區最快僅約 13～30 分鐘；【成田機場】搭京成 Skyliner 或成田特快 N'EX 進市區約 36～53 分鐘（建議多預留 1 小時出關與交通緩衝）。",
+        area: "住東京市區 1 晚",
+        title: "抵達東京・彈性自由日（住東京市區 1 晚）",
+        subtitle: "因班機時間尚未確定，第一天保留完全彈性不排硬性白天行程，依實際抵達時段輕鬆銜接",
+        dayNotice: "✈️ 機場進市區時間對照：【羽田機場】搭單軌電車或京急線進市區最快僅 13～30 分鐘；【成田機場】搭 Skyliner 或 N'EX 到市區約 36～53 分鐘（建議預留 1 小時出關緩衝）。",
         items: [
           {
-            time: "狀況 A｜早／午班機抵達",
-            nameZh: "市區飯店寄放行李 → 周邊輕鬆散步，或晚上先去晴空塔看夜景",
-            nameJp: "東京宿泊ホテル・東京スカイツリー夜景（自由調整）",
-            address: "東京都墨田区押上1-1-2",
-            tel: "0570-550-634",
-            mapCode: "1 015 397*25",
-            badges: ["🏨 先卸下大件行李", "🌃 可提前消化晴空塔夜景", "😌 替隔天騰出更多悠閒時間"],
-            transport: "抵達機場後搭乘機場快線直達東京市區飯店寄放行李，輕裝在飯店周邊散步或提前前往東京晴空塔欣賞夜景。",
-            highlight: "若訂到早班機且體力充足，可把晴空塔夜景移至 Day 1 晚上先看，隔天 Day 2 逛完淺草寺後就能更早回飯店休息！",
-            navNote: "建議前兩晚連住上野、淺草、銀座或東京車站周邊交通便利飯店"
-          },
-          {
-            time: "狀況 B｜晚班機抵達",
-            nameZh: "直接進市區飯店辦理入住 → 附近吃碗熱拉麵或定食休息",
-            nameJp: "ホテルチェックイン・温かい夕食（ラーメン・定食）",
-            address: "東京都台東区上野7-1-1",
-            tel: "03-3841-0011",
-            mapCode: "1 012 421*88",
-            badges: ["🛏️ 直接進飯店辦理入住", "🍜 附近熱騰騰拉麵／定食", "🔋 養精蓄銳迎接明日行程"],
-            transport: "從羽田或成田機場搭車直達飯店辦理入住，不安排任何景點奔波。",
-            highlight: "在飯店附近找間溫暖的拉麵店或日式定食屋吃碗熱食，早點泡澡休息，為隔天東京慢旅儲備精神。",
-            navNote: "深夜抵達時可選擇利木津巴士或機場快線直達主要大站"
-          }
-        ]
-      },
-      {
-        day: 2,
-        area: "東京庭園＆水岸慢旅",
-        title: "東京庭園與水岸慢旅（濱離宮 × 淺草今半壽喜燒 × 淺草寺 × 晴空塔）",
-        subtitle: "上午在海濱大名庭園喝現刷抹茶、中午大啖淺草今半百年和牛壽喜燒、下午參拜淺草寺、傍晚登晴空塔賞夕陽夜景",
-        dayNotice: "🥩 午餐排隊小撇步：「淺草今半（國際通本店）」午間御膳（11:30–15:00）最超值且午餐不接受預約，建議 11:15 前抵達現場排第一輪！",
-        items: [
-          {
-            time: "上午",
-            nameZh: "濱離宮恩賜庭園（海濱大名庭園漫步＋「中島的御茶屋」現刷抹茶與和菓子）",
+            time: "狀況 A｜早／午班機抵達（水岸庭園路線）",
+            nameZh: "飯店寄放行李 → 濱離宮恩賜庭園（「中島的御茶屋」現刷抹茶與和菓子）",
             nameJp: "浜離宮恩賜庭園（中島の御茶屋）",
             address: "東京都中央区浜離宮庭園1-1",
             tel: "03-3541-0200",
             mapCode: "1 006 239*44",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hamarikyu_Gardens_Tokyo_2019.jpg?width=1000",
-            imageCaption: "濱離宮恩賜庭園・池畔「中島的御茶屋」與庭園美景",
-            badges: ["🍵 中島的御茶屋現刷抹茶", "🌊 江戶時代海濱大名庭園", "🚶 全程平坦無坡度"],
-            transport: "搭都營大江戶線或百合海鷗號至「汐留站」步行約 5–7 分鐘即達大手門口。",
-            highlight: "江戶時代將軍家的海濱大名庭園，引入東京灣海水的水池搭配現代摩天大樓形成獨特古今對比；全園平坦無坡度，坐進池畔「中島的御茶屋」邊看湖景邊享用現刷抹茶與季節和菓子最惬意。",
-            navNote: "庭園長椅充足、步調悠閒，建議停留約 1.5 小時後搭地鐵前往淺草"
+            imageCaption: "濱離宮恩賜庭園・池畔「中島的御茶屋」與海濱庭園美景",
+            badges: ["🍵 中島御茶屋現刷抹茶", "🚶 全園平坦無坡度", "🏨 第1晚住東京市區飯店"],
+            transport: "抵達機場後搭乘機場快線至東京市區飯店寄放行李，輕裝搭地鐵至「汐留站」步行約 5 分鐘入園。",
+            highlight: "江戶時代將軍家的海濱大名庭園，全園平坦好走、長椅充足，坐在池中央木造茶屋喝碗現刷抹茶配和菓子，最能舒緩搭機疲勞。",
+            navNote: "營業時間 09:00–17:00（御茶屋最後點餐 16:30）"
           },
           {
-            time: "中午",
-            nameZh: "淺草今半（國際通本店）百年和牛壽喜燒",
-            nameJp: "浅草今半 国際通り本店",
-            address: "東京都台東区西浅草3-1-12",
-            tel: "03-3841-1114",
-            mapCode: "1 012 726*41",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sukiyaki_001.jpg?width=1000",
-            imageCaption: "淺草今半・專人桌邊烹調百年黑毛和牛壽喜燒",
-            badges: ["🥩 創業逾百年老舖", "👨‍🍳 專人桌邊烹調黑毛和牛", "⏰ 11:15前排午間御膳第一輪"],
-            transport: "由汐留／新橋搭都營淺草線直達「淺草站」或筑波快線「淺草站」步行約 2–5 分鐘。",
-            highlight: "創業超過百年的和牛壽喜燒名店，全程由和服店員桌邊服務烹調軟嫩黑毛和牛，鹹甜醬汁極為下飯！午間御膳（11:30–15:00）最超值、不接受預約建議 11:15 前到現場排第一輪；不吃生蛋液可出示日文卡請店員改附熟食小菜或原味享用。",
-            navNote: "入口處備有電梯可直達樓上包廂與桌椅座位區，免跪坐榻榻米"
-          },
-          {
-            time: "下午",
-            nameZh: "淺草寺＆仲見世通（東京唯一代表寺院・平坦石板參道）",
-            nameJp: "浅草寺・雷門＆仲見世通り",
+            time: "狀況 A｜早／午班機抵達（下町夜景路線）",
+            nameZh: "淺草寺＆仲見世通 → 東京晴空塔（350m天望甲板夜景＋晴空街道熟食晚餐）",
+            nameJp: "浅草寺・雷門 ＆ 東京スカイツリー",
             address: "東京都台東区浅草2-3-1",
             tel: "03-3842-0181",
             mapCode: "1 012 729*85",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaminarimon1500.jpg?width=1000",
-            imageCaption: "淺草寺・雷門大燈籠與仲見世通石板參道",
-            shrineTag: "⛩️ 東京唯一代表寺院",
-            badges: ["🏮 雷門大燈籠合影", "🍘 現烤仙貝＆人形燒熟食小點", "🚶 全程平坦石板參道"],
-            transport: "從淺草今半步行約 6–8 分鐘即達淺草寺與雷門，全程平地好走。",
-            highlight: "精簡寺院後東京僅留最具代表性的淺草寺，雷門大燈籠與平坦石板參道免爬階梯，沿途可在仲見世通品嚐現烤醬油仙貝、溫熱人形燒等傳統熟食小點心。",
-            navNote: "傍晚可從淺草站搭東武晴空塔線僅 1 站（3分鐘）直達晴空塔"
+            imageCaption: "淺草寺・雷門大燈籠與仲見世通平坦參道",
+            badges: ["🏮 雷門大燈籠合影", "🌃 晴空塔350m璀璨夜景", "🍱 晴空街道熱騰騰熟食晚餐"],
+            transport: "由飯店搭地鐵至「淺草站」散步參拜，傍晚轉搭東武晴空塔線僅 1 站（3 分鐘）直達東京晴空塔。",
+            highlight: "下午逛平坦石板參道、吃現烤仙貝與人形燒，傍晚搭高速電梯直上 350m 俯瞰東京萬家燈火，晚餐就在樓下晴空街道享用牛舌或熱食定食。",
+            navNote: "東京晴空塔 TEL: 0570-550-634（MapCode: 1 015 397*25）"
           },
           {
-            time: "傍晚 / 晚餐",
-            nameZh: "東京晴空塔 Tokyo Skytree（350m天望甲板賞夕陽富士山剪影＋晴空街道熟食晚餐）",
-            nameJp: "東京スカイツリー・東京ソラマチ",
-            address: "東京都墨田区押上1-1-2",
-            tel: "0570-550-634",
-            mapCode: "1 015 397*25",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Skytree_2014_%E2%85%A2.jpg?width=1000",
-            imageCaption: "東京晴空塔・350m天望甲板黃昏夕陽與東京夜景",
-            badges: ["🌇 黃昏夕陽＋富士山剪影＋夜景", "🛗 高速電梯直上350m天望甲板", "🍱 晴空街道熱騰騰熟食晚餐"],
-            transport: "由淺草搭東武晴空塔線（僅 1 站 3 分鐘）或計程車約 6 分鐘直達押上／東京晴空塔站。",
-            highlight: "搭高速電梯直上 350m 天望甲板，黃昏時分一次收集落日餘暉、遠眺富士山剪影與萬家燈火夜景；晚餐直接在樓下「東京晴空街道（Solamachi）」享用利久牛舌或熱騰騰日式熟食料理。",
-            navNote: "建議出發前上網預訂黃昏入場券，免現場排隊購票"
+            time: "狀況 B｜晚班機抵達",
+            nameZh: "直達東京市區飯店辦理入住 → 周邊享用熱騰騰拉麵或日式定食休息",
+            nameJp: "東京宿泊ホテルチェックイン・温かい夕食",
+            address: "東京都新宿区西新宿1-1-3",
+            tel: "03-3342-1111",
+            mapCode: "1 009 213*55",
+            badges: ["🛏️ 直接進飯店辦理入住", "🍜 附近熱騰騰拉麵／定食", "🔋 養足精神隔天一早取車"],
+            transport: "從機場搭快線或利木津巴士直達市區飯店辦理入住，不排任何趕路景點。",
+            highlight: "在飯店旁吃碗熱騰騰的豚骨／醬油拉麵或漢堡排定食，早點泡澡休息，準備隔天早上啟動富士山自駕之旅。",
+            navNote: "建議第 1 晚選新宿西側、上野或東京車站周邊飯店，隔天取車最方便"
           }
         ]
       },
       {
-        day: 3,
-        area: "河口湖自駕巡禮",
-        title: "自駕出發 → 河口湖巡禮（啟動 48 小時租車 Day 1）",
-        subtitle: "東京西側外圍取車直上中央道，走訪忠靈塔五重塔、大啖甲州餺飥麵、漫步大石公園與合掌村/忍野八海，入住河口湖溫泉旅館",
-        dayNotice: "🚗 48 小時租車啟動日：取車時備妥「台灣駕照正本＋駕照日文譯本＋護照（缺一不可）」；建議選新宿西口／立川／八王子取車直上中央自動車道，避開市中心車流。",
+        day: 2,
+        area: "入住河口湖 3 晚之第 1 晚",
+        title: "東京取車自駕 → 河口湖經典首日（入住河口湖連住 3 晚之第 1 晚）",
+        subtitle: "東京西側取車直上中央道，走訪忠靈塔五重塔、大啖甲州餺飥麵、漫步大石公園花海，開啟河口湖 3 晚連住",
+        dayNotice: "🚗 啟動 4 天 3 夜（72 小時）自駕：取車務必備妥「台灣駕照正本＋駕照日文譯本＋護照（缺一不可）」，並請店員設定中文語音導航與確認 ETC 卡已插入。",
         items: [
           {
-            time: "早上",
-            nameZh: "東京西側外圍取車出發 → 中央自動車道（中途停「談合坂休息區」）",
-            nameJp: "新宿西口・立川・八王子レンタカー → 談合坂SA",
+            time: "07:30–08:30",
+            nameZh: "東京市區西側（新宿／立川）取車出發 → 中央自動車道（中途停「談合坂休息區」）",
+            nameJp: "新宿西口・立川レンタカー → 談合坂サービスエリア",
             address: "山梨県上野原市野田尻710",
             tel: "0554-66-3521",
             mapCode: "161 482 119*33",
-            badges: ["🚗 啟動 48 小時自駕 Day 1", "🛣️ 直上中央自動車道約1.5–2H", "🥐 談合坂休息區買點心休整"],
-            transport: "早上 7:30–8:00 於東京西側外圍（新宿西口／立川／八王子）取車直上中央自動車道，車程約 1.5–2 小時，中途可停「談合坂服務區（SA）」上洗手間與買現烤麵包。",
-            highlight: "從西側外圍取車能直接銜接中央道往富士山，路況筆直好開，停靠日本高速公路大型休息站也是自駕的一大樂趣。",
-            navNote: "取車時請確認 ETC 卡已插入車機並切換為中文語音導航"
+            badges: ["🚗 啟動72小時自駕旅程", "🛣️ 中央自動車道約1.5–2H", "🥐 談合坂休息區買點心休整"],
+            transport: "於東京西側（新宿西口或立川）取車直上中央自動車道往河口湖，車程約 1.5–2 小時，中途停靠「談合坂服務區（SA）」上洗手間與買現烤麵包。",
+            highlight: "從西側外圍取車直接銜接高速公路往富士山，避開東京市中心複雜車流，路況筆直好開。",
+            navNote: "日本右駕口訣：左轉小彎、右轉大彎，見紅色倒三角「止まれ」務必完全停定"
           },
           {
             time: "上午",
-            nameZh: "新倉富士淺間神社（代表神社第 1 間｜忠靈塔五重塔與富士山同框）",
+            nameZh: "新倉富士淺間神社（精選神社第 1 間｜忠靈塔五重塔與富士山同框）",
             nameJp: "新倉富士浅間神社・忠霊塔",
             address: "山梨県富士吉田市浅間2-4-1",
             tel: "0555-23-2697",
             mapCode: "161 302 223*44",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Chureito_Pagoda_and_Mount_Fuji_20241022.jpg?width=1000",
             imageCaption: "新倉富士淺間神社・忠靈塔五重塔與富士山經典同框",
-            shrineTag: "⛩️ 代表神社第 1 間",
-            badges: ["🏯 朱紅五重塔＋富士山同框", "🕘 建議9點前抵達好停車", "🚶 約398階石階設有休息平台"],
+            shrineTag: "⛩️ 精選神社第 1 間",
+            badges: ["🏯 五重塔＋富士山經典合影", "🕘 建議9:00前抵達好停車", "🚶 沿途設有平緩坡道與座椅"],
             transport: "下河口湖 IC 交流道約 10 分鐘車程即達神社停車場。",
-            highlight: "富士區精選代表神社！登上展望台約 398 階石階（沿途設有座椅休息平台與平緩柏油坡道可交替走），建議早上 9 點前抵達不僅好停車、順光拍五重塔與富士山也最清晰。",
-            navNote: "櫻花季期間周邊設有臨時停車場與交通引導人員"
+            highlight: "全趟富士箱根精選 2 間代表神社之一！建議早上 9:00 前抵達不僅好停車、順光拍富士山也最清晰；登上展望台約 398 階石階（設有平緩柏油坡道可交替走）。",
+            navNote: "若本館停車場滿位，依現場引導停入周邊臨時停車場"
           },
           {
             time: "中午",
-            nameZh: "午餐：河口湖鄉土名物「甲州餺飥麵」（ほうとう不動 / 小作）",
+            nameZh: "河口湖名物「甲州餺飥麵」（ほうとう不動 / 甲州ほうとう 小作）",
             nameJp: "ほうとう不動 河口湖北本店 / 甲州ほうとう 小作",
             address: "山梨県南都留郡富士河口湖町河口707",
             tel: "0555-76-7011",
             mapCode: "161 332 145*66",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Houtou.jpg?width=1000",
             imageCaption: "河口湖名物・鐵鍋現煮南瓜蔬菜味噌餺飥麵",
-            badges: ["🍲 鐵鍋現煮南瓜蔬菜味噌寬麵", "🔥 全熟暖胃零生食", "🅿️ 附設大型免費停車場"],
-            transport: "自駕沿河口湖畔公路約 15 分鐘即達，餐廳門口皆設有大型免費停車場。",
-            highlight: "山梨縣必吃鄉土名物！手工寬扁麵條搭配香甜南瓜、根莖蔬菜在濃郁味噌高湯中燉煮，熱騰騰全熟暖胃。",
-            navNote: "ほうとう不動河口湖北本店（TEL: 0555-76-7011）與小作河口湖店（TEL: 0555-72-1181）皆附大型免費停車場"
+            badges: ["🍲 全熟食蔬菜味噌寬麵", "🔥 鐵鍋熱騰騰暖胃", "🅿️ 附設大型免費停車場"],
+            transport: "沿河口湖畔自駕約 15 分鐘即達，餐廳門口皆設有大型免費停車場。",
+            highlight: "山梨縣最具代表性的鄉土鍋物！手工寬扁麵條搭配香甜南瓜、山菜在濃郁味噌湯頭中燉煮，全熟暖胃零生食。",
+            navNote: "ほうとう不動河口湖北本店 TEL: 0555-76-7011；小作河口湖店 TEL: 0555-72-1181"
           },
           {
             time: "下午",
-            nameZh: "大石公園（第一排湖畔花海）＋ 西湖療癒之里根場 或 忍野八海（二選一慢走）",
-            nameJp: "河口湖 大石公園 ＆ 西湖いやしの里根場 / 忍野八海",
+            nameZh: "大石公園＆河口湖自然生活館（平坦湖畔花海步道＋季節水果霜淇淋）",
+            nameJp: "河口湖 大石公園・河口湖自然生活館",
             address: "山梨県南都留郡富士河口湖町大石2525-11",
             tel: "0555-76-8230",
             mapCode: "161 360 183*66",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Fuji_from_Lake_Kawaguchi_20170206.jpg?width=1000",
-            imageCaption: "河口湖大石公園・無遮蔽富士山第一排湖畔步道",
-            badges: ["🅿️ 大石公園免費大型停車場", "🏡 西湖合掌村 / 💧 忍野八海二選一", "😌 悠閒慢走不趕行程"],
-            transport: "先至大石公園停免費大型停車場走平坦花海步道，接著依家人喜好從「西湖療癒之里根場（茅草屋合掌村，車程約15分）」或「忍野八海（清澈湧泉池，車程約25分）」擇一悠閒漫步。",
-            highlight: "大石公園下車即見無遮蔽富士山與湖畔花海；下午刻意採「二選一」留白節奏，不趕路才能好好享受富士山慢旅。",
-            navNote: "西湖療癒之里根場 TEL: 0555-20-4677（MapCode: 161 291 271*55）；忍野八海 TEL: 0555-84-4222（MapCode: 161 215 170*11）"
+            imageCaption: "河口湖大石公園・無遮蔽富士山第一排湖畔花海步道",
+            badges: ["🅿️ 免費大型停車場", "🌸 平坦湖畔花海步道", "🍦 季節水果霜淇淋"],
+            transport: "自駕沿湖畔北岸約 10 分鐘抵達，停入公園免費大型停車場。",
+            highlight: "河口湖北岸無遮蔽欣賞「富士山＋湖景」的第一排位置！全平坦花海步道輕鬆好走，可在自然生活館買支巨峰葡萄或白桃霜淇淋坐著看山景。",
+            navNote: "免費入園、免費停車，洗手間與休憩座椅完善"
           },
           {
-            time: "晚上 / 住宿",
-            nameZh: "入住河口湖溫泉旅館（泡湯賞富士山＋事前備註「全熟食會席料理」）",
-            nameJp: "河口湖温泉郷 宿泊旅館（全加熱会席料理）",
+            time: "晚上 / 連住第1晚",
+            nameZh: "入住河口湖溫泉旅館（連住 3 晚第 1 晚・全熟食會席料理＆富士山溫泉）",
+            nameJp: "河口湖温泉郷 宿泊旅館（3連泊・1泊目）",
             address: "山梨県南都留郡富士河口湖町浅川",
             tel: "0555-72-3168",
             mapCode: "161 332 415*77",
-            badges: ["♨️ 河口湖溫泉一泊二食", "🚫 事前備註不吃生魚片", "🍱 精緻全熟食會席料理"],
+            badges: ["♨️ 河口湖連住 3 晚第 1 晚", "🍱 全熟食會席料理", "🗻 泡湯欣賞富士山景致"],
             transport: "傍晚前開車抵達河口湖溫泉旅館辦理入住，免費停放旅館停車場。",
-            highlight: "訂房時提前備註「不吃生魚片、全熟食料理」，入住時再出示日文求助卡確認，即可安心享用和牛陶板燒、烤魚與鍋物會席料理並泡湯看富士山。",
+            highlight: "訂房時提前備註「不吃生魚片、全熟食料理」，入住時再出示日文求助卡確認，即可安心享用和牛陶板燒、烤魚與鍋物並泡湯放鬆。",
             navNote: "實際導航請輸入您預訂的溫泉旅館專屬電話號碼 (TEL)"
           }
         ]
       },
       {
-        day: 4,
-        area: "箱根巡禮＆返京還車",
-        title: "河口湖 → 箱根 → 返回東京（48 小時租車 Day 2，傍晚還車）",
-        subtitle: "趁早參拜箱根神社水上平和鳥居、搭海賊船頭等艙遊蘆之湖、登大涌谷吃長壽黑玉子，傍晚加滿油返回東京還車",
-        dayNotice: "⛽ 還車加油提醒：傍晚開回東京還車前，請至鄰近人工加油站出示本網頁日文卡，加滿「Regular（紅色油槍・普通汽油：レギュラー満タン）」並保留收據。",
+        day: 3,
+        area: "連住河口湖第 2 晚（免換飯店）",
+        title: "富士五湖深度慢遊（連住河口湖第 2 晚，免換飯店）",
+        subtitle: "不趕路、不收行李！悠閒自駕串聯西湖茅草屋合掌村、富士湧泉忍野八海與山中湖畔咖啡放空",
+        dayNotice: "😌 連住最大優勢：今天完全不用整理行李或趕退房時間，睡飽享用完旅館早餐再從容出發，車程都在 15–30 分鐘內！",
         items: [
           {
-            time: "早上",
-            nameZh: "箱根神社（代表神社第 2 間｜蘆之湖水上平和鳥居）",
+            time: "上午",
+            nameZh: "西湖 療癒之里 根場（富士山下的傳統茅草屋合掌村聚落）",
+            nameJp: "西湖いやしの里根場",
+            address: "山梨県南都留郡富士河口湖町西湖根場2710",
+            tel: "0555-20-4677",
+            mapCode: "161 291 271*55",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Saiko_Iyashi_no_Sato_Nenba_2019.jpg?width=1000",
+            imageCaption: "西湖 療癒之里 根場・背靠富士山的傳統茅草屋合掌村聚落",
+            badges: ["🏡 富士山下的茅草屋合掌村", "🌿 環境清幽人潮較少", "🅿️ 入口附設免費停車場"],
+            transport: "從河口湖溫泉區沿西湖畔自駕約 15–20 分鐘即達，入口設有免費大型停車場。",
+            highlight: "重現約 20 棟傳統茅草屋頂聚落，背靠雄偉富士山、環境古樸清幽，屋舍內設有手作體驗館與日式茶屋，散步拍照非常愜意。",
+            navNote: "營業時間 09:00–17:00（冬季至 16:30）"
+          },
+          {
+            time: "中午",
+            nameZh: "河口湖／山中湖周邊熟食午餐（甲州牛漢堡排、炭烤串燒或現烤鰻魚飯）",
+            nameJp: "河口湖・山中湖 熟食ランチ（甲州牛ハンバーグ・うなぎ・焼鳥）",
+            address: "山梨県南都留郡富士河口湖町船津3371",
+            tel: "0555-72-3555",
+            mapCode: "161 272 441*22",
+            badges: ["🥩 甲州牛多汁漢堡排", "🍱 現烤鰻魚飯 / 炭烤串燒", "🚫 全面避開生食與生魚片"],
+            transport: "自駕前往河口湖站前或山中湖畔餐廳街（車程約 15–25 分鐘），多數餐廳附設專屬停車位。",
+            highlight: "換換口味品嚐山梨在地品牌「甲州牛漢堡排」或熱騰騰現烤鰻魚飯、炭烤串燒定食，全熟香氣十足。",
+            navNote: "山中湖畔美食街沿線停車位充足，用餐選擇多元"
+          },
+          {
+            time: "下午",
+            nameZh: "忍野八海（富士山融雪清澈湧泉池與水車小屋）→ 山中湖畔散步 / 天鵝船遊湖",
+            nameJp: "忍野八海 ＆ 山中湖畔・白鳥の湖",
+            address: "山梨県南都留郡忍野村忍草151-1",
+            tel: "0555-84-4222",
+            mapCode: "161 215 170*11",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Oshino_Hakkai_201305.jpg?width=1000",
+            imageCaption: "忍野八海・富士山融雪湧泉池、古風水車小屋與富士山景",
+            badges: ["💧 透明見底富士山融雪湧泉", "🦢 山中湖畔咖啡 / 天鵝船遊湖", "😌 視體力彈性停留放空"],
+            transport: "自駕約 20 分鐘抵達忍野八海（停周邊付費停車場），逛完再開約 10 分鐘至距離富士山最近的山中湖畔。",
+            highlight: "先在忍野八海欣賞清澈見底的湧泉池、古風水車與現烤草餅，接著到山中湖畔喝杯咖啡或搭乘可愛的「白鳥之湖」天鵝船悠閒遊湖。",
+            navNote: "山中湖旭日丘棧橋 TEL: 0555-62-0130（MapCode: 161 128 518*33）"
+          },
+          {
+            time: "晚上 / 連住第2晚",
+            nameZh: "續住河口湖溫泉旅館（連住 3 晚第 2 晚・輕鬆泡湯休息）",
+            nameJp: "河口湖温泉郷 宿泊旅館（3連泊・2泊目）",
+            address: "山梨県南都留郡富士河口湖町浅川",
+            tel: "0555-72-3168",
+            mapCode: "161 332 415*77",
+            badges: ["♨️ 連住第2晚免收行李", "🧖 享受露天溫泉舒壓", "🌙 寧靜湖畔夜晚好眠"],
+            transport: "從山中湖沿東富士五湖道路自駕約 25 分鐘輕鬆返回同一間河口湖溫泉旅館。",
+            highlight: "回熟悉的房間泡湯休息，享受在富士山腳下無拘無束的慢活夜晚。",
+            navNote: "直接導航回河口湖溫泉旅館即可"
+          }
+        ]
+      },
+      {
+        day: 4,
+        area: "連住河口湖第 3 晚",
+        title: "箱根水上鳥居＆火山遊湖一日自駕（連住河口湖第 3 晚）",
+        subtitle: "趁早參拜箱根神社水上鳥居、搭海賊船頭等艙遊蘆之湖、登大涌谷看火山白煙吃黑玉子，晚上回河口湖泡最後一晚溫泉",
+        dayNotice: "🕘 箱根自駕黃金法則：早上建議 08:00 前從河口湖出發，可搶在遊覽團抵達前拍到無排隊的箱根神社水上鳥居，上午大涌谷停車場也最順暢！",
+        items: [
+          {
+            time: "上午",
+            nameZh: "河口湖出發自駕往箱根 → 箱根神社（精選神社第 2 間｜蘆之湖水上平和鳥居）",
             nameJp: "箱根神社・平和の鳥居",
             address: "神奈川県足柄下郡箱根町元箱根80-1",
             tel: "0460-83-7123",
             mapCode: "57 183 628*66",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakone_Shrine_from_Lake_Ashi%2C_May_2017.jpg?width=1000",
-            imageCaption: "箱根神社・蘆之湖畔水上平和鳥居",
-            shrineTag: "⛩️ 代表神社第 2 間",
-            badges: ["⛩️ 蘆之湖水上平和鳥居", "🌲 古杉木林清幽參道", "🕘 趁早抵達避開排隊人潮"],
-            transport: "由河口湖經御殿場、乙女峠自駕約 1～1.5 小時抵達箱根，停車場就在神社旁。",
-            highlight: "箱根代表神社！建議早上 8:30–9:00 前趁早抵達，可大幅避開水上「平和鳥居」拍照排隊人潮，漫步千年古杉林參道清新莊嚴。",
-            navNote: "御殿場往箱根為連續山路彎道，請減速慢行並保持安全車距"
+            imageCaption: "箱根神社・蘆之湖畔朱紅水上平和鳥居",
+            shrineTag: "⛩️ 精選神社第 2 間",
+            badges: ["⛩️ 蘆之湖水上平和鳥居", "🌲 千年古杉木清幽參道", "🕘 早到避開排隊人潮"],
+            transport: "從河口湖經御殿場、乙女峠自駕約 1～1.5 小時抵達箱根，停車場就在神社旁。",
+            highlight: "全趟精選第 2 間代表神社！早到可避開水上「平和鳥居」拍照排隊人潮，漫步在筆直高聳的古杉木林參道中非常莊嚴清幽。",
+            navNote: "御殿場往箱根為山區彎道，請減速慢行保持安全車距"
           },
           {
             time: "中午",
-            nameZh: "箱根海賊船遊蘆之湖（特別船室頭等艙）＋港邊享用熟食午餐",
+            nameZh: "搭乘「箱根海賊船」遊蘆之湖（加購特別船室頭等艙）＋港邊熟食午餐",
             nameJp: "箱根海賊船 元箱根港・芦ノ湖遊覧",
             address: "神奈川県足柄下郡箱根町元箱根6-40",
             tel: "0460-83-6325",
             mapCode: "57 154 786*33",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakone_Sightseeing_Cruise_on_Lake_Ashi.jpg?width=1000",
-            imageCaption: "箱根海賊船・蘆之湖遊船遠眺富士山與湖景",
-            badges: ["👑 建議加購特別船室頭等艙", "🗻 甲板遠眺富士山與水上鳥居", "🍛 港邊享用熱騰騰熟食午餐"],
+            badges: ["👑 建議加購特別船室頭等艙", "🗻 湖上欣賞鳥居與遠眺富士山", "🍛 港邊享用熱騰騰熟食午餐"],
             transport: "從箱根神社步行 3 分鐘即達元箱根港，設有港口停車場。",
-            highlight: "搭乘復古戰船造型海賊船悠閒遊覽蘆之湖（可選元箱根港往返，或由一人開車至桃源臺港接駁）；加購「特別船室（頭等艙）」座位寬敞安靜，甲板可正面遠眺水上鳥居與富士山，下船後在港邊吃熱騰騰咖哩飯或蕎麥麵熟食午餐。",
-            navNote: "特別船室船票於現場售票窗口加購即可，免在普通艙人擠人"
+            highlight: "搭乘華麗復古海賊船遊覽蘆之湖（可選元箱根港往返，或由駕駛開車至桃源臺港接駁）；加購「特別船室（頭等艙）」座位寬敞安靜，從甲板正面欣賞水上鳥居與富士山，下船後在港邊吃熱騰騰咖哩飯或蕎麥麵熟食午餐。",
+            navNote: "特別船室船票於現場售票窗口加購即可"
           },
           {
             time: "下午",
-            nameZh: "大涌谷（火山地熱白煙與長壽黑玉子・備防風外套）",
+            nameZh: "大涌谷（火山白煙地熱奇景＆長壽黑玉子）→ 回程順路經御殿場補給",
             nameJp: "大涌谷・大涌谷くろたまご館",
             address: "神奈川県足柄下郡箱根町仙石原1251",
             tel: "0460-84-9605",
             mapCode: "57 274 714*55",
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mount_Fuji_from_Owakudani%2C_Hakone%2C_Japan2.jpg?width=1000",
-            imageCaption: "箱根大涌谷・火山噴煙地熱與富士山遠眺",
+            imageCaption: "箱根大涌谷・火山噴煙地熱奇景與富士山遠眺",
             badges: ["🥚 必吃地熱現煮長壽黑玉子", "🚡 滿位可改停早雲山/桃源臺搭纜車", "🧥 山區風大請備防風外套"],
             transport: "由蘆之湖畔自駕上山約 20 分鐘直達大涌谷專屬停車場。",
-            highlight: "近距離欣賞壯觀的火山地熱白煙並吃顆相傳延壽七年的「長壽黑玉子（黑雞蛋）」！貼心提醒：若山頂停車場滿位排隊，可改停「早雲山站」或「桃源臺站」搭一段空中纜車上去，山區海拔逾千公尺風大務必備外套。",
-            navNote: "早雲山站 TEL: 0460-82-2121（MapCode: 57 245 771*22）"
+            highlight: "近距離觀看地表冒出火山白煙的地熱奇景並品嚐「長壽黑玉子（黑雞蛋）」！若山頂停車場客滿，可改停「早雲山站」或「桃源臺站」搭一段空中纜車上去；回程順路經御殿場（可選擇休息補給或直接回河口湖）。",
+            navNote: "早雲山站 TEL: 0460-82-2121（MapCode: 57 245 771*22）；山區海拔高風大務必帶外套"
           },
           {
-            time: "傍晚 / 住宿",
-            nameZh: "加滿 Regular 普通汽油開回東京還車（中途停「海老名休息區」）→ 入住品川/東京站/上野飯店",
-            nameJp: "海老名SA → 東京駅・品川・上野 レンタカー返却＆宿泊",
-            address: "神奈川県海老名市大谷南5-1-1",
-            tel: "046-231-7767",
-            mapCode: "15 867 352*44",
-            badges: ["⛽ 加滿 Regular 普通汽油還車", "🛍️ 海老名休息區買伴手禮", "🚄 入住品川/東京站/上野利隔日赴機場"],
-            transport: "走小田原厚木道路接東名高速公路返回東京市區還車（車程約 1.5–2 小時），中途可停全日本最受歡迎的「海老名服務區（SA）」買伴手禮與點心。",
-            highlight: "還車前加滿「Regular（紅色油槍・普通汽油）」並保留收據驗車；最後一晚強烈建議入住「品川、東京車站或上野」一帶飯店，隔天無論搭幾點飛機都有直達羽田或成田的機場快線！",
-            navNote: "實際還車門市地址與電話請依您的租車確認單為準"
+            time: "晚上 / 連住第3晚",
+            nameZh: "返回河口湖溫泉旅館（連住 3 晚第 3 晚・整理行李＆享受最後一晚溫泉）",
+            nameJp: "河口湖温泉郷 宿泊旅館（3連泊・3泊目）",
+            address: "山梨県南都留郡富士河口湖町浅川",
+            tel: "0555-72-3168",
+            mapCode: "161 332 415*77",
+            badges: ["♨️ 河口湖連住 3 晚圓滿收尾", "🧳 睡前從容整理戰利品行李", "🗻 享受最後一晚溫泉時光"],
+            transport: "經御殿場與東富士五湖道路返回河口湖溫泉旅館（車程約 1–1.5 小時）。",
+            highlight: "睡前把行李箱整理妥當並再泡一次溫泉，隔天退房就能輕鬆自駕返回東京。",
+            navNote: "直接導航回河口湖溫泉旅館即可"
           }
         ]
       },
       {
         day: 5,
-        area: "返程日・彈性留白",
-        title: "返程日・彈性留白（班機時間未定，暫不排固定景點）",
-        subtitle: "待實際回程航班確定後再填入出發時間，提供早班機與午／晚班機兩種從容動線靈感",
-        dayNotice: "🗓️ 皇居東御苑公休提醒：「皇居東御苑」每週一、週五固定休園！若 Day 5 為午／晚班機且剛好遇週一或週五，可改去全平地好走的「上野恩賜公園」散步。",
+        area: "返東京還車＆彈性搭機",
+        title: "河口湖退房 → 返回東京還車 → 依班機彈性返台",
+        subtitle: "預留充足塞車緩衝開回東京加滿油還車，依實際訂到的班機時段彈性銜接淺草今半壽喜燒與機場快線",
+        dayNotice: "⛽ 還車加油提醒：進入東京市區還車前，請在門市附近人工加油站出示本網頁日文卡，加滿「Regular（紅色油槍・普通汽油：レギュラー満タン）」並保留收據！",
         items: [
           {
+            time: "上午",
+            nameZh: "河口湖退房 → 自駕走中央自動車道返回東京市區（中途停談合坂休息區＋加滿油還車）",
+            nameJp: "河口湖チェックアウト → 中央自動車道 → 東京レンタカー返却",
+            address: "山梨県上野原市野田尻710",
+            tel: "0554-66-3521",
+            mapCode: "161 482 119*33",
+            badges: ["🛣️ 預留充足週末/尖峰塞車緩衝", "🛍️ 談合坂休息區最後買伴手禮", "⛽ 加滿 Regular 普通汽油還車"],
+            transport: "河口湖退房後走中央自動車道返回東京市區還車（順暢約 2 小時，建議多抓 30–60 分鐘塞車緩衝），中途停談合坂休息區買伴手禮。",
+            highlight: "還車前加滿「Regular（紅色油槍・普通汽油）」並交給店員檢查收據與 ETC 結算，順利完成 72 小時自駕之旅。",
+            navNote: "實際還車門市地址與電話請依您的租車確認單為準"
+          },
+          {
             time: "狀況 A｜早班機返台",
-            nameZh: "睡飽享用飯店早餐 → 直達羽田／成田機場辦理登機返台",
-            nameJp: "羽田空港 / 成田国際空港（帰国便）",
+            nameZh: "退房後直接前往機場方向還車或搭乘直達高速巴士赴機場",
+            nameJp: "羽田空港 / 成田国際空港（午前・昼便）",
             address: "東京都大田区羽田空港3-3-2",
             tel: "03-5757-8111",
             mapCode: "1 002 681*44",
-            badges: ["✈️ 提前約2.5–3小時抵機場", "🚄 品川/東京站/上野直達機場快線", "💖 滿載回憶平安返台"],
-            transport: "退房後從品川（直達羽田約13分）、東京站（N'EX直達成田約53分）或上野（Skyliner直達成田約36分）搭乘機場快線直達航廈。",
-            highlight: "前晚住在機場快線大站旁，早上拖行李搭車完全不用轉車，輕鬆辦理退稅與登機手續。",
+            badges: ["✈️ 提前約2.5–3小時抵機場", "🚌 亦可選河口湖直達機場高速巴士", "💖 滿載富士回憶平安返台"],
+            transport: "若訂到早班機，建議前一晚提早還車或直接預約羽田／成田機場周邊還車點（或搭乘河口湖直達機場高速巴士），預留充裕時間登機。",
+            highlight: "提前 2.5–3 小時抵達機場辦理退稅與託運，從容平安返台。",
             navNote: "成田機場第一航廈 TEL: 0476-34-8000"
           },
           {
-            time: "狀況 B｜午／晚班機返台靈感",
-            nameZh: "皇居東御苑散步（週一、五休園）→ 東京車站一番街／大丸百貨採買＋燒肉或鰻魚飯",
-            nameJp: "皇居東御苑・東京駅一番街・大丸東京店",
-            address: "東京都千代田区千代田1-1",
-            tel: "03-3213-2050",
-            mapCode: "1 009 472*11",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ninomaru_Garden_at_East_Gardens_of_the_Imperial_Palace,_Tokyo.jpg?width=1000",
-            imageCaption: "皇居東御苑・二之丸庭園與江戶城護城河石牆",
+            time: "狀況 B｜午／晚班機返台（推薦組合）",
+            nameZh: "市區還車寄放行李 → 淺草今半百年和牛壽喜燒午間套餐 ＋ 淺草寺或皇居東御苑散步 → 搭機場快線返台",
+            nameJp: "浅草今半 国際通り本店・浅草寺・皇居東御苑",
+            address: "東京都台東区西浅草3-1-12",
+            tel: "03-3841-1114",
+            mapCode: "1 012 726*41",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sukiyaki_001.jpg?width=1000",
+            imageCaption: "淺草今半（國際通本店）・百年黑毛和牛壽喜燒午間套餐",
             closedWarning: "皇居東御苑每週一、週五休園",
-            badges: ["🌿 皇居東御苑二之丸庭園漫步", "🎁 東京車站一番街/大丸百貨伴手禮", "🍱 享用熱騰騰燒肉或鰻魚飯再赴機場"],
-            transport: "上午退房將行李寄放飯店，步行或短程地鐵至皇居東御苑散步（若遇週一、五休園則改去上野恩賜公園），中午回東京車站商圈用餐採買。",
-            highlight: "在東京車站一番街與大丸東京店一站購足伴手禮，並享用熱騰騰炭烤鰻魚飯或和牛燒肉午餐後，再回飯店拿行李直奔機場！",
-            navNote: "東京車站大丸百貨與一番街室內相通，雨天也完全不受影響"
+            badges: ["🥩 淺草今半午間御膳（不沾生蛋液）", "⛩️ 淺草寺 或 皇居東御苑散步", "🚄 直達羽田/成田機場快線"],
+            transport: "市區還車後將行李寄放在車站置物櫃或飯店，前往享用「淺草今半（國際通本店）」午間壽喜燒，飯後散步淺草寺或皇居東御苑（留意週一、五休園），再搭機場快線輕鬆赴機場。",
+            highlight: "回國前用百年老舖專人桌邊烹調的黑毛和牛壽喜燒畫下最完美句點！點餐時出示日文卡即可不附生蛋液、全熟享用。",
+            navNote: "淺草今半午間御膳（11:30–15:00）不接受預約，建議 11:15 前現場候位；皇居東御苑 TEL: 03-3213-2050"
           }
         ]
       }
@@ -977,29 +1025,9 @@
        ============================================================ */
     const foodCategories = [
       {
-        id: "sukiyaki",
-        icon: "🥩",
-        title: "1. 百年和牛壽喜燒（淺草今半・專人桌邊代煮）",
-        restaurants: [
-          {
-            nameZh: "淺草今半（國際通本店）",
-            nameJp: "浅草今半 国際通り本店",
-            address: "東京都台東区西浅草3-1-12",
-            tel: "03-3841-1114",
-            mapCode: "1 012 726*41",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sukiyaki_001.jpg?width=1000",
-            imageCaption: "淺草今半（國際通本店）・百年黑毛和牛壽喜燒",
-            hours: "11:30–20:30（午間御膳 11:30–15:00｜全年無休）",
-            tags: ["創業逾百年和牛名店", "專人桌邊烹調", "午間御膳最超值"],
-            desc: "東京最具代表性的百年和牛壽喜燒老舖，全程由和服店員桌邊代煮頂級黑毛和牛與時蔬，肉質入口即化、鹹甜醬汁極為下飯。",
-            tip: "午間御膳不接受預約，建議 11:15 前抵達排第一輪；不吃生蛋液可出示日文求助卡請店員改附熟食小菜或原味享用。"
-          }
-        ]
-      },
-      {
         id: "houtou",
         icon: "🍲",
-        title: "2. 河口湖鄉土鍋物（ほうとう不動・甲州ほうとう小作）",
+        title: "1. 甲州餺飥鍋物（河口湖第一鄉土全熟鍋物）",
         restaurants: [
           {
             nameZh: "ほうとう不動（河口湖北本店）",
@@ -1010,8 +1038,8 @@
             imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Houtou.jpg?width=1000",
             imageCaption: "ほうとう不動・招牌味噌南瓜蔬菜餺飥麵",
             hours: "11:00–19:00（全年無休）",
-            tags: ["河口湖第一鄉土鍋物", "全熟蔬菜味噌寬麵", "附大型免費停車場"],
-            desc: "古色古香木造本店，主打單一招牌自家製味噌蔬菜餺飥麵，大塊南瓜、山菜與手工寬麵在鐵鍋中熬煮得入味暖胃。",
+            tags: ["河口湖第一名物", "全熟蔬菜味噌寬麵", "附大型免費停車場"],
+            desc: "古色古香木造老店，主打單一招牌自家製味噌蔬菜餺飥麵，大塊南瓜、山菜與手工寬麵在鐵鍋中熬煮得入味暖胃。",
             tip: "每份鐵鍋份量十足，可加點清爽熟食稻荷壽司搭配，自駕停車極方便。"
           },
           {
@@ -1028,65 +1056,25 @@
         ]
       },
       {
-        id: "hakone_unagi",
-        icon: "🥚",
-        title: "3. 箱根名物＆海味熟食（大涌谷黑玉子・日本橋玉井星鰻飯）",
+        id: "sukiyaki_bbq",
+        icon: "🥩",
+        title: "2. 和牛壽喜燒＆燒肉（含淺草今半・專人桌邊烹調）",
         restaurants: [
           {
-            nameZh: "大涌谷長壽黑玉子（大涌谷くろたまご館＆展望食堂）",
-            nameJp: "大涌谷くろたまご館・大涌谷駅食堂",
-            address: "神奈川県足柄下郡箱根町仙石原1251",
-            tel: "0460-84-9605",
-            mapCode: "57 274 714*55",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mount_Fuji_from_Owakudani%2C_Hakone%2C_Japan2.jpg?width=1000",
-            imageCaption: "大涌谷展望台與地熱現煮長壽黑玉子",
-            hours: "09:00–16:30（食堂 10:30–15:30）",
-            tags: ["地熱現煮長壽黑玉子", "大涌谷特製黑咖哩飯", "熱騰騰山菜烏龍麵"],
-            desc: "箱根地熱溫泉池現煮的「長壽黑玉子（黑雞蛋）」，剝開後蛋白雪白 Q 彈、沾鹽巴就非常鮮美；二樓展望食堂提供咖哩飯與烏龍麵等全熟食。",
-            tip: "山區海拔高風大較涼，買完黑玉子可進室內休息區享用。"
+            nameZh: "淺草今半（國際通本店）",
+            nameJp: "浅草今半 国際通り本店",
+            address: "東京都台東区西浅草3-1-12",
+            tel: "03-3841-1114",
+            mapCode: "1 012 726*41",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sukiyaki_001.jpg?width=1000",
+            imageCaption: "淺草今半（國際通本店）・百年黑毛和牛壽喜燒",
+            hours: "11:30–20:30（午間御膳 11:30–15:00｜全年無休）",
+            tags: ["創業逾百年和牛名店", "專人桌邊烹調", "午間御膳最超值"],
+            desc: "東京最具代表性的百年和牛壽喜燒老舖，全程由和服店員桌邊代煮頂級黑毛和牛與時蔬，肉質入口即化、鹹甜醬汁極為下飯。",
+            tip: "午間御膳不接受預約，建議 11:15 前抵達排第一輪；不吃生蛋液可出示日文求助卡請店員改附熟食小菜或原味享用。"
           },
           {
-            nameZh: "日本橋玉井（本店｜炭烤天然星鰻箱盒飯・東京備選）",
-            nameJp: "日本橋 玉ゐ 本店",
-            address: "東京都中央区日本橋2-9-9",
-            tel: "03-3272-3227",
-            mapCode: "1 009 452*77",
-            hours: "平日 11:00–14:30、17:00–21:30／假日 11:00–15:30、16:30–21:00",
-            tags: ["米其林推薦天然星鰻", "炭烤/滷煮雙拼箱盒飯", "淋高湯變茶泡飯兩吃"],
-            desc: "坐落於日本橋傳統木造老屋內的天然海鰻（星鰻）專門店，星鰻油脂清爽無土味、肉質鬆軟細緻，全熟炭烤香氣迷人。",
-            tip: "可點「合いのせ（香烤＋滷煮雙拼）」並加點星鰻高湯，享受一飯兩吃的茶泡飯美味。"
-          }
-        ]
-      },
-      {
-        id: "tokyo_classic",
-        icon: "🍱",
-        title: "4. 東京經典熟食（晴空塔／銀座／東京站）",
-        restaurants: [
-          {
-            nameZh: "利久牛舌（東京晴空街道店 6F）",
-            nameJp: "仙台たんや利久 東京ソラマチ店",
-            address: "東京都墨田区押上1-1-2 東京ソラマチ6F",
-            tel: "03-5610-2855",
-            mapCode: "1 015 397*25",
-            hours: "11:00–23:00（全年無休）",
-            tags: ["仙台厚切炭烤牛舌", "牛尾清湯＆麥飯定食", "晴空塔6樓免奔波"],
-            desc: "仙台炭烤牛舌名店，厚切牛舌經職人炭火烤至外脆內嫩、多汁彈牙，搭配清甜牛尾湯與麥飯，全熟食超滿足。",
-            tip: "就在晴空塔 6 樓餐廳街，Day 2 看完夕陽夜景直接下樓用餐超順路。"
-          },
-          {
-            nameZh: "銀座梅林 本店（厚切黑豚炸豬排）",
-            nameJp: "銀座 梅林 本店",
-            address: "東京都中央区銀座7-8-1",
-            tel: "03-3571-0350",
-            mapCode: "1 006 523*18",
-            hours: "11:30–20:30（全年無休）",
-            tags: ["銀座1927年炸豬排老舖", "軟嫩黑豚腰內肉豬排", "招牌滑蛋豬排丼"],
-            desc: "銀座歷史最悠久的炸豬排專門店，使用特製棉籽油酥炸出的黑豚腰內肉（ヒレかつ）外皮金黃酥脆、肉質全熟軟嫩好咬。",
-            tip: "點餐時推薦選「ヒレかつ（腰內肉）」油脂少、口感最嫩，亦可請廚房將滑蛋豬排丼的蛋煮至全熟。"
-          },
-          {
-            nameZh: "敘敘苑燒肉（東京晴空塔城 30F 景觀午間套餐）",
+            nameZh: "敘敘苑燒肉（東京晴空塔城 30F 景觀店）",
             nameJp: "叙々苑 東京スカイツリータウン・ソラマチ店",
             address: "東京都墨田区押上1-1-2 東京ソラマチ30F",
             tel: "03-5610-2728",
@@ -1099,83 +1087,140 @@
         ]
       },
       {
-        id: "chaya_wagashi",
-        icon: "🍵",
-        title: "5. 日式茶屋與和菓子（濱離宮御茶屋・淺草龜十銅鑼燒）",
+        id: "unagi_katsu",
+        icon: "🍱",
+        title: "3. 鰻魚飯＆炸豬排（全熟炭烤與金黃酥炸老舖）",
         restaurants: [
           {
-            nameZh: "濱離宮「中島的御茶屋」（現刷抹茶＋季節和菓子）",
-            nameJp: "浜離宮恩賜庭園 中島の御茶屋",
-            address: "東京都中央区浜離宮庭園1-1",
-            tel: "03-3541-0200",
-            mapCode: "1 006 239*44",
-            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hamarikyu_Gardens_Tokyo_2019.jpg?width=1000",
-            imageCaption: "濱離宮恩賜庭園・池畔「中島的御茶屋」",
-            hours: "09:00–16:45（最後點餐 16:30）",
-            tags: ["池上木橋傳統茶屋", "現刷宇治抹茶＋上生菓子", "賞海水池景歇腳"],
-            desc: "建於海水潮入之池中央小島上的傳統木造茶屋，走過木橋入座即可邊賞松林湖景、邊品嚐現刷抹茶與精緻季節上生菓子。",
-            tip: "備有一般桌椅座位與戶外座席，Day 2 上午散步後在此歇腳喝茶最愜意。"
+            nameZh: "日本橋玉井（本店｜炭烤天然星鰻箱盒飯）",
+            nameJp: "日本橋 玉ゐ 本店",
+            address: "東京都中央区日本橋2-9-9",
+            tel: "03-3272-3227",
+            mapCode: "1 009 452*77",
+            hours: "平日 11:00–14:30、17:00–21:30／假日 11:00–15:30、16:30–21:00",
+            tags: ["米其林推薦天然星鰻", "炭烤/滷煮雙拼箱盒飯", "淋高湯變茶泡飯兩吃"],
+            desc: "坐落於日本橋傳統木造老屋內的天然海鰻（星鰻）專門店，星鰻油脂清爽無土味、肉質鬆軟細緻，全熟炭烤香氣迷人。",
+            tip: "可點「合いのせ（香烤＋滷煮雙拼）」並加點星鰻高湯，享受一飯兩吃的茶泡飯美味。"
           },
           {
-            nameZh: "淺草龜十（東京三大銅鑼燒名店）",
-            nameJp: "御菓子司 亀十（浅草雷門前）",
-            address: "東京都台東区雷門2-18-11",
-            tel: "03-3841-2210",
-            mapCode: "1 012 729*72",
-            hours: "10:00–19:00（全年無休，售完為止）",
-            tags: ["東京三大銅鑼燒之首", "鬆軟如舒芙蕾餅皮", "十勝紅豆／白豆沙雙口味"],
-            desc: "就在淺草雷門斜對面的百年和菓子名店，手工煎製的銅鑼燒餅皮鬆軟帶有淡淡焦香，內餡飽滿不甜膩。",
-            tip: "黑豆沙（紅豆）與白豆沙兩種口味都很受歡迎，常溫可放 2–3 天，最適合買回飯店配熱茶。"
+            nameZh: "銀座梅林 本店（厚切黑豚炸豬排）",
+            nameJp: "銀座 梅林 本店",
+            address: "東京都中央区銀座7-8-1",
+            tel: "03-3571-0350",
+            mapCode: "1 006 523*18",
+            hours: "11:30–20:30（全年無休）",
+            tags: ["銀座1927年炸豬排老舖", "軟嫩黑豚腰內肉豬排", "招牌滑蛋豬排丼"],
+            desc: "銀座歷史最悠久的炸豬排專門店，使用特製棉籽油酥炸出的黑豚腰內肉（ヒレかつ）外皮金黃酥脆、肉質全熟軟嫩好咬。",
+            tip: "點餐時推薦選「ヒレかつ（腰內肉）」油脂少、口感最嫩，亦可請廚房將滑蛋煮至全熟。"
+          }
+        ]
+      },
+      {
+        id: "fuji_hakone_special",
+        icon: "🥚",
+        title: "4. 富士箱根特色熟食（大涌谷黑玉子・湖畔漢堡排・天丼）",
+        restaurants: [
+          {
+            nameZh: "大涌谷長壽黑玉子＆展望食堂（黑咖哩飯・山菜烏龍麵）",
+            nameJp: "大涌谷くろたまご館・大涌谷駅食堂",
+            address: "神奈川県足柄下郡箱根町仙石原1251",
+            tel: "0460-84-9605",
+            mapCode: "57 274 714*55",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Mount_Fuji_from_Owakudani%2C_Hakone%2C_Japan2.jpg?width=1000",
+            imageCaption: "大涌谷展望台與地熱現煮長壽黑玉子",
+            hours: "09:00–16:30（食堂 10:30–15:30）",
+            tags: ["地熱現煮長壽黑玉子", "大涌谷特製黑咖哩飯", "熱騰騰山菜烏龍麵"],
+            desc: "箱根地熱溫泉池現煮的「長壽黑玉子（黑雞蛋）」，剝開後蛋白雪白 Q 彈、沾鹽巴就非常鮮美；二樓展望食堂提供黑咖哩飯與烏龍麵等全熟食。",
+            tip: "山區海拔高風大較涼，買完黑玉子可進室內休息區享用。"
+          },
+          {
+            nameZh: "富士河口湖・甲州牛漢堡排＆江戶前天丼（全熟海陸雙享）",
+            nameJp: "河口湖 甲州牛ハンバーグ・天ぷら定食",
+            address: "山梨県南都留郡富士河口湖町船津3371",
+            tel: "0555-72-3555",
+            mapCode: "161 272 441*22",
+            tags: ["山梨品牌甲州牛漢堡排", "全熟炸蝦與時蔬天丼", "附設專屬停車位"],
+            desc: "在河口湖或山中湖畔享用鐵板現煎多汁甲州牛漢堡排，或金黃酥脆的全熟炸蝦、穴子魚天丼，滿足想吃肉又想吃熟食海鮮的需求。",
+            tip: "點天丼或漢堡排時若有附半熟溫泉蛋，可出示日文卡請店家換成全熟煎蛋或移除。"
+          }
+        ]
+      },
+      {
+        id: "ramen_teishoku",
+        icon: "🍜",
+        title: "5. 拉麵＆日式定食（暖胃熱湯麵・牛舌定食・茶屋抹茶）",
+        restaurants: [
+          {
+            nameZh: "利久牛舌（東京晴空街道店 6F）",
+            nameJp: "仙台たんや利久 東京ソラマチ店",
+            address: "東京都墨田区押上1-1-2 東京ソラマチ6F",
+            tel: "03-5610-2855",
+            mapCode: "1 015 397*25",
+            hours: "11:00–23:00（全年無休）",
+            tags: ["仙台厚切炭烤牛舌", "牛尾清湯＆麥飯定食", "東京車站一番街亦有分店"],
+            desc: "仙台炭烤牛舌名店，厚切牛舌經職人炭火烤至外脆內嫩、多汁彈牙，搭配清甜牛尾湯與麥飯，全熟食超滿足。",
+            tip: "晴空塔 6 樓與東京車站一番街皆有分店，無論 Day 1 或 Day 5 在市區用餐都極方便。"
+          },
+          {
+            nameZh: "東京站／新宿一風堂拉麵＆大戶屋日式定食",
+            nameJp: "一風堂・大戸屋ごはん処（東京・新宿エリア）",
+            address: "東京都千代田区丸の内1-9-1 東京駅一番街",
+            tel: "03-3211-0001",
+            mapCode: "1 009 441*33",
+            hours: "10:30–22:30（全年無休）",
+            tags: ["熱騰騰豚骨／醬油拉麵", "現烤花魚與雞肉黑醋定食", "Day 1 晚班機抵達最暖胃"],
+            desc: "遍布東京車站、新宿與上野各大商圈的經典拉麵與現做日式家庭定食，選擇豐富、全熟食且座位舒適。",
+            tip: "Day 1 若搭晚班機抵達東京市區，在飯店附近吃碗熱拉麵或烤魚定食最省心。"
           }
         ]
       }
     ];
 
     /* ============================================================
-       4. 6 張全螢幕放大「日文點餐＆自駕求助卡」資料
+       4. 6 張全螢幕放大「日文溝通求助卡」資料
        ============================================================ */
     const orderingCardsData = [
       {
         emoji: "🚫🐟",
-        zh: "1. 完全不吃生魚片與生食",
-        jp: "刺身や生ものは一切食べられません。すべて火を通した料理でお願いします。",
-        romaji: "Sashimi ya namamono wa issai taberaremasen. Subete hi wo toshita ryouri de onegaishimasu.",
-        sub: "進入任何餐廳點餐時直接出示，請店家全部提供加熱全熟料理"
+        zh: "1. 不吃生魚片與生食",
+        jp: "生魚・お刺身・生ものは食べられません。",
+        romaji: "Namazakana, o-sashimi, namamono wa taberaremasen.",
+        sub: "進入任何餐廳點餐時直接出示，明確告知不吃生魚片與任何生食"
       },
       {
         emoji: "🥚🔥",
-        zh: "2. 壽喜燒不沾生蛋／溫泉旅館全熟食",
-        jp: "生卵は食べられません。火を通した小鉢や料理に変更できますか？",
-        romaji: "Namatamago wa taberaremasen. Hi wo toshita kobachi ya ryouri ni henkou dekimasu ka?",
-        sub: "吃淺草今半壽喜燒或入住河口湖溫泉旅館時出示，請店家改附熟食小菜或全熟料理"
+        zh: "2. 壽喜燒／旅館料理請全熟・不附生蛋",
+        jp: "生卵なしで、すべて加熱した料理でお願いします。",
+        romaji: "Namatamago nashi de, subete kanetsu shita ryouri de onegaishimasu.",
+        sub: "吃淺草今半壽喜燒或入住河口湖溫泉旅館時出示，請店家全熟烹調且不附生蛋"
       },
       {
         emoji: "🌶️🚫",
-        zh: "3. 不要芥末與七味辣粉",
-        jp: "わさび・唐辛子・辛い調味料は抜きでお願いします。",
-        romaji: "Wasabi, tougarashi, karai choumiryou wa nuki de onegaishimasu.",
-        sub: "點鰻魚飯、豬排、麵食或定食時出示，請廚房不要加芥末、七味粉或辣醬"
+        zh: "3. 不加芥末與辛辣物",
+        jp: "わさび抜きでお願いします。",
+        romaji: "Wasabi nuki de onegaishimasu.",
+        sub: "點鰻魚飯、定食或麵食時出示，請廚房不要加芥末與辛辣調味料"
       },
       {
         emoji: "🪑👴",
-        zh: "4. 希望有靠背椅子的座位",
-        jp: "腰が痛くなりにくい、背もたれのある椅子の席をお願いします。",
-        romaji: "Koshi ga itaku narinikui, semotare no aru isu no seki wo onegaishimasu.",
-        sub: "請店員優先安排有靠背的桌椅座位，避免盤腿或跪坐榻榻米不適"
+        zh: "4. 請給有靠背椅子的座位",
+        jp: "テーブル席（椅子席）をお願いします。",
+        romaji: "Teeburu-seki (isu-seki) wo onegaishimasu.",
+        sub: "請店員優先安排有靠背的桌椅座位，免跪坐或盤腿榻榻米"
       },
       {
         emoji: "🍵💧",
-        zh: "5. 請給常溫開水或熱茶",
-        jp: "氷なしの常温のお水、または温かいお茶をいただけますか？",
-        romaji: "Koori nashi no jouon no o-mizu, matawa atatakai o-cha wo itadakemasu ka?",
-        sub: "日本餐廳預設提供冰塊水，想喝常溫開水或無糖熱茶時直接出示"
+        zh: "5. 請給常溫水或熱茶",
+        jp: "お湯、または温かいお茶をいただけますか？",
+        romaji: "O-yu, matawa atatakai o-cha wo itadakemasu ka?",
+        sub: "日本餐廳預設提供冰塊水，想喝常溫白開水或熱茶時直接出示"
       },
       {
         emoji: "⛽🚗",
-        zh: "6. 日本自駕加油站專用語（普通汽油加滿、刷卡）",
-        jp: "レギュラー満タン、クレジットカードでお願いします。",
-        romaji: "Regyuraa mantan, kurejitto kaado de onegaishimasu.",
-        sub: "Day 4 還車前到人工加油站出示（一般休旅車與房車皆加紅色油槍 Regular 普通汽油）"
+        zh: "6. 自駕加油站加滿 Regular 普通汽油",
+        jp: "レギュラー満タンでお願いします。",
+        romaji: "Regyuraa mantan de onegaishimasu.",
+        sub: "Day 5 返回東京還車前到人工加油站出示（一般房車與休旅車皆加紅色油槍 Regular 普通汽油）"
       }
     ];
 
@@ -1183,18 +1228,18 @@
        5. 12 項自駕＆慢旅打包清單資料
        ============================================================ */
     const checklistItems = [
-      { id: "j1", text: "台灣駕照正本＋駕照日文譯本＋護照（自駕取車三寶，缺一不可！）", tag: "自駕必備" },
-      { id: "j2", text: "預約日本租車（含 NOC 全險）與 ETC 卡片確認單", tag: "自駕必備" },
-      { id: "j3", text: "Visit Japan Web 入境 QR Code 與電子機票、飯店／溫泉旅館確認單", tag: "證件" },
-      { id: "j4", text: "防風保暖外套（大涌谷海拔逾千公尺與河口湖早晚溫差大）", tag: "衣物" },
-      { id: "j5", text: "好穿脫且防滑的平底鞋（寺院脫鞋參觀與神社石階步道必備）", tag: "衣物" },
-      { id: "j6", text: "日幣現金（淺草寺/神社香油錢、部分停車場與老舖點心僅收現金）", tag: "金錢" },
-      { id: "j7", text: "實體海外回饋信用卡（租車押金、ETC 結算與加油站刷卡用）", tag: "金錢" },
-      { id: "j8", text: "日本 5 日高速 eSIM / SIM 卡（車機與手機 Google 地圖導航必備）", tag: "3C" },
-      { id: "j9", text: "手機車用支架、雙孔車充頭與充電線（車上導航與手機不斷電）", tag: "3C" },
+      { id: "j1", text: "台灣駕照正本＋駕照日文譯本＋護照（日本自駕取車三寶，缺一不可！）", tag: "自駕必備" },
+      { id: "j2", text: "日本 4 天 3 夜（72H）租車確認單（含 NOC 全險）與 ETC 卡片預約紀錄", tag: "自駕必備" },
+      { id: "j3", text: "Visit Japan Web 入境 QR Code、電子機票、東京1晚與河口湖連住3晚訂單", tag: "證件" },
+      { id: "j4", text: "防風保暖外套（大涌谷海拔逾千公尺與河口湖早晚溫差大必備）", tag: "衣物" },
+      { id: "j5", text: "好穿脫且防滑的平底鞋（新倉淺間神社石階、西湖合掌村與寺院脫鞋必備）", tag: "衣物" },
+      { id: "j6", text: "日幣現金（神社香油錢、忍野八海駐車場與部分老舖點心僅收現金）", tag: "金錢" },
+      { id: "j7", text: "實體海外回饋信用卡（租車押金、ETC 過路費結算與加油站刷卡用）", tag: "金錢" },
+      { id: "j8", text: "日本 5 日高速 eSIM / SIM 卡（Google 地圖導航與查詢即時路況必備）", tag: "3C" },
+      { id: "j9", text: "手機車用支架、雙孔車充頭與充電線（車上導航與手機拍照不斷電）", tag: "3C" },
       { id: "j10", text: "個人常備藥、暈車藥（河口湖往箱根御殿場山路多彎道備用）", tag: "醫藥" },
-      { id: "j11", text: "輕便摺疊晴雨傘（山區天氣多變，隨身放車上最安心）", tag: "生活" },
-      { id: "j12", text: "輕巧保溫瓶＆摺疊購物袋（裝休憩站與東京車站伴手禮）", tag: "生活" }
+      { id: "j11", text: "輕便摺疊晴雨傘（富士山區天氣多變，隨身放車上最安心）", tag: "生活" },
+      { id: "j12", text: "輕巧保溫瓶＆摺疊購物袋（裝談合坂休息站與東京伴手禮）", tag: "生活" }
     ];
 
     /* ============================================================
@@ -1203,43 +1248,43 @@
     const practicalGuidesData = [
       {
         icon: "🚗",
-        title: "① 日本自駕取還車、ETC 過路費與加油攻略",
+        title: "① 日本自駕證件與 ETC 租車攻略（72 小時取還車重點）",
         badge: "自駕必讀",
         points: [
           "【取車三寶缺一不可】：取車櫃檯務必出示「台灣駕照正本」＋「監理站核發駕照日文譯本」＋「有效護照」（國際駕照在日本不適用）。",
-          "【取車點建議】：Day 3 一早建議選在「新宿西口、立川或八王子」一帶取車，直接銜接中央自動車道往富士山，避開東京市中心複雜車流。",
-          "【右駕口訣與禮讓】：牢記「左轉小彎、右轉大彎」，見紅色倒三角「止まれ」標誌務必輪胎完全停定 3 秒再起步，斑馬線絕對禮讓行人；租車時加購 NOC 全險並預約 ETC 卡，還車時於櫃檯一併結算過路費。",
-          "【還車加油】：Day 4 還車前在門市附近加油站加滿「Regular（紅色油槍・普通汽油：レギュラー満タン）」並保留收據交給店員驗車。"
+          "【取車點建議】：Day 2 一早建議選在「新宿西口、立川或八王子」一帶取車，直接銜接中央自動車道往河口湖，避開東京市中心複雜首都高車流。",
+          "【ETC 卡片與保險】：預訂租車時一併加購「NOC 營業損失賠償全險」並預約「ETC 卡片」（中央道與東名高速走 ETC 專用道免停車抽票），還車時在門市櫃檯一併結算過路費。",
+          "【還車加油】：Day 5 返回東京還車前，請至鄰近人工加油站出示本網頁日文卡，加滿「Regular（紅色油槍・普通汽油：レギュラー満タン）」並保留收據驗車。"
         ]
       },
       {
-        icon: "🥩",
-        title: "② 淺草今半壽喜燒排隊＆溫泉旅館「全熟食」備註技巧",
-        badge: "餐食攻略",
+        icon: "🛣️",
+        title: "② 東京⇄河口湖⇄箱根塞車與停車避雷",
+        badge: "路況與停車",
         points: [
-          "【淺草今半午間排隊技巧】：國際通本店的午間御膳（11:30–15:00）價格最超值且午餐時段不開放預約，建議 11:15 前抵達門口登記第一輪入座，不用久等。",
-          "【壽喜燒不沾生蛋】：日本壽喜燒預設附生雞蛋沾肉，若同行家人不敢吃生蛋，點餐時直接出示分頁二的日文求助卡 #2，請店員改附熟食小菜或直接原味享用即可。",
-          "【河口湖溫泉旅館全熟食備註】：預訂河口湖一泊二食溫泉旅館時，請在訂單備註欄填入「生魚片や刺身など生ものは食べられません。すべて火を通した料理でお願いします」，入住 Check-in 時再出示求助卡確認一次最保險。"
+          "【去程避塞】：Day 2 建議早上 07:30–08:30 出發上中央自動車道（調布～八王子路段平日 8 點後易車多）；新倉富士淺間神社建議 09:00 前抵達最容易停入免費停車場。",
+          "【箱根一日自駕動線】：Day 4 建議 08:00 前從河口湖出發走御殿場／乙女峠進箱根，先衝「箱根神社」避開水上鳥居排隊人潮，再搭海賊船與上大涌谷；若下午大涌谷山頂停車場滿位，可改停「早雲山站」或「桃源臺站」搭一段空中纜車上去。",
+          "【回程塞車緩衝】：Day 5 從河口湖開回東京走中央自動車道（小佛隧道前後下午常塞車），務必保留 30～60 分鐘交通緩衝，避免影響後續用餐與搭機時間。"
         ]
       },
       {
-        icon: "🗻",
-        title: "③ 河口湖與箱根停車、富士山能見度與雨天備案",
-        badge: "天氣與停車",
+        icon: "♨️",
+        title: "③ 河口湖連住 3 晚溫泉禮儀與全熟食預約技巧",
+        badge: "連住與餐食",
         points: [
-          "【停車重點】：新倉富士淺間神社建議早上 9 點前抵達較易停入免費停車場；大石公園、西湖療癒之里根場、不動茶屋與箱根神社皆附設大型停車場。若下午箱根大涌谷山頂停車場滿位，可改停「早雲山站」或「桃源臺站」搭一段空中纜車上去。",
-          "【富士山黃金賞景時間】：早晨 7:00～10:00 富士山最容易完整露臉，中午後水氣上升易起雲霧遮頂，因此將新倉富士淺間神社與大石公園排在上午時段。",
-          "【雨天／濃霧備案】：若遇下雨或濃霧看不到富士山，河口湖可改去全室內的「久保田一竹美術館（和服染織藝術＋庭園茶室）」或「河口湖音樂盒之森美術館」；箱根可改去「箱根雕刻森林美術館（含天然足湯）」或「箱根玻璃之森美術館」。"
+          "【連住 3 晚省心提醒】：連住期間每天出門前可將個人貴重物品與護照隨身攜帶，旅館會依需求提供毛巾更換與垃圾清理，完全免天天打包換飯店。",
+          "【溫泉大浴場基本禮儀】：進入浴池前務必先在淋浴區將身體沖洗乾淨；長髮需盤起不入水、毛巾不可浸入溫泉池中、刺青旅客需事先確認是否可使用私人貸切風呂。",
+          "【旅館全熟食事前備註】：訂房時請在備註欄填入「生魚片や刺身など生ものは食べられません。すべて加熱した料理でお願いします」，Check-in 時再出示分頁二的日文求助卡確認一次，即可安心享用和牛陶板燒、烤魚與鍋物會席。"
         ]
       },
       {
         icon: "✈️",
-        title: "④ 羽田／成田機場進市區＆第 4 晚住宿選點建議",
-        badge: "交通住宿",
+        title: "④ 羽田／成田機場進出交通時間對照（配合第 1＆5 天彈性班機）",
+        badge: "機場交通",
         points: [
-          "【羽田機場進市區（約 13～30 分鐘）】：離東京市中心最近！搭「東京單軌電車」到濱松町站僅 13 分鐘，或搭「京急電鐵」直達品川站僅 13–15 分鐘，Day 1 與 Day 5 可運用的時間最充裕。",
-          "【成田機場進市區（約 36～53 分鐘）】：搭「京成 Skyliner」到日暮里／上野僅 36–41 分鐘，或搭「成田特快 N'EX」直達東京車站約 53 分鐘、新宿約 80 分鐘。",
-          "【第 4 晚住宿黃金選點】：Day 4 傍晚開回東京還車後，最後一晚強烈建議入住「品川、東京車站或上野」一帶飯店——隔天 Day 5 無論班機訂在幾點，都有直達羽田或成田的機場快線，拖著伴手禮行李完全免轉車！"
+          "【羽田機場（HND）進市區｜最快 13～30 分鐘】：距離東京市區最近！搭「東京單軌電車」到濱松町站僅 13 分鐘，或搭「京急電鐵」直達品川站僅 13–15 分鐘（到淺草站約 35 分鐘），Day 1 與 Day 5 可運用的時間最充裕。",
+          "【成田機場（NRT）進市區｜約 36～53 分鐘】：搭「京成 Skyliner」直達日暮里／上野僅 36–41 分鐘，或搭「成田特快 N'EX」直達東京車站約 53 分鐘、新宿站約 80 分鐘。",
+          "【第 1 晚住宿建議】：若訂到新宿西側、上野或東京車站周邊飯店，無論羽田或成田進出都有直達快線，且隔天 Day 2 一早取車往河口湖也極為順路。"
         ]
       }
     ];
@@ -1247,8 +1292,8 @@
     /* ============================================================
        7. 狀態管理、內聯 SVG 備援圖與安全 localStorage
        ============================================================ */
-    const STORAGE_KEY_FONT = "japan_fuji_2027_v2_font";
-    const STORAGE_KEY_CHECKLIST = "japan_fuji_2027_v2_checklist";
+    const STORAGE_KEY_FONT = "japan_fuji_2027_kawaguchiko_font";
+    const STORAGE_KEY_CHECKLIST = "japan_fuji_2027_kawaguchiko_checklist";
 
     let currentDayFilter = "all";
     let currentFoodFilter = "all";
@@ -1257,7 +1302,7 @@
 
     // 內聯富士山藍 (#EBF1F6 / #2B5B84) SVG 風景插畫備援，保證任何網路環境都不會破圖
     function getFallbackSvgDataUri(titleText) {
-      const safeLabel = String(titleText || "富士山與庭園慢旅")
+      const safeLabel = String(titleText || "河口湖與富士山慢旅")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1309,11 +1354,11 @@
       if (mode === "large") {
         htmlEl.classList.add("large-font");
         btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-fuji-blue text-white";
-        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-slateInk-sub hover:text-fuji-deep hover:bg-white";
+        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
       } else {
         htmlEl.classList.remove("large-font");
         btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-fuji-blue text-white";
-        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-slateInk-sub hover:text-fuji-deep hover:bg-white";
+        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
       }
       safeSetStorage(STORAGE_KEY_FONT, mode);
     }
@@ -1331,7 +1376,7 @@
           btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-blue text-white";
         } else {
           panel.classList.add("hidden");
-          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-fuji-deep hover:bg-mist-border/60";
+          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-fuji-tint text-ink-main hover:bg-mist-border/60";
         }
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1354,12 +1399,12 @@
               loading="lazy"
               onerror="this.onerror=null;this.src='${escapeAttr(fallbackUri)}';"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-            <span class="absolute bottom-3 right-3 bg-slateInk-main/85 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <span class="absolute bottom-3 right-3 bg-ink-main/85 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
               <span>🔍</span>
               <span>點擊看大圖</span>
             </span>
           </button>
-          ${obj.imageCaption ? `<p class="text-xs text-slateInk-sub mt-1.5 px-1 font-medium">${obj.imageCaption}</p>` : ""}
+          ${obj.imageCaption ? `<p class="text-xs text-ink-sub mt-1.5 px-1 font-medium">${obj.imageCaption}</p>` : ""}
         </div>
       `;
     }
@@ -1373,7 +1418,7 @@
         const isActive = String(btn.dataset.day) === String(dayVal);
         btn.className = isActive
           ? "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-fuji-blue text-white"
-          : "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint";
+          : "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint";
       });
       renderItinerary();
     }
@@ -1391,11 +1436,11 @@
             : "";
 
           const closedBadgeHtml = item.closedWarning
-            ? `<span class="inline-block bg-warmTip-bg text-warmTip-text border border-warmTip-border font-black text-xs px-2.5 py-1 rounded-full">⚠️ ${item.closedWarning}</span>`
+            ? `<span class="inline-block bg-alertBox-bg text-alertBox-text border border-alertBox-border font-black text-xs px-2.5 py-1 rounded-full">⚠️ ${item.closedWarning}</span>`
             : "";
 
           const badgesHtml = item.badges.map((b) =>
-            `<span class="inline-flex items-center bg-fuji-tint text-fuji-deep border border-mist-border px-2.5 py-1 rounded-xl text-xs font-bold">${b}</span>`
+            `<span class="inline-flex items-center bg-fuji-tint text-ink-main border border-mist-border px-2.5 py-1 rounded-xl text-xs font-bold">${b}</span>`
           ).join("");
 
           const photoHtml = buildPhotoCardHtml(item);
@@ -1405,13 +1450,13 @@
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3.5">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-block bg-fuji-tint text-fuji-deep border border-mist-border font-bold text-xs px-3 py-1 rounded-full">${item.time}</span>
+                    <span class="inline-block bg-fuji-tint text-fuji-blue border border-mist-border font-bold text-xs px-3 py-1 rounded-full">${item.time}</span>
                     ${shrineTagHtml}
                     ${closedBadgeHtml}
-                    <span class="text-xs font-mono font-bold text-slateInk-sub">TEL: ${item.tel}</span>
+                    <span class="text-xs font-mono font-bold text-ink-sub">TEL: ${item.tel}</span>
                   </div>
-                  <h4 class="text-lg sm:text-xl font-black text-fuji-deep leading-snug">${item.nameZh}</h4>
-                  <p class="font-jp text-xs sm:text-sm font-bold text-slateInk-sub">${item.nameJp}</p>
+                  <h4 class="text-lg sm:text-xl font-black text-ink-main leading-snug">${item.nameZh}</h4>
+                  <p class="font-jp text-xs sm:text-sm font-bold text-ink-sub">${item.nameJp}</p>
                 </div>
                 <button type="button"
                   onclick="openNavModal('${escapeAttr(item.nameZh)}', '${escapeAttr(item.nameJp)}', '${escapeAttr(item.address)}', '${escapeAttr(item.tel)}', '${escapeAttr(item.mapCode)}', '${escapeAttr(item.navNote)}')"
@@ -1425,9 +1470,9 @@
 
               <div class="flex flex-wrap gap-1.5 mb-3.5">${badgesHtml}</div>
 
-              <div class="space-y-2 text-sm text-slateInk-main leading-relaxed bg-mist-bg rounded-2xl p-4 border border-mist-border">
-                <p><span class="font-black text-fuji-deep">🧭 交通與動線：</span><span class="text-slateInk-sub">${item.transport}</span></p>
-                <p><span class="font-black text-warmTip-text">✨ 行程亮點：</span>${item.highlight}</p>
+              <div class="space-y-2 text-sm text-ink-main leading-relaxed bg-mist-bg rounded-2xl p-4 border border-mist-border">
+                <p><span class="font-black text-ink-main">🧭 交通與動線：</span><span class="text-ink-sub">${item.transport}</span></p>
+                <p><span class="font-black text-alertBox-text">✨ 行程亮點：</span>${item.highlight}</p>
               </div>
             </article>
           `;
@@ -1440,14 +1485,14 @@
                 <span class="inline-block bg-fuji-blue text-white px-3 py-1 rounded-full text-xs font-black tracking-wide">
                   DAY ${dayObj.day}
                 </span>
-                <span class="inline-block bg-fuji-tint text-fuji-deep border border-mist-border px-3 py-1 rounded-full text-xs font-bold">
-                  📍 ${dayObj.area}
+                <span class="inline-block bg-fuji-tint text-fuji-blue border border-mist-border px-3 py-1 rounded-full text-xs font-bold">
+                  🏨 ${dayObj.area}
                 </span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-black leading-snug text-fuji-deep">${dayObj.title}</h3>
-              <p class="text-slateInk-sub text-sm mt-1.5 font-medium">${dayObj.subtitle}</p>
+              <h3 class="text-xl sm:text-2xl font-black leading-snug text-ink-main">${dayObj.title}</h3>
+              <p class="text-ink-sub text-sm mt-1.5 font-medium">${dayObj.subtitle}</p>
               ${dayObj.dayNotice ? `
-                <div class="mt-3.5 bg-warmTip-bg border border-warmTip-border text-warmTip-text rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed">
+                <div class="mt-3.5 bg-alertBox-bg border border-alertBox-border text-alertBox-text rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed">
                   ${dayObj.dayNotice}
                 </div>
               ` : ""}
@@ -1467,7 +1512,7 @@
         const isActive = btn.dataset.food === catId;
         btn.className = isActive
           ? "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-fuji-blue text-white"
-          : "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-slateInk-main border border-mist-border hover:bg-fuji-tint";
+          : "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-fuji-tint";
       });
       renderFoodSection();
     }
@@ -1481,7 +1526,7 @@
       container.innerHTML = filtered.map((cat) => {
         const cardsHtml = cat.restaurants.map((r) => {
           const tagsHtml = r.tags.map((t) =>
-            `<span class="bg-fuji-tint text-fuji-deep border border-mist-border text-xs font-bold px-2.5 py-0.5 rounded-lg">${t}</span>`
+            `<span class="bg-fuji-tint text-ink-main border border-mist-border text-xs font-bold px-2.5 py-0.5 rounded-lg">${t}</span>`
           ).join("");
 
           const photoHtml = buildPhotoCardHtml({
@@ -1499,17 +1544,17 @@
             <div class="bg-white rounded-3xl border border-mist-border p-5 shadow-sm flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="bg-mist-bg text-slateInk-main border border-mist-border text-xs font-bold px-2.5 py-1 rounded-xl">🕒 ${r.hours}</span>
-                  <span class="text-xs font-mono font-bold text-slateInk-sub">TEL: ${r.tel}</span>
+                  <span class="bg-mist-bg text-ink-main border border-mist-border text-xs font-bold px-2.5 py-1 rounded-xl">🕒 ${r.hours}</span>
+                  <span class="text-xs font-mono font-bold text-ink-sub">TEL: ${r.tel}</span>
                 </div>
                 <div>
-                  <h5 class="text-lg font-black text-fuji-deep">${r.nameZh}</h5>
-                  <p class="font-jp text-xs sm:text-sm font-bold text-slateInk-sub mt-0.5">${r.nameJp}</p>
+                  <h5 class="text-lg font-black text-ink-main">${r.nameZh}</h5>
+                  <p class="font-jp text-xs sm:text-sm font-bold text-ink-sub mt-0.5">${r.nameJp}</p>
                 </div>
                 ${photoHtml}
                 <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
-                <p class="text-sm text-slateInk-sub leading-relaxed">${r.desc}</p>
-                <div class="bg-warmTip-bg border border-warmTip-border rounded-2xl p-3 text-xs sm:text-sm text-warmTip-text leading-relaxed">
+                <p class="text-sm text-ink-sub leading-relaxed">${r.desc}</p>
+                <div class="bg-alertBox-bg border border-alertBox-border rounded-2xl p-3 text-xs sm:text-sm text-alertBox-text leading-relaxed">
                   <span class="font-black">💡 點餐與貼心提醒：</span>${r.tip}
                 </div>
               </div>
@@ -1525,7 +1570,7 @@
 
         return `
           <div class="space-y-3">
-            <h4 class="text-lg sm:text-xl font-black text-fuji-deep flex items-center gap-2 pl-1">
+            <h4 class="text-lg sm:text-xl font-black text-ink-main flex items-center gap-2 pl-1">
               <span>${cat.icon}</span>
               <span>${cat.title}</span>
             </h4>
@@ -1542,11 +1587,11 @@
           class="text-left bg-mist-bg hover:bg-white border border-mist-border hover:border-fuji-blue rounded-2xl p-4 transition-colors flex flex-col justify-between gap-2.5 active:scale-95">
           <div class="flex items-start justify-between gap-2 w-full">
             <span class="text-2xl">${card.emoji}</span>
-            <span class="text-xs font-bold bg-white text-fuji-deep border border-mist-border px-2.5 py-1 rounded-full">點擊放大 ↗</span>
+            <span class="text-xs font-bold bg-white text-fuji-blue border border-mist-border px-2.5 py-1 rounded-full">點擊放大 ↗</span>
           </div>
           <div>
-            <p class="font-black text-fuji-deep text-base leading-snug">${card.zh}</p>
-            <p class="font-jp text-sm font-bold text-slateInk-sub mt-1.5 leading-snug">${card.jp}</p>
+            <p class="font-black text-ink-main text-base leading-snug">${card.zh}</p>
+            <p class="font-jp text-sm font-bold text-ink-sub mt-1.5 leading-snug">${card.jp}</p>
           </div>
         </button>
       `).join("");
@@ -1577,8 +1622,8 @@
         return `
           <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-colors select-none ${
             isChecked
-              ? "bg-fuji-tint border-mist-border text-slateInk-sub"
-              : "bg-white border-mist-border hover:bg-mist-bg text-slateInk-main"
+              ? "bg-fuji-tint border-mist-border text-ink-sub"
+              : "bg-white border-mist-border hover:bg-mist-bg text-ink-main"
           }">
             <input type="checkbox" ${isChecked ? "checked" : ""}
               onchange="toggleChecklistItem('${item.id}', this.checked)"
@@ -1589,7 +1634,7 @@
                   ? "bg-fuji-blue text-white"
                   : item.tag === "自駕必備"
                     ? "bg-torii-tint text-torii-accent border border-torii-accent/20"
-                    : "bg-fuji-tint text-fuji-deep border border-mist-border"
+                    : "bg-fuji-tint text-fuji-blue border border-mist-border"
               }">${item.tag}</span>
               <p class="text-sm font-bold leading-snug ${isChecked ? "line-through opacity-75" : ""}">${item.text}</p>
             </div>
@@ -1628,14 +1673,14 @@
               <div class="flex items-center gap-3 min-w-0">
                 <span class="text-2xl flex-shrink-0">${g.icon}</span>
                 <div class="min-w-0">
-                  <span class="inline-block text-[11px] font-black bg-fuji-tint text-fuji-deep border border-mist-border px-2 py-0.5 rounded-md mb-0.5">${g.badge}</span>
-                  <h4 class="font-black text-fuji-deep text-base sm:text-lg leading-snug">${g.title}</h4>
+                  <span class="inline-block text-[11px] font-black bg-fuji-tint text-fuji-blue border border-mist-border px-2 py-0.5 rounded-md mb-0.5">${g.badge}</span>
+                  <h4 class="font-black text-ink-main text-base sm:text-lg leading-snug">${g.title}</h4>
                 </div>
               </div>
-              <span id="guide-arrow-${idx}" class="text-slateInk-sub font-bold text-xs sm:text-sm flex-shrink-0">${openByDefault ? "▲ 收合" : "▼ 展開"}</span>
+              <span id="guide-arrow-${idx}" class="text-ink-sub font-bold text-xs sm:text-sm flex-shrink-0">${openByDefault ? "▲ 收合" : "▼ 展開"}</span>
             </button>
             <div id="guide-body-${idx}" class="${openByDefault ? "" : "hidden"} px-5 pb-5 pt-1 border-t border-mist-border bg-mist-bg">
-              <ul class="list-disc pl-5 space-y-2 text-sm text-slateInk-main pt-2">
+              <ul class="list-disc pl-5 space-y-2 text-sm text-ink-main pt-2">
                 ${listHtml}
               </ul>
             </div>
