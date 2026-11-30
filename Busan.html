@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 春遊釜山＆慶州｜5天4夜海景海鮮慢旅</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- 日雜感溫暖米白＋微量櫻花粉純色設計系統（嚴禁任何漸層色） -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            kr: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            linen: {
+              bg: '#F9F7F4',      // 溫暖淺米白／亞麻白（全站底色，完全不偏粉）
+              soft: '#F3EFEA',    // 溫潤淺亞麻灰（每日行程標頭、次要區塊）
+              border: '#E6E0D8',  // 淺暖灰（卡片邊框與分隔線）
+            },
+            ink: {
+              main: '#2D2A28',    // 溫潤深炭灰（主文字）
+              sub: '#6B6560',     // 暖灰（次要說明文字）
+            },
+            sakura: {
+              accent: '#C96B80',  // 微量點綴櫻花粉（細飾條、選中狀態、Day 膠囊、進度條）
+              hover: '#B55A6E',   // 點綴櫻花粉懸停
+              tint: '#FAF0F2',    // 極淡櫻花標籤底
+              border: '#EBD0D6',  // 柔和櫻花細邊框
+            },
+            taxi: {
+              btn: '#3D3835',     // 溫潤深炭褐（給司機看按鈕，高對比不增粉感）
+              hover: '#292523',   // 按鈕懸停
+            },
+            amberTip: {
+              bg: '#FDF5E8',      // 暖杏色底（公休日與長輩提醒）
+              text: '#8C5319',    // 深琥珀字
+              border: '#E8D2B0',  // 暖杏邊框
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基礎字體與平滑捲動 */
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+
+    /* 長輩友善大字體模式：等比放大全站文字與行距 */
+    html.large-font {
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    html.large-font p,
+    html.large-font li {
+      line-height: 1.85;
+    }
+
+    @media (min-width: 768px) {
+      html.large-font {
+        font-size: 20.5px;
+      }
+    }
+
+    body {
+      background-color: #F9F7F4;
+      color: #2D2A28;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 隱藏橫向捲動條但保留手機左右滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 彈窗柔和進場動畫 */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalPop 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sakura-tint selection:text-ink-main">
+
+  <!-- ==================== 頂部固定導覽列（頂部 4px 櫻花粉細飾條＋純白清爽底） ==================== -->
+  <header class="sticky top-0 z-40 bg-white border-t-4 border-t-sakura-accent border-b border-b-linen-border">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-xl flex-shrink-0" aria-hidden="true">🌸</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-black text-ink-main tracking-tight truncate">2027 春遊釜山＆慶州｜5天4夜</h1>
+          <p class="text-xs text-ink-sub font-medium hidden sm:block truncate">3–4月春季出發・海景・海鮮・慢旅</p>
+        </div>
+      </div>
+
+      <!-- 長輩大字體切換按鈕（自動儲存於 localStorage） -->
+      <div class="flex items-center bg-linen-soft p-1 rounded-full border border-linen-border flex-shrink-0" role="group" aria-label="字體大小切換">
+        <button id="btnFontNormal" type="button" onclick="setFontSize('normal')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sakura-accent text-white">
+          標準字
+        </button>
+        <button id="btnFontLarge" type="button" onclick="setFontSize('large')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white">
+          大字體 A+
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 日雜感清爽主視覺（純白底＋微量櫻花標籤＋深炭灰字） ==================== -->
+  <section class="bg-white border-b border-linen-border">
+    <div class="max-w-5xl mx-auto px-4 py-7 sm:py-10">
+      <div class="inline-flex flex-wrap items-center gap-2 bg-sakura-tint text-sakura-accent border border-sakura-border px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
+        <span>🌸 3–4月春季限定</span>
+        <span class="opacity-40">|</span>
+        <span>樂齡海景海鮮慢旅</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-4xl font-black text-ink-main leading-tight tracking-tight mb-3">
+        2027 春遊釜山＆慶州<br class="sm:hidden"> 5天4夜 家庭慢步調行程
+      </h2>
+      <p class="text-ink-sub text-sm sm:text-base max-w-2xl leading-relaxed mb-5">
+        連住海雲台 4 晚免拖行李換飯店。輕鬆串聯 31cm 不辣海鮮刀切麵、安家炭火烤豬肉、鮑魚粥、天空膠囊列車、西面三寶、慶州世界遺產夜景專車團、機張松葉蟹與道地傳統汗蒸幕。
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-linen-soft text-ink-main border border-linen-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">💰 預估旅費即時試算</span>
+        <span class="bg-linen-soft text-ink-main border border-linen-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🚕 一鍵韓文指指卡</span>
+        <span class="bg-linen-soft text-ink-main border border-linen-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🦀 完全不辣海鮮烤肉</span>
+        <span class="bg-linen-soft text-ink-main border border-linen-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">♨️ 虛心廳／HILL SPA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 三大主分頁導覽列（選中時以微量櫻花粉標示） ==================== -->
+  <nav class="bg-white border-b border-linen-border sticky top-[61px] sm:top-[65px] z-30" aria-label="主要功能分頁">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div class="grid grid-cols-3 gap-2 py-2.5">
+        <button type="button" onclick="switchMainTab('itinerary')" id="tab-itinerary"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-sakura-accent text-white">
+          <span class="text-lg" aria-hidden="true">📅</span>
+          <span class="text-center leading-tight">每日行程與旅費</span>
+        </button>
+        <button type="button" onclick="switchMainTab('food')" id="tab-food"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60">
+          <span class="text-lg" aria-hidden="true">🦀</span>
+          <span class="text-center leading-tight">必吃美食＆點餐卡</span>
+        </button>
+        <button type="button" onclick="switchMainTab('prep')" id="tab-prep"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60">
+          <span class="text-lg" aria-hidden="true">🧳</span>
+          <span class="text-center leading-tight">行前清單＆攻略</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主內容區塊 ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 分頁一：📅 每日行程與旅費 ==================== -->
+    <section id="panel-itinerary" class="space-y-8">
+
+      <!-- 💰 5天4夜預估旅費總覽卡片（亞麻灰清爽標頭＋人數即時試算） -->
+      <div class="bg-white border border-linen-border rounded-3xl overflow-hidden shadow-sm">
+        <div class="bg-linen-soft border-b border-linen-border p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 bg-white border border-linen-border text-ink-main px-3 py-1 rounded-full text-xs font-black">
+                <span>💰 5天4夜預估旅費總覽</span>
+                <span class="text-linen-border">|</span>
+                <span id="budgetModeBadge" class="text-sakura-accent">每人 (1人)</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-ink-main" id="budgetTotalRange">
+                NT$25,200 ～ NT$36,500 / 人
+              </h3>
+              <p class="text-sm sm:text-base text-ink-sub font-bold" id="budgetSuggested">
+                ✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-sakura-accent decoration-2 underline-offset-4">NT$30,000 / 人</span>（不含個人伴手禮購物）
+              </p>
+            </div>
+
+            <!-- 人數試算切換按鈕 -->
+            <div class="bg-white border border-linen-border rounded-2xl p-2.5 flex flex-col gap-2 flex-shrink-0">
+              <span class="text-xs font-bold text-ink-sub px-1">👥 點選即時換算家庭總旅費：</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="group" aria-label="旅費人數試算切換">
+                <button type="button" onclick="setBudgetPeople(1)" data-people="1"
+                  class="budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-sakura-accent text-white">
+                  每人 (1人)
+                </button>
+                <button type="button" onclick="setBudgetPeople(4)" data-people="4"
+                  class="budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60">
+                  4人總計
+                </button>
+                <button type="button" onclick="setBudgetPeople(5)" data-people="5"
+                  class="budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60">
+                  5人總計
+                </button>
+                <button type="button" onclick="setBudgetPeople(6)" data-people="6"
+                  class="budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60">
+                  6人總計
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 旅費 6 項拆解明細 -->
+        <div class="p-5 sm:p-6 bg-white space-y-4">
+          <div id="budgetItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+          <!-- 底部暖杏色備註 -->
+          <div class="bg-amberTip-bg border border-amberTip-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-amberTip-text font-medium leading-relaxed flex items-start gap-2">
+            <span class="text-base flex-shrink-0">💡</span>
+            <p>以上預估不含個人伴手禮（如釜田市場現榨麻油、人蔘、海苔乾貨等，建議另抓 NT$3,000–5,000/人）；匯率以 1 TWD ≈ 42 KRW 概算。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 住宿基地與海雲台指指卡提示 -->
+      <div class="bg-white border border-linen-border rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 text-ink-main font-black text-sm sm:text-base">
+            <span>🏨 建議連住 4 晚：海雲台海灘周邊（해운대 해수욕장）</span>
+          </div>
+          <p class="text-ink-sub text-sm leading-relaxed">
+            地勢平坦好走、下樓即看海！31cm 海鮮刀切麵、安家炭火烤肉、鮑魚粥、天空膠囊尾浦站與 KKday 慶州團集合點都在海雲台，4 晚免拖行李換飯店最輕鬆。
+          </p>
+        </div>
+        <button type="button" onclick="openTaxiModal('海雲台海水浴場（住宿區）', '해운대 해수욕장', '부산광역시 해운대구 해운대해변로 264', '若已訂好飯店，建議將飯店韓文名稱與地址截圖備用')"
+          class="flex-shrink-0 bg-taxi-btn hover:bg-taxi-hover text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+          <span>🚕</span>
+          <span>給司機看（海雲台）</span>
+        </button>
+      </div>
+
+      <!-- 每日行程標題與天數篩選按鈕 -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
+            <span>🗓️</span> 5天4夜 每日行程安排
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="篩選每日行程">
+          <button type="button" onclick="filterDay('all')" data-day="all"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-sakura-accent text-white">
+            全部 (5天)
+          </button>
+          <button type="button" onclick="filterDay(1)" data-day="1"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            Day 1 海雲台刀切麵＆烤肉
+          </button>
+          <button type="button" onclick="filterDay(2)" data-day="2"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            Day 2 膠囊×西面三寶
+          </button>
+          <button type="button" onclick="filterDay(3)" data-day="3"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            Day 3 慶州夜景專車團
+          </button>
+          <button type="button" onclick="filterDay(4)" data-day="4"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            Day 4 螃蟹×傳統汗蒸幕
+          </button>
+          <button type="button" onclick="filterDay(5)" data-day="5"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            Day 5 彈性留白
+          </button>
+        </div>
+
+        <!-- 動態渲染每日行程容器 -->
+        <div id="itineraryContainer" class="space-y-8"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁二：🦀 必吃美食＆點餐卡 ==================== -->
+    <section id="panel-food" class="hidden space-y-8">
+
+      <!-- 六大不辣美食分類總覽 -->
+      <div class="space-y-5">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
+            <span>🍽️</span> 六大不辣必吃美食分類
+          </h3>
+          <p class="text-sm text-ink-sub mt-1">完整標註韓文店名、特色、營業時間、公休日標籤與長輩不辣提醒，每間皆附「🚕 給司機看」指指卡。</p>
+        </div>
+
+        <!-- 美食類別快速篩選 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="篩選美食分類">
+          <button type="button" onclick="filterFood('all')" data-food="all"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-sakura-accent text-white">
+            全部 (6大類)
+          </button>
+          <button type="button" onclick="filterFood('abalone')" data-food="abalone"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🥣 鮑魚粥
+          </button>
+          <button type="button" onclick="filterFood('noodle')" data-food="noodle"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🍜 海鮮刀切麵
+          </button>
+          <button type="button" onclick="filterFood('bbq')" data-food="bbq"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🥩 豬肉烤肉
+          </button>
+          <button type="button" onclick="filterFood('crab')" data-food="crab"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🦀 機張螃蟹餐
+          </button>
+          <button type="button" onclick="filterFood('seomyeon')" data-food="seomyeon"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🥯 西面人氣外帶
+          </button>
+          <button type="button" onclick="filterFood('soup_samgyetang')" data-food="soup_samgyetang"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft">
+            🍲 湯飯與蔘雞湯
+          </button>
+        </div>
+
+        <!-- 動態餐廳卡片容器 -->
+        <div id="mustEatContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- 6 張互動式韓文點餐求助卡 -->
+      <div class="bg-white border border-linen-border rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-start gap-3 mb-5">
+          <span class="text-3xl flex-shrink-0" aria-hidden="true">🗣️</span>
+          <div>
+            <h3 class="text-xl font-black text-ink-main">韓文點餐求助卡（點擊全螢幕放大給店員看）</h3>
+            <p class="text-sm text-ink-sub mt-1">點餐時直接點擊任一張卡片，螢幕將彈出超大高對比韓文，不會韓文也能安心點出不辣料理。</p>
+          </div>
+        </div>
+        <div id="orderingCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁三：🧳 行前清單＆攻略 ==================== -->
+    <section id="panel-prep" class="hidden space-y-8">
+
+      <!-- 12 項互動式行前打包清單 -->
+      <div class="bg-white border border-linen-border rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
+              <span>✅</span> 春季樂齡互動打包清單（12 項）
+            </h3>
+            <p class="text-sm text-ink-sub mt-1">勾選狀態會自動記憶在瀏覽器中，方便出發前逐項核對。</p>
+          </div>
+          <button type="button" onclick="resetChecklist()"
+            class="self-start sm:self-center text-xs sm:text-sm font-bold text-ink-main hover:bg-linen-border/60 bg-linen-soft px-4 py-2 rounded-xl border border-linen-border transition-colors">
+            ↺ 重設勾選紀錄
+          </button>
+        </div>
+
+        <!-- 完成進度條（僅進度條填色使用微量櫻花粉） -->
+        <div class="bg-linen-soft rounded-2xl p-4 mb-5 border border-linen-border">
+          <div class="flex items-center justify-between text-sm font-bold mb-2">
+            <span class="text-ink-main">打包完成進度</span>
+            <span id="checklistProgressText" class="text-sakura-accent font-black">0 / 12 項 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-linen-border">
+            <div id="checklistProgressBar" class="h-full bg-sakura-accent rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 清單項目列表 -->
+        <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- ⚠️ 餐廳與景點公休日避雷總表（暖杏色底＋深琥珀字） -->
+      <div class="bg-amberTip-bg border border-amberTip-border rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">⚠️</span>
+          <h3 class="text-xl font-black text-amberTip-text">餐廳與景點公休日避雷總表（排日期必看）</h3>
+        </div>
+        <p class="text-sm text-amberTip-text font-medium">實際訂機票與對應 Day 1～Day 4 的星期幾時，請務必避開以下公休日，以免長輩白跑一趟：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-amberTip-border">
+            <span class="inline-block bg-amberTip-bg text-amberTip-text border border-amberTip-border text-xs font-black px-2.5 py-1 rounded-lg mb-2.5">週一公休</span>
+            <ul class="text-sm text-ink-main space-y-1.5 font-bold">
+              <li>• 31cm 海鮮刀切麵 海雲台店（Day 1）</li>
+              <li>• 安家炭火烤肉（Day 1）</li>
+              <li>• 釜山博物館（Day 4 室內備案）</li>
+            </ul>
+            <p class="text-xs text-ink-sub mt-2.5 pt-2 border-t border-linen-border">💡 若 Day 1 遇週一，刀切麵可改去松亭本店。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amberTip-border">
+            <span class="inline-block bg-amberTip-bg text-amberTip-text border border-amberTip-border text-xs font-black px-2.5 py-1 rounded-lg mb-2.5">週二公休（備案店）</span>
+            <ul class="text-sm text-ink-main space-y-1.5 font-bold">
+              <li>• 31cm 海鮮刀切麵 松亭本店</li>
+            </ul>
+            <p class="text-xs text-ink-sub mt-2.5 pt-2 border-t border-linen-border">💡 與海雲台市場店剛好錯開公休日，可靈活互補。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amberTip-border">
+            <span class="inline-block bg-amberTip-bg text-amberTip-text border border-amberTip-border text-xs font-black px-2.5 py-1 rounded-lg mb-2.5">週日公休</span>
+            <ul class="text-sm text-ink-main space-y-1.5 font-bold">
+              <li>• 李在模披薩 全分店（Day 2）</li>
+            </ul>
+            <p class="text-xs text-ink-sub mt-2.5 pt-2 border-t border-linen-border">💡 西面中央店、田浦店與南浦本店星期日皆公休，Day 2 請避開週日！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大實用攻略折疊卡片 -->
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
+            <span>📌</span> 五大實用攻略（點擊展開／收合）
+          </h3>
+          <p class="text-sm text-ink-sub mt-1">出發前必看重點整理，點選各主題即可閱讀操作步驟與長輩提醒。</p>
+        </div>
+
+        <div id="guidesAccordion" class="space-y-3"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="bg-linen-soft border-t border-linen-border mt-10 py-6 px-4 text-center">
+    <p class="text-sm font-bold text-ink-main">🌸 祝您與家人 2027 春遊釜山＆慶州平安順心、看海賞櫻大啖鮮甜美食 🌸</p>
+    <p class="text-xs text-ink-sub mt-1">小撇步：手機開啟後可「加入主畫面」，旅途中隨時點開「給司機看」與「點餐求助卡」。</p>
+  </footer>
+
+  <!-- ==================== 彈窗 1：計程車韓文指指卡 Modal（高對比深炭褐） ==================== -->
+  <div id="taxiModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/75" onclick="closeModalOnBackdrop(event, 'taxiModal')" role="dialog" aria-modal="true" aria-labelledby="taxiModalTitle">
+    <div class="modal-animate bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 border-taxi-btn">
+      <div class="bg-taxi-btn px-5 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🚕</span>
+          <span id="taxiModalTitle" class="font-black text-base sm:text-lg">計程車韓文指指卡（給司機看）</span>
+        </div>
+        <button type="button" onclick="closeModal('taxiModal')" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black text-white text-lg" aria-label="關閉">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-5">
+        <div class="inline-block bg-linen-soft text-ink-main border border-linen-border px-4 py-1.5 rounded-full text-sm font-bold font-kr">
+          기사님, 여기로 가주세요. (司機您好，請載我們到這裡)
+        </div>
+
+        <div class="py-4 border-y border-dashed border-linen-border space-y-3">
+          <p id="taxiKrName" class="font-kr text-3xl sm:text-4xl font-black text-ink-main leading-snug break-keep"></p>
+          <p id="taxiKrAddress" class="font-kr text-base sm:text-lg font-bold text-ink-sub leading-relaxed break-words"></p>
+        </div>
+
+        <div class="text-left bg-linen-bg border border-linen-border rounded-2xl p-4 text-sm text-ink-main space-y-1.5">
+          <p><span class="font-black">📍 中文地點：</span><span id="taxiZhName"></span></p>
+          <p id="taxiNoteWrap" class="hidden"><span class="font-black text-amberTip-text">💡 備註：</span><span id="taxiNote"></span></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button type="button" onclick="copyTaxiAddress()"
+            class="flex-1 bg-taxi-btn hover:bg-taxi-hover text-white font-bold py-3.5 px-4 rounded-2xl transition-colors flex items-center justify-center gap-2 active:scale-95">
+            <span>📋</span> 一鍵複製韓文地址（貼 Uber / Naver Map）
+          </button>
+          <button type="button" onclick="closeModal('taxiModal')"
+            class="sm:w-28 bg-linen-soft hover:bg-linen-border text-ink-main font-bold py-3.5 px-4 rounded-2xl transition-colors">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：全螢幕高對比韓文點餐求助卡 Modal ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/80" onclick="closeModalOnBackdrop(event, 'orderModal')" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-animate bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl border-2 border-linen-border">
+      <div class="bg-linen-soft border-b border-linen-border border-t-4 border-t-sakura-accent px-5 py-4 flex items-center justify-between text-ink-main">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span id="orderModalTitle" class="font-black text-base sm:text-lg">韓文點餐求助卡（請直接給店員看）</span>
+        </div>
+        <button type="button" onclick="closeModal('orderModal')" class="w-10 h-10 rounded-full bg-white border border-linen-border hover:bg-linen-border/50 flex items-center justify-center font-black text-ink-main text-lg" aria-label="關閉">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-10 text-center space-y-6">
+        <div id="orderEmoji" class="text-5xl sm:text-6xl"></div>
+        <div class="py-6 border-y border-dashed border-linen-border space-y-3">
+          <p id="orderKrText" class="font-kr text-3xl sm:text-5xl font-black text-ink-main leading-snug break-keep"></p>
+          <p id="orderPronounce" class="text-sm sm:text-base font-medium text-ink-sub"></p>
+        </div>
+        <div class="bg-linen-soft border border-linen-border rounded-2xl p-4">
+          <p id="orderZhText" class="text-lg sm:text-xl font-black text-ink-main"></p>
+          <p id="orderSubText" class="text-sm text-ink-sub mt-1"></p>
+        </div>
+        <button type="button" onclick="closeModal('orderModal')"
+          class="w-full bg-taxi-btn hover:bg-taxi-hover text-white font-bold py-4 rounded-2xl text-base transition-colors">
+          看完了，關閉卡片
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast（不使用 alert） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink-main text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[92vw] text-center">
+    <span>✅</span>
+    <span id="toastMsg">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 5天4夜預估旅費基準資料（單人 NT$，合計 25,200 ～ 36,500）
+       ============================================================ */
+    const budgetItemsData = [
+      {
+        icon: "✈️",
+        title: "來回機票（含託運行李）",
+        min: 8000,
+        max: 12000,
+        note: "3–4月春季出發：廉航含行李約 8,000–9,500；傳統航空約 10,000–12,000"
+      },
+      {
+        icon: "🏨",
+        title: "海雲台住宿 4 晚（雙人房分攤）",
+        min: 6000,
+        max: 9000,
+        note: "海雲台地勢平坦飯店連住 4 晚，免拖行李換宿最省力"
+      },
+      {
+        icon: "🏯",
+        title: "KKday 慶州夜景全日團",
+        min: 1800,
+        max: 2300,
+        note: "含海雲台專車往返、中文導覽與世界遺產主要門票"
+      },
+      {
+        icon: "🦀",
+        title: "餐飲美食（松葉蟹/烤肉/鮑魚粥等）",
+        min: 6000,
+        max: 8500,
+        note: "含機張清蒸松葉蟹、安家烤肉、31cm 刀切麵、鮑魚粥、蔘雞湯與西面外帶"
+      },
+      {
+        icon: "🚕",
+        title: "當地交通與天空膠囊列車",
+        min: 1800,
+        max: 2500,
+        note: "含機場往返、市區 Uber/計程車多人分攤與天空膠囊列車車票"
+      },
+      {
+        icon: "♨️",
+        title: "門票、傳統汗蒸幕與雜支",
+        min: 1600,
+        max: 2200,
+        note: "含虛心廳 / HILL SPA 入場、韓國 eSIM 網卡、旅平險與室內備案預留"
+      }
+    ];
+
+    const SUGGESTED_BUDGET_PER_PERSON = 30000;
+    let currentPeopleCount = 1;
+
+    function formatTWD(num) {
+      return "NT$" + num.toLocaleString("zh-TW");
+    }
+
+    function setBudgetPeople(count) {
+      currentPeopleCount = count;
+      document.querySelectorAll(".budget-people-btn").forEach((btn) => {
+        const isActive = Number(btn.dataset.people) === count;
+        btn.className = isActive
+          ? "budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-sakura-accent text-white"
+          : "budget-people-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60";
+      });
+      renderBudget();
+    }
+
+    function renderBudget() {
+      const totalMin = budgetItemsData.reduce((sum, item) => sum + item.min, 0) * currentPeopleCount;
+      const totalMax = budgetItemsData.reduce((sum, item) => sum + item.max, 0) * currentPeopleCount;
+      const suggestedTotal = SUGGESTED_BUDGET_PER_PERSON * currentPeopleCount;
+      const unitLabel = currentPeopleCount === 1 ? "/ 人" : `（${currentPeopleCount}人總計）`;
+
+      document.getElementById("budgetModeBadge").textContent = currentPeopleCount === 1 ? "每人 (1人)" : `${currentPeopleCount}人總計`;
+      document.getElementById("budgetTotalRange").textContent = `${formatTWD(totalMin)} ～ ${formatTWD(totalMax)} ${unitLabel}`;
+      document.getElementById("budgetSuggested").innerHTML =
+        `✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-sakura-accent decoration-2 underline-offset-4">${formatTWD(suggestedTotal)} ${unitLabel}</span>（不含個人伴手禮購物）`;
+
+      const grid = document.getElementById("budgetItemsGrid");
+      grid.innerHTML = budgetItemsData.map((item) => {
+        const itemMin = item.min * currentPeopleCount;
+        const itemMax = item.max * currentPeopleCount;
+        return `
+          <div class="bg-linen-bg rounded-2xl border border-linen-border p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl flex-shrink-0 mt-0.5">${item.icon}</span>
+                <h4 class="font-black text-ink-main text-sm sm:text-base leading-snug">${item.title}</h4>
+              </div>
+              <span class="flex-shrink-0 text-right font-black text-ink-main text-sm sm:text-base whitespace-nowrap">
+                ${formatTWD(itemMin)}～${formatTWD(itemMax)}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink-sub pl-8 leading-relaxed">${item.note}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       2. 每日行程資料（日雜清爽配色版）
+       ============================================================ */
+    const itineraryData = [
+      {
+        day: 1,
+        title: "海雲台放空 × 海鮮刀切麵 × 安家炭火烤肉",
+        subtitle: "保留體力不趕路，先在海雲台看海吹風、吃滿滿貝類不辣刀切麵與老店專人代烤豬肉",
+        dayNotice: "⚠️ 排日期避雷：本日「31cm 海鮮刀切麵（海雲台市場店）」與「安家炭火烤肉」皆為【週一公休】，建議 Day 1 避開星期一。",
+        items: [
+          {
+            time: "抵達・下午",
+            nameZh: "海雲台寄放行李 → 海雲台海水浴場平坦步道放空 → 海雲台市場",
+            nameKr: "해운대 해수욕장 & 해운대 전통시장",
+            address: "부산광역시 해운대구 해운대해변로 264",
+            badges: ["🌊 全平坦沙灘步道", "🛍️ 海雲台傳統市場", "🚕 機場直達免轉車"],
+            transport: "抵達金海機場後直接搭計程車至海雲台飯店寄放行李（約 45–60 分鐘）。稍作休息後步行至海雲台海水浴場看海吹風，再順路逛海雲台傳統市場。",
+            highlight: "長輩第一天搭機較耗體力，先在沙灘平坦步道散步放空最舒服；市場內可買黑糖堅果糖餅與熱騰騰魚板串。",
+            taxiNote: "海雲台海水浴場（海雲台傳統市場：부산광역시 해운대구 구남로41번길 22-1）"
+          },
+          {
+            time: "午點 / 早晚餐",
+            nameZh: "海雲臺31cm海鮮刀切麵 海雲臺市場店",
+            nameKr: "해운대31cm해물칼국수 해운대시장점",
+            address: "부산광역시 해운대구 구남로41번길 46",
+            closedWarning: "週一公休（備案松亭本店週二休）",
+            badges: ["🍜 31cm超大碗貝類", "✨ 鮮甜不辣貝類清湯", "🌶️ 泡菜偏辣改吃醃蘿蔔"],
+            transport: "就在海雲台傳統市場內，由沙灘步行約 5 分鐘，全平地輕鬆抵達。",
+            highlight: "直徑 31 公分大碗公鋪滿新鮮蛤蜊與貝類，清湯鮮甜完全不辣！貼心提醒：店家附贈的泡菜偏辣，請提醒長輩改配爽脆醃蘿蔔即可。",
+            taxiNote: "海雲臺31cm海鮮刀切麵 海雲臺市場店（週一公休；若遇週一可改去松亭本店）"
+          },
+          {
+            time: "晚餐",
+            nameZh: "安家炭火烤肉 (안가 숯불구이)",
+            nameKr: "안가 숯불구이",
+            address: "부산광역시 해운대구 해운대로570번길 41",
+            closedWarning: "週一公休",
+            badges: ["🥩 海雲台在地老店", "👨‍🍳 專人代烤＆中文溝通", "🍯 微甜不辣豬肉"],
+            transport: "就在海雲台區內，從市場步行或短程計程車 5 分鐘即達，吃飽輕鬆回飯店早點休息。",
+            highlight: "海雲台 20 年人氣老店，主打微甜不辣豬肉與原味烤豬肉，可中文溝通且專人桌邊代烤，肉質軟嫩好咬。",
+            taxiNote: "海雲台安家炭火烤肉（週一公休）"
+          }
+        ]
+      },
+      {
+        day: 2,
+        title: "鮑魚粥 × 天空膠囊列車 × 西面三寶（外帶披薩回飯店吃）",
+        subtitle: "坐海景包廂看無敵海景，下午一次順遊西面三大必訪，晚上提著披薩回飯店吹冷氣輕鬆吃",
+        dayNotice: "⚠️ 排日期避雷：「李在模披薩」全分店皆為【週日公休】，Day 2 請避開星期日！搭完膠囊列車即可用 CatchTable App 預約倫敦貝果外帶。",
+        items: [
+          {
+            time: "早餐",
+            nameZh: "海雲台鮑魚粥（大海鮑魚粥 / 海福 LCT）",
+            nameKr: "바다전복죽 / 해복",
+            address: "부산광역시 해운대구 달맞이길62번길 28",
+            badges: ["🥣 溫熱鮮甜暖胃", "✨ 完全不辣好消化", "🌅 鄰近尾浦膠囊車站"],
+            transport: "由海雲台飯店步行或短程計程車 5 分鐘至尾浦一帶吃鮑魚粥，飯後散步去搭天空膠囊列車。",
+            highlight: "滿滿彈牙鮑魚與溫潤粥底熬煮而成的元氣早餐，完全不辣又暖胃，長輩接受度滿分。",
+            taxiNote: "大海鮑魚粥（若改去海福 LCT：부산광역시 해운대구 달맞이길 30）"
+          },
+          {
+            time: "上午",
+            nameZh: "海雲台天空膠囊列車（尾浦 → 青沙浦）＋青沙浦看海",
+            nameKr: "해운대 블루라인파크 미포정거장",
+            address: "부산광역시 해운대구 달맞이길62번길 13",
+            badges: ["🚃 專屬包廂坐著看海", "🌊 30分鐘高空無敵海景", "☕ 青沙浦悠閒賞燈塔"],
+            transport: "提前 2–4 週上官網預訂「尾浦站 → 青沙浦站」靠海側班次，提早 20 分鐘至尾浦站搭電梯上月台。",
+            highlight: "4 人一包廂、全程坐著欣賞釜山海岸線完全不費腿力！抵達青沙浦後可看紅白燈塔、喝杯海景咖啡小憩。",
+            taxiNote: "海雲台藍線公園 尾浦站（天空膠囊列車起點）"
+          },
+          {
+            time: "下午・西面 ①",
+            nameZh: "釜田市場（採買麻油、人蔘、海苔乾貨）",
+            nameKr: "부전시장",
+            address: "부산광역시 부산진구 중앙대로783번길 23",
+            badges: ["🛍️ 全平地好逛", "🌿 現榨麻油・人蔘・海苔乾貨", "💰 在地物價親民"],
+            transport: "從青沙浦直接搭計程車前往西面「釜田市場」（約 35–40 分鐘），多人分攤省時免轉車。",
+            highlight: "釜山最具代表性的在地大市場，非常適合長輩採買現榨麻油、人蔘、海苔與各式乾貨帶回台灣。",
+            taxiNote: "西面 釜田市場（부전시장）"
+          },
+          {
+            time: "下午・西面 ②",
+            nameZh: "倫敦貝果博物館 釜山店（樂天百貨 B1）",
+            nameKr: "런던베이글뮤지엄 부산",
+            address: "부산광역시 부산진구 가야대로 772 롯데백화점 부산본점 B1",
+            badges: ["🥯 CatchTable 線上取號", "🥡 外帶當隔天慶州早餐", "❄️ 百貨室內吹冷氣"],
+            transport: "從釜田市場步行或短程計程車 5 分鐘即達西面樂天百貨釜山本店 B1。",
+            highlight: "建議事先用 CatchTable 線上取號並選擇「外帶」，買蔥起司、馬鈴薯起司或原味貝果，隔天 Day 3 一早搭慶州團在車上當早餐超順手。",
+            taxiNote: "西面 樂天百貨釜山本店 B1（倫敦貝果博物館）"
+          },
+          {
+            time: "傍晚外帶→飯店晚餐",
+            nameZh: "李在模披薩 西面中央店／田浦店 → 外帶回飯店吃晚餐",
+            nameKr: "이재모피자 서면중앙점",
+            address: "부산광역시 부산진구 중앙대로691번길 32",
+            closedWarning: "全分店週日公休",
+            badges: ["🍕 30年老店濃郁起司", "🥡 外帶回海雲台輕鬆吃", "✨ 招牌芝心/地瓜芝心不辣"],
+            transport: "從樂天百貨短程前往西面中央店（或田浦店）外帶，提著熱騰騰披薩搭車回海雲台飯店吹冷氣輕鬆吃晚餐。",
+            highlight: "點招牌芝心或地瓜芝心披薩完全不辣、起司濃郁，回飯店邊休息邊吃，長輩不用在外面久候。",
+            taxiNote: "李在模披薩 西面中央店（週日公休；外帶後再搭車回海雲台飯店）"
+          }
+        ]
+      },
+      {
+        day: 3,
+        title: "KKday 慶州世界遺產＆東宮與月池夜景全日專車團",
+        subtitle: "海雲台集合出發免轉車，車上享用倫敦貝果，輕鬆走訪千年新羅古都與金色倒影夜景",
+        dayNotice: "💡 貼心提醒：挑選 KKday 方案請選「海雲台集合」、避開含「石窟庵」與「良洞民俗村」（階梯較多）的路線；晚上水邊風涼記得帶防風外套。",
+        items: [
+          {
+            time: "上午集合",
+            nameZh: "海雲台集合出發（車上享用倫敦貝果早餐）",
+            nameKr: "해운대역 투어 미팅장소",
+            address: "부산광역시 해운대구 해운대로 626",
+            badges: ["🚌 專車接送免轉車", "🥯 倫敦貝果當早餐", "😴 車程可安心補眠"],
+            transport: "依 KKday 行前通知至海雲台指定出口集合上車，車程約 1.5–2 小時直達慶州。",
+            highlight: "跨縣市前往慶州搭專車最省體力，把腳力留給世界遺產與賞櫻。",
+            taxiNote: "海雲台地鐵站（依 KKday 實際集合出口為準）"
+          },
+          {
+            time: "上午景點",
+            nameZh: "佛國寺（世界文化遺產）",
+            nameKr: "불국사",
+            address: "경상북도 경주시 불국로 385",
+            badges: ["🏯 世界文化遺產", "🌸 春季大片櫻花林", "🌿 林蔭清幽好走"],
+            transport: "專車直達停車場，順著平緩步道參觀千年石造建築與多寶塔、釋迦塔。",
+            highlight: "3–4 月寺外櫻花盛開景色迷人，搭配中文導覽解說特別有味道。",
+            taxiNote: "慶州 佛國寺"
+          },
+          {
+            time: "中午～下午",
+            nameZh: "大陵園 ＆ 皇理團路（不辣韓定食／菜包飯／皇南餅午餐）",
+            nameKr: "대릉원 & 황리단길",
+            address: "경상북도 경주시 황남동",
+            badges: ["🌳 全平地古墓公園", "🍱 韓定食・菜包飯・皇南餅", "☕ 韓屋茶館休息"],
+            transport: "大陵園與皇理團路相鄰且全為平坦街道，長輩逛起來非常輕鬆。",
+            highlight: "欣賞新羅王室古墓與櫻花，中午在皇理團路品嚐不辣的韓定食或菜包飯，順便買「皇南餅（紅豆餅）」當下午點心。",
+            taxiNote: "慶州 大陵園與皇理團路"
+          },
+          {
+            time: "傍晚",
+            nameZh: "慶州校村 ＆ 月精橋",
+            nameKr: "경주교촌마을 & 월정교",
+            address: "경상북도 경주시 교동 274",
+            badges: ["🏘️ 傳統韓屋聚落", "🌉 黃昏點燈倒影", "⚠️ 走橋上不走水面踏腳石"],
+            transport: "由專車接送至校村與月精橋周邊平緩河岸步道漫步欣賞。",
+            highlight: "漫步崔氏古宅韓屋村並欣賞壯觀的木造廊橋月精橋。提醒長輩在橋上或岸邊拍照即可，不走河面踏腳石避免濕滑。",
+            taxiNote: "慶州校村＆月精橋"
+          },
+          {
+            time: "壓軸夜景",
+            nameZh: "東宮與月池壓軸夜景 → 專車返回海雲台",
+            nameKr: "동궁과 월지",
+            address: "경상북도 경주시 원화로 102",
+            badges: ["✨ 慶州必看金色倒影", "🚶 環池平緩約15-20分鐘", "🚌 專車直達回海雲台"],
+            transport: "欣賞完壓軸夜景後搭專車直接返回海雲台飯店休息（約 20:30–21:10 抵達）。",
+            highlight: "入夜點燈後的金碧輝煌水中倒影是整趟慶州行精華，環池步道平坦輕鬆好走。",
+            taxiNote: "慶州 東宮與月池"
+          }
+        ]
+      },
+      {
+        day: 4,
+        title: "睡到自然醒 × 機張松葉蟹 × 賞櫻/備案 × 傳統汗蒸幕 × 蔘雞湯",
+        subtitle: "睡飽大啖清蒸松葉蟹，下午彈性安排賞櫻或 3 大室內備案，傍晚體驗道地傳統汗蒸幕徹底舒壓",
+        dayNotice: "♨️ 本日亮點：同時備妥「🌸 無櫻花／雨天 3 大室內備案」與「虛心廳 溫泉湯 / HILL SPA」兩間道地傳統汗蒸幕並列卡片，現場自由挑選。",
+        items: [
+          {
+            time: "上午・午餐",
+            nameZh: "自然醒出發機張 → 機張市場（清蒸松葉蟹＋蟹膏炒飯）",
+            nameKr: "기장시장",
+            address: "부산광역시 기장군 읍내로104번길 16",
+            badges: ["😴 睡飽恢復體力", "🦀 海雲台出發比札嘎其更近", "🍚 必吃蟹膏炒飯"],
+            transport: "睡到自然醒後從海雲台直接搭計程車前往機張市場，螃蟹街集中好走。",
+            highlight: "釜山最強螃蟹專門市場！現挑活體松葉蟹清蒸上桌完全不辣、鮮甜飽滿，最後必點香濃蟹膏炒飯，飯後順買機張海帶乾貨。",
+            taxiNote: "機張市場 螃蟹街"
+          },
+          {
+            time: "下午（賞櫻＆3大室內備案）",
+            nameZh: "春季賞櫻：溫泉川市民公園 ／ 海雲台迎月路",
+            nameKr: "온천천 시민공원 / 해운대 달맞이길",
+            address: "부산광역시 연제구 연산동 2124-1",
+            badges: ["🌸 河岸櫻花平坦步道", "🌊 迎月路看海賞櫻", "🔄 無花/雨天可展開下方3大備案"],
+            transport: "依當天花況與汗蒸幕選擇決定：去「溫泉川市民公園」賞櫻超順路接【虛心廳】；去「海雲台迎月路」則超順路接【HILL SPA】。",
+            highlight: "若花期未到、已謝或遇雨天，直接點擊展開下方「🌸 無櫻花／雨天 3 大室內備案」，輕鬆切換不掃興。",
+            taxiNote: "溫泉川市民公園（海雲台迎月路：부산광역시 해운대구 달맞이길）",
+            indoorBackups: [
+              {
+                num: "室內備案 ①",
+                nameZh: "釜山博物館（免費韓服茶道）",
+                nameKr: "부산박물관",
+                address: "부산광역시 남구 유엔평화로 63",
+                closedWarning: "週一公休",
+                desc: "免費參觀、全館平坦室內有冷暖氣！可預約免費體驗穿韓服拍照與傳統茶道，長輩非常喜歡。"
+              },
+              {
+                num: "室內備案 ②",
+                nameZh: "BUSAN X the SKY 100樓海景星巴克",
+                nameKr: "부산엑스더스카이",
+                address: "부산광역시 해운대구 달맞이길 30",
+                closedWarning: "",
+                desc: "直達 100 樓俯瞰海雲台無敵海景，坐在全球最高星巴克喝咖啡放空看海最愜意。"
+              },
+              {
+                num: "室內備案 ③",
+                nameZh: "新世界百貨 Centum City",
+                nameKr: "신세계백화점 센텀시티점",
+                address: "부산광역시 해운대구 센텀남대로 35",
+                closedWarning: "",
+                desc: "世界最大級百貨公司，室內寬敞舒適，悠閒逛街喝下午茶完全不受天氣影響。"
+              }
+            ]
+          },
+          {
+            time: "傍晚",
+            nameZh: "傳統汗蒸幕二選一（虛心廳 溫泉湯 ／ HILL SPA）",
+            nameKr: "허심청 / 힐스파",
+            address: "부산광역시 동래구 금강공원로20번길 23",
+            hideMainTaxiBtn: true,
+            badges: ["♨️ 道地傳統汗蒸氛圍", "🛋️ 躺大廳放空舒壓", "👇 兩間各自附司機指指卡"],
+            transport: "依下午行程位置任選一間：在溫泉川附近首選「虛心廳」；在海雲台迎月路首選「HILL SPA」。",
+            highlight: "比百貨型汗蒸幕更道地放鬆，泡湯、蒸汗徹底消除前幾天走路的疲勞。",
+            jjimjilbangOptions: [
+              {
+                label: "選項 A",
+                badge: "歷史級天然溫泉＆無障礙友善",
+                nameZh: "虛心廳 溫泉湯 (허심청)",
+                nameKr: "허심청",
+                address: "부산광역시 동래구 금강공원로20번길 23",
+                hours: "05:30–22:00",
+                desc: "位在東萊溫泉區，具備長輩無障礙友善設施、多種特色天然溫泉池（藥草、洞窟、鹽浴等）與寬敞傳統汗蒸大廳，距離溫泉川超順路。",
+                tip: "👍 最推薦給想享受頂級天然溫泉與寬敞舒適空間的長輩。"
+              },
+              {
+                label: "選項 B",
+                badge: "24H 傳統海景汗蒸幕・最像 SPAREX",
+                nameZh: "HILL SPA (힐스파)",
+                nameKr: "힐스파",
+                address: "부산광역시 해운대구 달맞이길117번길 11",
+                hours: "24 小時營業",
+                desc: "位在海雲台迎月路，24 小時傳統氛圍最像首爾東大門 SPAREX，可直接拿墊子躺在大廳看海雲台海景與夜景放空。",
+                tip: "🚕 貼心提醒：迎月路坡度很陡，帶長輩務必搭計程車直達門口，不要步行爬坡！"
+              }
+            ]
+          },
+          {
+            time: "晚餐",
+            nameZh: "補氣蔘雞湯（清甜不辣暖胃）",
+            nameKr: "남포삼계탕 / 고려삼계탕",
+            address: "부산광역시 중구 남포길 16-1",
+            badges: ["🍗 整隻嫩雞清燉補氣", "✨ 甘甜溫潤完全不辣", "♨️ 泡完湯喝熱湯最暖胃"],
+            transport: "汗蒸幕結束後搭計程車前往享用熱呼呼的清燉蔘雞湯（亦可就近於海雲台／東萊周邊老牌蔘雞湯用餐）。",
+            highlight: "整隻鮮嫩童子雞塞入糯米、人蔘與紅棗慢火燉煮，雞肉軟嫩好咬、湯頭鮮甜完全不辣，泡湯後補氣最舒服。",
+            taxiNote: "南浦蔘雞湯（海雲台周邊亦可搜尋：고려삼계탕）"
+          }
+        ]
+      },
+      {
+        day: 5,
+        title: "彈性留白（依返程班機調整）",
+        subtitle: "目前回程班機時間尚未確定，暫不排硬行程，保留彈性睡飽、補吃湯飯與輕鬆前往機場",
+        dayNotice: "✈️ 班機確認前先保留彈性！睡飽退房後可於搭機前補吃 24 小時營業的「密陽血腸豬肉湯飯」，再從容前往金海機場。",
+        items: [
+          {
+            time: "彈性早午餐",
+            nameZh: "密陽血腸豬肉湯飯 海雲台店（不辣清湯・24H）",
+            nameKr: "밀양순대돼지국밥 해운대점",
+            address: "부산광역시 해운대구 구남로 28",
+            badges: ["🍲 24小時隨時可吃", "✨ 雪白大骨湯濃郁不辣", "🌶️ 辣醬另附自由調整"],
+            transport: "就在海雲台大街旁，從飯店輕鬆步行即達，完全不受班機時段限制。",
+            highlight: "點純豬肉湯飯（돼지국밥）原味甘甜完全不辣，用釜山最具代表性的暖胃湯飯為旅程畫下完美句點。",
+            taxiNote: "密陽血腸豬肉湯飯 海雲台店（24小時營業）"
+          },
+          {
+            time: "彈性返台",
+            nameZh: "飯店周邊採買伴手禮 → 輕鬆前往金海國際機場",
+            nameKr: "김해국제공항",
+            address: "부산광역시 강서구 공항진입로 108",
+            badges: ["🧳 從容打包不趕路", "🛍️ 補買海苔・伴手禮", "✈️ 提前約3小時往機場"],
+            transport: "依實際回程班機時間提前約 3 小時從飯店搭計程車或預約專車前往金海機場（車程約 50–60 分鐘）。",
+            highlight: "保留充裕時間讓長輩整理行李與採買，帶著滿滿的春季海景回憶平安返台。",
+            taxiNote: "釜山金海國際機場（國際線航廈）"
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       3. 分頁二：六大不辣美食分類資料
+       ============================================================ */
+    const foodCategories = [
+      {
+        id: "abalone",
+        icon: "🥣",
+        title: "1. 鮑魚粥（溫熱鮮甜・元氣早餐）",
+        restaurants: [
+          {
+            nameZh: "大海鮑魚粥 (바다전복죽)",
+            nameKr: "바다전복죽",
+            address: "부산광역시 해운대구 달맞이길62번길 28",
+            hours: "08:00–20:00",
+            closedWarning: "無固定公休",
+            desc: "鄰近海雲台尾浦天空膠囊車站，用料大方、粥底融入濃郁鮑魚鮮香，溫潤完全不辣。",
+            seniorTip: "軟綿好消化，吃完直接散步去搭天空膠囊列車時間超順。"
+          },
+          {
+            nameZh: "海福 LCT 鮑魚粥 (해복)",
+            nameKr: "해복",
+            address: "부산광역시 해운대구 달맞이길 30",
+            hours: "09:00–21:00",
+            closedWarning: "無固定公休",
+            desc: "環境現代寬敞明亮，除了原味鮑魚粥外也有清爽不辣的海鮮釜飯可選。",
+            seniorTip: "座位舒適、無障礙動線友善，適合喜歡安靜寬敞空間的長輩。"
+          }
+        ]
+      },
+      {
+        id: "noodle",
+        icon: "🍜",
+        title: "2. 海鮮刀切麵（含松亭本店備案・完全不辣）",
+        restaurants: [
+          {
+            nameZh: "海雲臺31cm海鮮刀切麵 海雲臺市場店",
+            nameKr: "해운대31cm해물칼국수 해운대시장점",
+            address: "부산광역시 해운대구 구남로41번길 46",
+            hours: "10:50–14:50、16:00–20:50",
+            closedWarning: "週一公休",
+            desc: "位在海雲台傳統市場內，直徑 31 公分超大碗公鋪滿新鮮蛤蜊與貝類，清湯鮮甜零辣度。",
+            seniorTip: "店家附贈的泡菜非常辣，提醒長輩改配爽脆醃蘿蔔即可！"
+          },
+          {
+            nameZh: "海雲臺31cm海鮮刀切麵 松亭本店（備案）",
+            nameKr: "해운대31cm해물칼국수 송정본점",
+            address: "부산광역시 해운대구 송정광어골로 29",
+            hours: "11:00–21:00",
+            closedWarning: "週二公休",
+            desc: "位在松亭海邊一帶，距離海雲台與機張皆不遠，與海雲台市場店剛好錯開公休日。",
+            seniorTip: "若 Day 1 剛好遇星期一公休，改來松亭本店完全不會撲空。"
+          }
+        ]
+      },
+      {
+        id: "bbq",
+        icon: "🥩",
+        title: "3. 豬肉烤肉（安家炭火烤肉・專人代烤不辣）",
+        restaurants: [
+          {
+            nameZh: "安家炭火烤肉 (안가 숯불구이)",
+            nameKr: "안가 숯불구이",
+            address: "부산광역시 해운대구 해운대로570번길 41",
+            hours: "16:00–23:00（依現場為準）",
+            closedWarning: "週一公休",
+            desc: "海雲台經營逾 20 年的人氣老店，主打炭火烤豬肉，招牌微甜不辣醃漬豬肉與原味豬五花皆極受歡迎。",
+            seniorTip: "專人桌邊代烤且可中文溝通，肉質軟嫩好咬，搭配點餐卡請店員剪小塊更貼心。"
+          }
+        ]
+      },
+      {
+        id: "crab",
+        icon: "🦀",
+        title: "4. 機張螃蟹餐（清蒸松葉蟹＋蟹膏炒飯）",
+        restaurants: [
+          {
+            nameZh: "機張市場 螃蟹街 (기장시장)",
+            nameKr: "기장시장 대게거리",
+            address: "부산광역시 기장군 읍내로104번길 16",
+            hours: "約 09:00–21:00（各攤位略有不同）",
+            closedWarning: "全年無休",
+            desc: "釜山最具代表性的螃蟹專門市場，從海雲台出發距離近、貨源新鮮且價格透明，現挑活蟹清蒸上桌。",
+            seniorTip: "清蒸原味蟹肉鮮甜零辣度，最後必點香濃的「蟹膏炒飯（게딱지 볶음밥）」。"
+          }
+        ]
+      },
+      {
+        id: "seomyeon",
+        icon: "🥯",
+        title: "5. 西面人氣外帶（李在模披薩、倫敦貝果）",
+        restaurants: [
+          {
+            nameZh: "李在模披薩 西面中央店",
+            nameKr: "이재모피자 서면중앙점",
+            address: "부산광역시 부산진구 중앙대로691번길 32",
+            hours: "10:00–21:10",
+            closedWarning: "全分店週日公休",
+            desc: "釜山 30 年傳奇起司披薩老店！招牌芝心、地瓜芝心與韓式烤肉披薩完全不辣、起司超濃郁。",
+            seniorTip: "海雲台無分店，Day 2 在西面直接外帶回海雲台飯店吹冷氣慢慢吃晚餐最輕鬆。"
+          },
+          {
+            nameZh: "倫敦貝果博物館 釜山店",
+            nameKr: "런던베이글뮤지엄 부산",
+            address: "부산광역시 부산진구 가야대로 772 롯데백화점 부산본점 B1",
+            hours: "10:30–20:00（依百貨營業時間）",
+            closedWarning: "依百貨公休日",
+            desc: "韓國超人氣軟 Q 貝果名店，蔥起司、馬鈴薯起司、藍莓與原味皆完全不辣。",
+            seniorTip: "務必用 CatchTable 線上取號並選「外帶」，隔天 Day 3 慶州團在車上當早餐完美銜接。"
+          }
+        ]
+      },
+      {
+        id: "soup_samgyetang",
+        icon: "🍲",
+        title: "6. 湯飯與蔘雞湯（清甜溫潤・完全不辣）",
+        restaurants: [
+          {
+            nameZh: "密陽血腸豬肉湯飯 海雲台店",
+            nameKr: "밀양순대돼지국밥 해운대점",
+            address: "부산광역시 해운대구 구남로 28",
+            hours: "24 小時營業",
+            closedWarning: "全年無休",
+            desc: "雪白濃郁大骨湯完全不辣，辣醬另附自由調整；不吃血腸可直接點純豬肉湯飯（돼지국밥）。",
+            seniorTip: "24 小時營業超彈性，排在 Day 5 搭機前當早午餐最方便。"
+          },
+          {
+            nameZh: "南浦蔘雞湯 (남포삼계탕)",
+            nameKr: "남포삼계탕",
+            address: "부산광역시 중구 남포길 16-1",
+            hours: "10:30–21:00",
+            closedWarning: "無固定公休",
+            desc: "整隻鮮嫩童子雞塞滿糯米、人蔘與紅棗慢火清燉，湯頭甘甜清爽、完全不辣不油膩。",
+            seniorTip: "Day 4 泡完虛心廳或 HILL SPA 汗蒸幕後來一鍋，補氣暖胃長輩超滿意。"
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       4. 6 張互動式韓文點餐求助卡資料
+       ============================================================ */
+    const orderingCardsData = [
+      {
+        emoji: "🚫🌶️",
+        zh: "完全不辣",
+        kr: "맵지 않게 해주세요",
+        pronounce: "Maep-ji an-ke hae-ju-se-yo",
+        sub: "點餐時直接出示，明確告知料理完全不要加辣"
+      },
+      {
+        emoji: "🥣✨",
+        zh: "辣醬分開放",
+        kr: "양념장은 따로 주세요",
+        pronounce: "Yang-nyeom-jang-eun tta-ro ju-se-yo",
+        sub: "吃豬肉湯飯、拌飯、刀切麵或韓定食時必備"
+      },
+      {
+        emoji: "🥩✂️",
+        zh: "烤肉剪小塊烤熟",
+        kr: "고기는 작게 잘라서 완전히 익혀 주세요",
+        pronounce: "Go-gi-neun jak-ge jal-la-seo wan-jeon-hi i-kyeo ju-se-yo",
+        sub: "在安家炭火烤肉請專人代烤時出示，方便長輩咀嚼"
+      },
+      {
+        emoji: "☕💧",
+        zh: "請給溫開水",
+        kr: "따뜻한 물 좀 주세요",
+        pronounce: "Tta-tteu-tan mul jom ju-se-yo",
+        sub: "韓國餐廳多提供冰水，幫長輩要溫開水超實用"
+      },
+      {
+        emoji: "👍🍽️",
+        zh: "推薦不辣招牌菜",
+        kr: "안 매운 대표 메뉴로 추천해 주세요",
+        pronounce: "An mae-un dae-pyo me-nyu-ro chu-cheon-hae ju-se-yo",
+        sub: "在慶州皇理團路或新餐廳點餐時一秒破冰"
+      },
+      {
+        emoji: "🪑👴",
+        zh: "請給長輩好坐的椅子座位",
+        kr: "어르신이 계셔서 편한 의자 자리로 부탁드려요",
+        pronounce: "Eo-reu-sin-i gye-syeo-seo pyeon-han ui-ja ja-ri-ro bu-tak-deu-ryeo-yo",
+        sub: "請店員優先安排免盤腿、有靠背好起身的椅子座位"
+      }
+    ];
+
+    /* ============================================================
+       5. 12 項春季樂齡互動行前打包清單
+       ============================================================ */
+    const checklistItems = [
+      { id: "c1", text: "護照正本（效期需滿 6 個月以上）＆電子機票／飯店訂單截圖", tag: "證件" },
+      { id: "c2", text: "防風薄外套＋輕便圍巾（海雲台海風＆慶州東宮月池夜景防涼）", tag: "衣物" },
+      { id: "c3", text: "好穿防滑步行鞋（釜田市場、大陵園與慶州古蹟散步必備）", tag: "衣物" },
+      { id: "c4", text: "長輩個人常備藥（慢性病藥、腸胃藥、暈車藥、護膝／痠痛貼布）", tag: "醫藥" },
+      { id: "c5", text: "輕巧保溫瓶（旅途中隨時幫長輩裝溫熱開水）", tag: "長輩必備" },
+      { id: "c6", text: "韓國圓頭兩孔轉接頭（220V）＆行動電源（指指卡/拍照不斷電）", tag: "3C" },
+      { id: "c7", text: "韓元現金（逛釜田市場、機張市場買伴手禮與傳統汗蒸幕搓澡用）", tag: "金錢" },
+      { id: "c8", text: "海外回饋信用卡／WOWPASS 卡（已預先綁定 Uber App 叫車）", tag: "金錢" },
+      { id: "c9", text: "已下載 App：Naver Map、Uber、Kakao T、Papago、CatchTable", tag: "App" },
+      { id: "c10", text: "KKday 慶州夜景團憑證＆海雲台天空膠囊列車 QR Code", tag: "票券" },
+      { id: "c11", text: "摺疊晴雨傘＆輕便購物袋（裝釜田市場乾貨、倫敦貝果＆披薩）", tag: "生活" },
+      { id: "c12", text: "汗蒸幕換洗衣物＆個人保養乳液（泡完虛心廳 / HILL SPA 使用）", tag: "保養" }
+    ];
+
+    /* ============================================================
+       6. 五大摺疊實用攻略資料
+       ============================================================ */
+    const practicalGuidesData = [
+      {
+        icon: "🏯",
+        title: "攻略 1｜KKday 慶州團挑選避雷",
+        badge: "Day 3 必讀",
+        points: [
+          "選擇「海雲台站集合」且含「東宮與月池夜景」的全日專車團，從飯店出門就近上車最省力。",
+          "長輩避雷：避開含「石窟庵」或「良洞民俗村」的路線（這兩處山坡與階梯較多，走起來較吃力）。",
+          "若同行達 5–6 人，也可比較「釜山出發慶州一日包車」，時間更彈性、想坐下來喝茶或提早回飯店都能隨時調整。",
+          "慶州晚上水邊氣溫驟降，務必攜帶防風外套與薄圍巾。"
+        ]
+      },
+      {
+        icon: "🦀",
+        title: "攻略 2｜機張市場挑蟹攻略",
+        badge: "Day 4 必讀",
+        points: [
+          "從海雲台去機張市場比去札嘎其更近，且機張是螃蟹專門市場，流通快、鮮度穩定。",
+          "挑活蟹秤重前，確認店家已將水瀝乾且扣除籃子重量；可禮貌詢問是否能多送貝類或小菜。",
+          "除了螃蟹時價外，進店內用每人通常會收約 4,000–5,000 韓元的料理／座位費（附小菜與湯品）。",
+          "清蒸原味最鮮甜不辣，吃完蟹肉一定要加點「蟹膏炒飯（게딱지 볶음밥）」！"
+        ]
+      },
+      {
+        icon: "🚃",
+        title: "攻略 3｜天空膠囊列車預約教學",
+        badge: "Day 2 必讀",
+        points: [
+          "3–4 月春季旺季極為搶手，務必於出發前 2–4 週至海雲台藍線公園官網開放時段提早搶票。",
+          "強烈建議預訂「尾浦站 → 青沙浦站」方向，軌道靠海側視野無遮蔽，一車廂最多坐 4 人。",
+          "提早 20 分鐘抵達尾浦站，憑 QR Code 刷卡並搭電梯上月台，長輩全程免爬樓梯。"
+        ]
+      },
+      {
+        icon: "🥯",
+        title: "攻略 4｜倫敦貝果 CatchTable 取號技巧",
+        badge: "Day 2 必讀",
+        points: [
+          "出發前先安裝「CatchTable Global（國際版）」App 並完成帳號登入。",
+          "Day 2 上午搭完膠囊列車、準備搭車前往西面時，就先打開 App 查看西面樂天百貨 B1 店候位狀況並線上取號。",
+          "強烈建議選擇「外帶（Takeout）」候位比內用快非常多，買好帶回飯店，隔天 Day 3 一早搭慶州團在車上當早餐剛剛好。"
+        ]
+      },
+      {
+        icon: "🚕",
+        title: "攻略 5｜釜山叫車 Uber / Kakao T 攻略",
+        badge: "交通必讀",
+        points: [
+          "台灣先下載 Uber 並綁定海外回饋信用卡，點開本網頁指指卡「一鍵複製韓文地址」貼上即可叫車，4–6 人分攤便宜又免讓長輩爬地鐵樓梯。",
+          "亦可備用 Kakao T（選擇現場刷卡/付現），或路邊攔車時直接出示本網頁的「🚕 給司機看」超大字體韓文卡。",
+          "若 Day 4 選擇 HILL SPA（迎月路），因迎月路坡度非常陡，務必叫車直達門口，切勿步行爬坡！"
+        ]
+      }
+    ];
+
+    /* ============================================================
+       7. 狀態管理與安全 localStorage
+       ============================================================ */
+    const STORAGE_KEY_FONT = "busan_2027_linen_font";
+    const STORAGE_KEY_CHECKLIST = "busan_2027_linen_checklist";
+
+    let currentDayFilter = "all";
+    let currentFoodFilter = "all";
+    let currentTaxiAddress = "";
+    let toastTimer = null;
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 忽略受限環境儲存錯誤
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    /* ============================================================
+       8. 字體切換（標準字 / 大字體 A+）
+       ============================================================ */
+    function setFontSize(mode) {
+      const htmlEl = document.documentElement;
+      const btnNormal = document.getElementById("btnFontNormal");
+      const btnLarge = document.getElementById("btnFontLarge");
+
+      if (mode === "large") {
+        htmlEl.classList.add("large-font");
+        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sakura-accent text-white";
+        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
+      } else {
+        htmlEl.classList.remove("large-font");
+        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-sakura-accent text-white";
+        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
+      }
+      safeSetStorage(STORAGE_KEY_FONT, mode);
+    }
+
+    /* ============================================================
+       9. 主分頁切換
+       ============================================================ */
+    function switchMainTab(tabName) {
+      const tabs = ["itinerary", "food", "prep"];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-sakura-accent text-white";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-linen-soft text-ink-main hover:bg-linen-border/60";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       10. 渲染每日行程（淺亞麻灰標頭＋微量櫻花 Day 標籤＋深炭褐計程車鈕）
+       ============================================================ */
+    function filterDay(dayVal) {
+      currentDayFilter = dayVal;
+      document.querySelectorAll(".day-filter-btn").forEach((btn) => {
+        const isActive = String(btn.dataset.day) === String(dayVal);
+        btn.className = isActive
+          ? "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-sakura-accent text-white"
+          : "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft";
+      });
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      const filtered = currentDayFilter === "all"
+        ? itineraryData
+        : itineraryData.filter((d) => String(d.day) === String(currentDayFilter));
+
+      container.innerHTML = filtered.map((dayObj) => {
+        const itemsHtml = dayObj.items.map((item) => {
+          const badgesHtml = item.badges.map((b) =>
+            `<span class="inline-flex items-center bg-linen-soft text-ink-main border border-linen-border px-2.5 py-1 rounded-xl text-xs font-bold">${b}</span>`
+          ).join("");
+
+          const closedBadge = item.closedWarning
+            ? `<span class="inline-flex items-center bg-amberTip-bg text-amberTip-text border border-amberTip-border px-2.5 py-1 rounded-xl text-xs font-black">⚠️ ${item.closedWarning}</span>`
+            : "";
+
+          const mainTaxiBtn = item.hideMainTaxiBtn ? "" : `
+            <button type="button"
+              onclick="openTaxiModal('${escapeAttr(item.nameZh)}', '${escapeAttr(item.nameKr)}', '${escapeAttr(item.address)}', '${escapeAttr(item.taxiNote)}')"
+              class="flex-shrink-0 bg-taxi-btn hover:bg-taxi-hover text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+              <span>🚕</span>
+              <span>給司機看</span>
+            </button>
+          `;
+
+          // Day 4 專屬：可展開收合的「🌸 無櫻花／雨天 3 大室內備案」
+          let indoorBackupsHtml = "";
+          if (item.indoorBackups && item.indoorBackups.length > 0) {
+            const backupCards = item.indoorBackups.map((bk) => `
+              <div class="bg-white rounded-2xl p-4 border border-linen-border flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-linen-soft text-ink-main border border-linen-border text-xs font-black px-2.5 py-0.5 rounded-lg">${bk.num}</span>
+                    ${bk.closedWarning ? `<span class="bg-amberTip-bg text-amberTip-text border border-amberTip-border text-xs font-black px-2 py-0.5 rounded-lg">⚠️ ${bk.closedWarning}</span>` : ""}
+                  </div>
+                  <h6 class="font-black text-ink-main text-sm sm:text-base">${bk.nameZh}</h6>
+                  <p class="font-kr text-xs font-bold text-ink-sub">${bk.nameKr}</p>
+                  <p class="text-xs sm:text-sm text-ink-sub leading-relaxed">${bk.desc}</p>
+                </div>
+                <button type="button"
+                  onclick="openTaxiModal('${escapeAttr(bk.nameZh)}', '${escapeAttr(bk.nameKr)}', '${escapeAttr(bk.address)}', '${escapeAttr(bk.closedWarning ? '提醒：' + bk.closedWarning : 'Day 4 室內備案')}')"
+                  class="w-full bg-taxi-btn hover:bg-taxi-hover text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 active:scale-95">
+                  <span>🚕</span> 給司機看
+                </button>
+              </div>
+            `).join("");
+
+            indoorBackupsHtml = `
+              <div class="mt-4 bg-linen-soft border border-linen-border rounded-2xl p-4 space-y-3">
+                <button type="button" onclick="toggleBackupSection(this)"
+                  class="w-full flex items-center justify-between gap-2 text-left" aria-expanded="true">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">🌸</span>
+                    <span class="font-black text-ink-main text-sm sm:text-base">無櫻花／雨天 3 大室內備案（點擊收合／展開）</span>
+                  </div>
+                  <span class="backup-arrow text-ink-sub font-bold text-xs sm:text-sm flex-shrink-0">▲ 收合</span>
+                </button>
+                <div class="backup-content grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  ${backupCards}
+                </div>
+              </div>
+            `;
+          }
+
+          // Day 4 專屬：傳統汗蒸幕二選一並列卡片
+          let jjimjilbangHtml = "";
+          if (item.jjimjilbangOptions && item.jjimjilbangOptions.length > 0) {
+            const optionCards = item.jjimjilbangOptions.map((opt) => `
+              <div class="bg-linen-bg rounded-2xl p-4 sm:p-5 border border-linen-border flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-sakura-accent text-white text-xs font-black px-2.5 py-1 rounded-lg">${opt.label}</span>
+                    <span class="bg-white text-ink-main border border-linen-border text-xs font-bold px-2.5 py-1 rounded-lg">${opt.badge}</span>
+                  </div>
+                  <div>
+                    <h5 class="text-lg font-black text-ink-main">${opt.nameZh}</h5>
+                    <p class="font-kr text-xs sm:text-sm font-bold text-ink-sub mt-0.5">${opt.nameKr} ｜ 🕒 ${opt.hours}</p>
+                    <p class="font-kr text-xs text-ink-sub mt-0.5">${opt.address}</p>
+                  </div>
+                  <p class="text-sm text-ink-main leading-relaxed">${opt.desc}</p>
+                  <div class="bg-amberTip-bg border border-amberTip-border rounded-xl p-3 text-xs sm:text-sm text-amberTip-text font-bold leading-relaxed">
+                    ${opt.tip}
+                  </div>
+                </div>
+                <button type="button"
+                  onclick="openTaxiModal('${escapeAttr(opt.nameZh)}', '${escapeAttr(opt.nameKr)}', '${escapeAttr(opt.address)}', '${escapeAttr('營業時間：' + opt.hours + '｜' + opt.tip)}')"
+                  class="w-full bg-taxi-btn hover:bg-taxi-hover text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+                  <span>🚕</span> 給司機看（${opt.nameKr}）
+                </button>
+              </div>
+            `).join("");
+
+            jjimjilbangHtml = `
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${optionCards}
+              </div>
+            `;
+          }
+
+          return `
+            <article class="bg-white rounded-3xl border border-linen-border p-5 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block bg-linen-soft text-ink-main border border-linen-border font-bold text-xs px-3 py-1 rounded-full">${item.time}</span>
+                    ${closedBadge}
+                  </div>
+                  <h4 class="text-lg sm:text-xl font-black text-ink-main leading-snug">${item.nameZh}</h4>
+                  <p class="font-kr text-xs sm:text-sm font-bold text-ink-sub">${item.nameKr}</p>
+                </div>
+                ${mainTaxiBtn}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-3.5">${badgesHtml}</div>
+
+              <div class="space-y-2 text-sm text-ink-main leading-relaxed bg-linen-bg rounded-2xl p-4 border border-linen-border">
+                <p><span class="font-black text-ink-main">🚗 交通與動線：</span><span class="text-ink-sub">${item.transport}</span></p>
+                <p><span class="font-black text-amberTip-text">✨ 長輩＆重點亮點：</span>${item.highlight}</p>
+              </div>
+
+              ${indoorBackupsHtml}
+              ${jjimjilbangHtml}
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-4">
+            <div class="bg-linen-soft border border-linen-border text-ink-main rounded-3xl p-5 sm:p-6">
+              <div class="inline-block bg-sakura-accent text-white px-3 py-1 rounded-full text-xs font-black tracking-wide mb-2.5">
+                DAY ${dayObj.day}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black leading-snug text-ink-main">${dayObj.title}</h3>
+              <p class="text-ink-sub text-sm mt-1.5 font-medium">${dayObj.subtitle}</p>
+              ${dayObj.dayNotice ? `
+                <div class="mt-3.5 bg-amberTip-bg border border-amberTip-border text-amberTip-text rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed">
+                  ${dayObj.dayNotice}
+                </div>
+              ` : ""}
+            </div>
+            <div class="space-y-4">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleBackupSection(btn) {
+      const content = btn.nextElementSibling;
+      const arrow = btn.querySelector(".backup-arrow");
+      const isHidden = content.classList.contains("hidden");
+      if (isHidden) {
+        content.classList.remove("hidden");
+        arrow.textContent = "▲ 收合";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        content.classList.add("hidden");
+        arrow.textContent = "▼ 展開看 3 大備案";
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    /* ============================================================
+       11. 渲染分頁二：六大美食分類＆點餐求助卡
+       ============================================================ */
+    function filterFood(catId) {
+      currentFoodFilter = catId;
+      document.querySelectorAll(".food-filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.food === catId;
+        btn.className = isActive
+          ? "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-sakura-accent text-white"
+          : "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-linen-border hover:bg-linen-soft";
+      });
+      renderFoodSection();
+    }
+
+    function renderFoodSection() {
+      const container = document.getElementById("mustEatContainer");
+      const filtered = currentFoodFilter === "all"
+        ? foodCategories
+        : foodCategories.filter((c) => c.id === currentFoodFilter);
+
+      container.innerHTML = filtered.map((cat) => {
+        const cardsHtml = cat.restaurants.map((r) => `
+          <div class="bg-white rounded-3xl border border-linen-border p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-linen-soft text-ink-main border border-linen-border text-xs font-bold px-2.5 py-1 rounded-xl">🕒 ${r.hours}</span>
+                ${r.closedWarning ? `<span class="bg-amberTip-bg text-amberTip-text border border-amberTip-border text-xs font-black px-2.5 py-1 rounded-xl">⚠️ ${r.closedWarning}</span>` : ""}
+              </div>
+              <div>
+                <h5 class="text-lg font-black text-ink-main">${r.nameZh}</h5>
+                <p class="font-kr text-xs sm:text-sm font-bold text-ink-sub mt-0.5">${r.nameKr}</p>
+              </div>
+              <p class="text-sm text-ink-sub leading-relaxed">${r.desc}</p>
+              <div class="bg-amberTip-bg border border-amberTip-border rounded-2xl p-3 text-xs sm:text-sm text-amberTip-text leading-relaxed">
+                <span class="font-black">👴 長輩不辣提醒：</span>${r.seniorTip}
+              </div>
+            </div>
+
+            <button type="button"
+              onclick="openTaxiModal('${escapeAttr(r.nameZh)}', '${escapeAttr(r.nameKr)}', '${escapeAttr(r.address)}', '${escapeAttr('營業：' + r.hours + '｜' + r.closedWarning)}')"
+              class="w-full bg-taxi-btn hover:bg-taxi-hover text-white font-bold py-3 px-4 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+              <span>🚕</span> 給司機看（韓文指指卡）
+            </button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="space-y-3">
+            <h4 class="text-lg sm:text-xl font-black text-ink-main flex items-center gap-2 pl-1">
+              <span>${cat.icon}</span>
+              <span>${cat.title}</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderOrderingCards() {
+      const grid = document.getElementById("orderingCardsGrid");
+      grid.innerHTML = orderingCardsData.map((card, idx) => `
+        <button type="button" onclick="openOrderModal(${idx})"
+          class="text-left bg-linen-bg hover:bg-white border border-linen-border hover:border-sakura-accent rounded-2xl p-4 transition-colors flex flex-col justify-between gap-2.5 active:scale-95">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <span class="text-2xl">${card.emoji}</span>
+            <span class="text-xs font-bold bg-white text-ink-sub border border-linen-border px-2.5 py-1 rounded-full">點擊放大 ↗</span>
+          </div>
+          <div>
+            <p class="font-black text-ink-main text-base leading-snug">${card.zh}</p>
+            <p class="font-kr text-sm font-bold text-ink-sub mt-1.5 leading-snug">${card.kr}</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    /* ============================================================
+       12. 分頁三：互動打包清單＆五大折疊攻略
+       ============================================================ */
+    function loadChecklistState() {
+      const saved = safeGetStorage(STORAGE_KEY_CHECKLIST);
+      if (!saved) return {};
+      try {
+        return JSON.parse(saved) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function renderChecklist() {
+      const state = loadChecklistState();
+      const grid = document.getElementById("checklistGrid");
+      let checkedCount = 0;
+
+      grid.innerHTML = checklistItems.map((item) => {
+        const isChecked = Boolean(state[item.id]);
+        if (isChecked) checkedCount++;
+
+        return `
+          <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-colors select-none ${
+            isChecked
+              ? "bg-linen-soft border-linen-border text-ink-sub"
+              : "bg-white border-linen-border hover:bg-linen-bg text-ink-main"
+          }">
+            <input type="checkbox" ${isChecked ? "checked" : ""}
+              onchange="toggleChecklistItem('${item.id}', this.checked)"
+              class="mt-1 w-5 h-5 accent-[#C96B80] rounded flex-shrink-0 cursor-pointer">
+            <div class="space-y-1">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-lg ${
+                isChecked ? "bg-sakura-accent text-white" : "bg-linen-soft text-ink-sub border border-linen-border"
+              }">${item.tag}</span>
+              <p class="text-sm font-bold leading-snug ${isChecked ? "line-through opacity-75" : ""}">${item.text}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const total = checklistItems.length;
+      const pct = Math.round((checkedCount / total) * 100);
+      document.getElementById("checklistProgressText").textContent = `${checkedCount} / ${total} 項 (${pct}%)`;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const state = loadChecklistState();
+      state[id] = checked;
+      safeSetStorage(STORAGE_KEY_CHECKLIST, JSON.stringify(state));
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      safeSetStorage(STORAGE_KEY_CHECKLIST, JSON.stringify({}));
+      renderChecklist();
+      showToast("已重設所有打包清單勾選紀錄");
+    }
+
+    function renderGuidesAccordion() {
+      const container = document.getElementById("guidesAccordion");
+      container.innerHTML = practicalGuidesData.map((g, idx) => {
+        const openByDefault = idx === 0;
+        const listHtml = g.points.map((pt) => `<li class="leading-relaxed">${pt}</li>`).join("");
+        return `
+          <div class="bg-white border border-linen-border rounded-3xl overflow-hidden shadow-sm">
+            <button type="button" onclick="toggleGuideItem(${idx})" id="guide-btn-${idx}" aria-expanded="${openByDefault}"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-linen-bg transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-2xl flex-shrink-0">${g.icon}</span>
+                <div class="min-w-0">
+                  <span class="inline-block text-[11px] font-black bg-linen-soft text-ink-sub border border-linen-border px-2 py-0.5 rounded-md mb-0.5">${g.badge}</span>
+                  <h4 class="font-black text-ink-main text-base sm:text-lg leading-snug">${g.title}</h4>
+                </div>
+              </div>
+              <span id="guide-arrow-${idx}" class="text-ink-sub font-bold text-xs sm:text-sm flex-shrink-0">${openByDefault ? "▲ 收合" : "▼ 展開"}</span>
+            </button>
+            <div id="guide-body-${idx}" class="${openByDefault ? "" : "hidden"} px-5 pb-5 pt-1 border-t border-linen-border bg-linen-bg">
+              <ul class="list-disc pl-5 space-y-2 text-sm text-ink-main pt-2">
+                ${listHtml}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleGuideItem(idx) {
+      const body = document.getElementById(`guide-body-${idx}`);
+      const arrow = document.getElementById(`guide-arrow-${idx}`);
+      const btn = document.getElementById(`guide-btn-${idx}`);
+      const isHidden = body.classList.contains("hidden");
+      if (isHidden) {
+        body.classList.remove("hidden");
+        arrow.textContent = "▲ 收合";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        body.classList.add("hidden");
+        arrow.textContent = "▼ 展開";
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    /* ============================================================
+       13. 彈窗控制：計程車指指卡 Modal ＆ 點餐求助卡 Modal
+       ============================================================ */
+    function openTaxiModal(zhName, krName, krAddress, note) {
+      currentTaxiAddress = krAddress;
+      document.getElementById("taxiZhName").textContent = zhName;
+      document.getElementById("taxiKrName").textContent = krName;
+      document.getElementById("taxiKrAddress").textContent = krAddress;
+
+      const noteWrap = document.getElementById("taxiNoteWrap");
+      if (note) {
+        document.getElementById("taxiNote").textContent = note;
+        noteWrap.classList.remove("hidden");
+      } else {
+        noteWrap.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("taxiModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openOrderModal(idx) {
+      const card = orderingCardsData[idx];
+      if (!card) return;
+      document.getElementById("orderEmoji").textContent = card.emoji;
+      document.getElementById("orderKrText").textContent = card.kr;
+      document.getElementById("orderPronounce").textContent = card.pronounce;
+      document.getElementById("orderZhText").textContent = card.zh;
+      document.getElementById("orderSubText").textContent = card.sub;
+
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    // 相容 iFrame 與手機瀏覽器的剪貼簿複製函式（使用 execCommand）
+    function copyTaxiAddress() {
+      if (!currentTaxiAddress) return;
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = currentTaxiAddress;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.top = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        if (ok) {
+          showToast("已複製韓文地址！可直接貼到 Uber / Naver Map");
+        } else {
+          showToast("請長按上方韓文地址手動複製");
+        }
+      } catch (e) {
+        showToast("請長按上方韓文地址手動複製");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2600);
+    }
+
+    // 支援 ESC 鍵關閉彈窗
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("taxiModal");
+        closeModal("orderModal");
+      }
+    });
+
+    /* ============================================================
+       14. 頁面初始化
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedFont = safeGetStorage(STORAGE_KEY_FONT);
+      if (savedFont === "large") {
+        setFontSize("large");
+      }
+      renderBudget();
+      renderItinerary();
+      renderFoodSection();
+      renderOrderingCards();
+      renderChecklist();
+      renderGuidesAccordion();
+    });
+  </script>
+</body>
+</html>
