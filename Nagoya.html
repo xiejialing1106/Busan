@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 春遊名古屋＆白川鄉合掌村｜5天4夜 3人樂齡不開車慢旅</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- 清爽日系純色視覺系統（嚴禁任何 CSS 漸層） -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            jp: ['"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            mist: {
+              bg: '#F5F7FA',      // 極淺霧白（全站底色）
+              border: '#DCE3EC',  // 1px 細緻冷灰藍邊框
+            },
+            nagoya: {
+              blue: '#2B5B84',    // 名古屋城靛藍（主點綴色：頁首飾條、選中按鈕、Day膠囊、進度條）
+              hover: '#1F4463',   // 靛藍懸停
+              tint: '#EBF1F6',    // 柔和淺藍底塊（未選中膠囊、標籤底色）
+            },
+            torii: {
+              accent: '#B84A39',  // 朱紅赤陶（計程車指指卡與重點行動按鈕）
+              hover: '#9B3D2E',   // 朱紅懸停
+              tint: '#FBECE9',    // 柔和赤陶底
+            },
+            ink: {
+              main: '#1E293B',    // 高對比主文字色
+              sub: '#475569',     // 次要說明文字色
+            },
+            alertBox: {
+              bg: '#FDF5E8',      // 暖杏底（提醒與貼心備註區塊）
+              border: '#E6D3B3',  // 暖杏邊框
+              text: '#8C5319',    // 深琥珀字
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基礎字體與平滑捲動 */
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+
+    /* 長輩友善大字體 A+ 模式 */
+    html.large-font {
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    html.large-font p,
+    html.large-font li {
+      line-height: 1.9;
+    }
+
+    @media (min-width: 768px) {
+      html.large-font {
+        font-size: 20.5px;
+      }
+    }
+
+    body {
+      background-color: #F5F7FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 隱藏橫向捲動條但保留手機滑動體驗 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 彈窗柔和進場動畫 */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalPop 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-nagoya-tint selection:text-ink-main">
+
+  <!-- ==================== 頂部固定導覽列（頁首 4px 靛藍細飾條＋純白底） ==================== -->
+  <header class="sticky top-0 z-40 bg-white border-t-4 border-t-nagoya-blue border-b border-b-mist-border">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-xl flex-shrink-0" aria-hidden="true">🏯</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-black text-ink-main tracking-tight truncate">2027 春遊名古屋＆白川鄉合掌村｜5天4夜</h1>
+          <p class="text-xs text-ink-sub font-medium hidden sm:block truncate">3–4月春季出發・3人同行不開車・連住名古屋站4晚・KKday合掌村專車</p>
+        </div>
+      </div>
+
+      <!-- 標準字 / 大字體 A+ 切換按鈕（自動記憶於 localStorage） -->
+      <div class="flex items-center bg-nagoya-tint p-1 rounded-full border border-mist-border flex-shrink-0" role="group" aria-label="字體大小切換">
+        <button id="btnFontNormal" type="button" onclick="setFontSize('normal')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-nagoya-blue text-white">
+          標準字
+        </button>
+        <button id="btnFontLarge" type="button" onclick="setFontSize('large')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white">
+          大字體 A+
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 日系純白主視覺卡片 ==================== -->
+  <section class="bg-white border-b border-mist-border">
+    <div class="max-w-5xl mx-auto px-4 py-7 sm:py-10">
+      <div class="inline-flex flex-wrap items-center gap-2 bg-nagoya-tint text-nagoya-blue border border-mist-border px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4">
+        <span>🌸 3–4月春季出發・連住名古屋站 4 晚免換房</span>
+        <span class="opacity-40">|</span>
+        <span>3人同行・KKday合掌村專車一日遊</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-4xl font-black text-ink-main leading-tight tracking-tight mb-3">
+        2027 春遊名古屋＆白川鄉合掌村<br class="sm:hidden"> 5天4夜 3人樂齡不開車慢旅
+      </h2>
+      <p class="text-ink-sub text-sm sm:text-base max-w-2xl leading-relaxed mb-5">
+        專為 3 人同行、預計 <strong>3–4 月春季出發</strong>且帶長輩的家庭設計！不需自駕、不用包棟，4 晚全連住名古屋車站旁飯店（免天天收行李）。Day 1 逛全遮雨棚<strong>大須商店街</strong>，Day 3 搭 <strong>KKday 中文專車直達飛驒高山與白川鄉合掌村</strong>，Day 4 完整並列<strong>「路線 A：吉卜力公園」</strong>與<strong>「路線 B：犬山城下町×名花之里花海燈海」</strong>雙方案方便比較，全程 100% 全熟食、零生魚片。
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-nagoya-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">💰 3人旅費即時試算</span>
+        <span class="bg-nagoya-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🚌 KKday合掌村專車團</span>
+        <span class="bg-torii-tint text-torii-accent border border-torii-accent/20 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🚕 一鍵計程車／地圖卡</span>
+        <span class="bg-nagoya-tint text-ink-main border border-mist-border px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🍱 鰻魚飯・飛驒牛・豬排全熟食</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 三大主分頁導覽列 ==================== -->
+  <nav class="bg-white border-b border-mist-border sticky top-[61px] sm:top-[65px] z-30" aria-label="主要功能分頁">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div class="grid grid-cols-3 gap-2 py-2.5">
+        <button type="button" onclick="switchMainTab('itinerary')" id="tab-itinerary"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-nagoya-blue text-white">
+          <span class="text-lg" aria-hidden="true">📅</span>
+          <span class="text-center leading-tight">每日行程與旅費</span>
+        </button>
+        <button type="button" onclick="switchMainTab('food')" id="tab-food"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60">
+          <span class="text-lg" aria-hidden="true">🍱</span>
+          <span class="text-center leading-tight">熟食美食＆求助卡</span>
+        </button>
+        <button type="button" onclick="switchMainTab('prep')" id="tab-prep"
+          class="main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60">
+          <span class="text-lg" aria-hidden="true">🧳</span>
+          <span class="text-center leading-tight">行前清單＆四大攻略</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主內容區塊 ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 分頁一：📅 每日行程與旅費 ==================== -->
+    <section id="panel-itinerary" class="space-y-8">
+
+      <!-- 💰 5天4夜預估旅費總覽卡片（預設：3人整團總計） -->
+      <div class="bg-white border border-mist-border rounded-3xl overflow-hidden shadow-sm">
+        <div class="bg-nagoya-tint border-b border-mist-border p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 bg-white border border-mist-border text-ink-main px-3 py-1 rounded-full text-xs font-black">
+                <span>💰 5天4夜不開車預估旅費</span>
+                <span class="text-mist-border">|</span>
+                <span id="budgetModeBadge" class="text-nagoya-blue">3人整團總計</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-ink-main" id="budgetTotalRange">
+                NT$100,500 ～ NT$134,100（3人總計）
+              </h3>
+              <p class="text-sm sm:text-base text-ink-sub font-bold" id="budgetSuggested">
+                ✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-nagoya-blue decoration-2 underline-offset-4">NT$118,000（3人整團）</span>｜平均每人約 <span class="text-nagoya-blue font-black">NT$39,300 / 人</span>（區間 NT$33,500 ～ NT$44,700）
+              </p>
+            </div>
+
+            <!-- 4 顆人數／視角切換按鈕（預設選中：3人整團總計） -->
+            <div class="bg-white border border-mist-border rounded-2xl p-2.5 flex flex-col gap-2 flex-shrink-0">
+              <span class="text-xs font-bold text-ink-sub px-1">👥 點選切換「整團總計」或「每人平均」：</span>
+              <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="旅費人數試算切換">
+                <button type="button" onclick="setBudgetMode('group3')" data-mode="group3"
+                  class="budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-blue text-white">
+                  3人整團總計
+                </button>
+                <button type="button" onclick="setBudgetMode('perPerson3')" data-mode="perPerson3"
+                  class="budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60">
+                  每人平均 (3人分攤)
+                </button>
+                <button type="button" onclick="setBudgetMode('group2')" data-mode="group2"
+                  class="budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60">
+                  2人整團總計
+                </button>
+                <button type="button" onclick="setBudgetMode('group4')" data-mode="group4"
+                  class="budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60">
+                  4人整團總計
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3人免自駕＆免包棟省力省錢亮點 -->
+          <div class="mt-4 bg-white border border-nagoya-blue/30 rounded-2xl px-4 py-3 text-xs sm:text-sm text-ink-main font-bold leading-relaxed flex items-start gap-2.5">
+            <span class="text-lg flex-shrink-0" aria-hidden="true">💡</span>
+            <p>
+              <span class="text-nagoya-blue font-black">3人同行黃金配置：</span>人數精簡為 3 位後，完全不需要租車或訂包棟 Airbnb！直接連住名古屋車站旁飯店 4 晚（選「1間三人房」或「1雙床房＋1單人房」），每天有專人打掃、下樓即搭機場快線與 KKday 合掌村專車，市區短程搭計程車 3 人平分也超划算。
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 大經費明細網格＋3人交通與房型說明 -->
+        <div class="p-5 sm:p-6 bg-white space-y-4">
+          <div id="budgetItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+          <div class="bg-alertBox-bg border border-alertBox-border rounded-2xl px-4 py-3 text-xs sm:text-sm text-alertBox-text font-medium leading-relaxed flex items-start gap-2">
+            <span class="text-base flex-shrink-0">🏨</span>
+            <p id="budgetStayNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🏨 住宿基地：連住 4 晚名古屋車站周邊飯店 -->
+      <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 text-ink-main font-black text-sm sm:text-base">
+            <span>🏨 建議連住 4 晚：名古屋車站周邊飯店（JR名古屋駅・太閤通口 / 櫻通口）</span>
+          </div>
+          <p class="text-ink-sub text-sm leading-relaxed">
+            4 晚免天天收行李換飯店！從中部國際機場搭名鐵特急 <strong>28 分鐘直達</strong>，KKday 合掌村專車集合點（太閤通口）與名花之里直達巴士站（名鐵巴士中心）都在車站旁走路 3–5 分鐘範圍內。
+          </p>
+        </div>
+        <button type="button" onclick="openNavModal('名古屋車站（住宿基地）', '名古屋駅（なごやえき）', '愛知県名古屋市中村区名駅1-1-4', '052-561-1111', '若已訂好飯店，建議將飯店日文名稱與地址截圖給計程車司機看')"
+          class="flex-shrink-0 bg-torii-accent hover:bg-torii-hover text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+          <span>🚕</span>
+          <span>給司機看（名古屋站）</span>
+        </button>
+      </div>
+
+      <!-- 每日行程篩選列與內容 -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
+            <span>🗓️</span> 5天4夜 3人名古屋＆合掌村慢旅行程
+          </h3>
+          <span class="text-xs sm:text-sm font-bold text-ink-sub">💡 點擊景點照片可開啟大圖燈箱與計程車指指卡</span>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="篩選每日行程">
+          <button type="button" onclick="filterDay('all')" data-day="all"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-nagoya-blue text-white">
+            全部 (5天)
+          </button>
+          <button type="button" onclick="filterDay(1)" data-day="1"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            Day 1 抵名古屋・大須商店街
+          </button>
+          <button type="button" onclick="filterDay(2)" data-day="2"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            Day 2 名古屋城×鰻魚飯×熱田神宮
+          </button>
+          <button type="button" onclick="filterDay(3)" data-day="3"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            Day 3 KKday合掌村＆高山專車
+          </button>
+          <button type="button" onclick="filterDay(4)" data-day="4"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            Day 4 吉卜力 OR 犬山×名花之里
+          </button>
+          <button type="button" onclick="filterDay(5)" data-day="5"
+            class="day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            Day 5 則武之森彈性返台
+          </button>
+        </div>
+
+        <!-- 動態渲染每日行程 -->
+        <div id="itineraryContainer" class="space-y-8"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁二：🍱 熟食美食＆求助卡 ==================== -->
+    <section id="panel-food" class="hidden space-y-8">
+
+      <!-- 五大名古屋＆飛驒熟食美食分類 -->
+      <div class="space-y-5">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-ink-main flex items-center gap-2">
+            <span>🍱</span> 五大名古屋＆飛驒熟食美食（100% 全熟・零生魚片）
+          </h3>
+          <p class="text-sm text-ink-sub mt-1">名古屋名物幾乎全是熱騰騰熟食！網羅熱田蓬萊軒百年炭烤鰻魚飯三吃、A5 飛驒牛全熟料理、矢場頓味噌炸豬排、手羽先炸雞翅、山本屋味噌烏龍麵與名古屋特色喫茶店早餐。</p>
+        </div>
+
+        <!-- 美食類別快速篩選 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="篩選美食分類">
+          <button type="button" onclick="filterFood('all')" data-food="all"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-nagoya-blue text-white">
+            全部 (5大類)
+          </button>
+          <button type="button" onclick="filterFood('unagi')" data-food="unagi"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            🍱 炭烤鰻魚飯三吃 (熱田蓬萊軒)
+          </button>
+          <button type="button" onclick="filterFood('hida')" data-food="hida"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            🥩 A5飛驒牛＆五平餅 (高山・合掌村)
+          </button>
+          <button type="button" onclick="filterFood('misokatsu')" data-food="misokatsu"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            🍗 味噌炸豬排＆手羽先
+          </button>
+          <button type="button" onclick="filterFood('udon')" data-food="udon"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            🍲 味噌燉煮烏龍麵＆親子丼
+          </button>
+          <button type="button" onclick="filterFood('morning')" data-food="morning"
+            class="food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint">
+            ☕ 名古屋喫茶店早餐＆蝦餅伴手禮
+          </button>
+        </div>
+
+        <!-- 動態餐廳卡片容器 -->
+        <div id="mustEatContainer" class="space-y-6"></div>
+      </div>
+
+      <!-- 6 張全螢幕放大日文溝通求助卡 -->
+      <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-start gap-3 mb-5">
+          <span class="text-3xl flex-shrink-0" aria-hidden="true">🗣️</span>
+          <div>
+            <h3 class="text-xl font-black text-ink-main">日文溝通求助卡（點擊全螢幕放大給店員／司機看）</h3>
+            <p class="text-sm text-ink-sub mt-1">點餐或搭車時直接點擊任一張卡片，螢幕將彈出超大高對比日文，含不吃生魚片、肉類全熟、味噌醬分開放、3人椅子座位、常溫水熱茶及白川鄉展望台接駁巴士詢問。</p>
+          </div>
+        </div>
+        <div id="orderingCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁三：🧳 行前清單＆四大攻略 ==================== -->
+    <section id="panel-prep" class="hidden space-y-8">
+
+      <!-- 12 項 3人初春名古屋＆合掌村打包清單 -->
+      <div class="bg-white border border-mist-border rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
+              <span>✅</span> 12 項 3人春季名古屋＆合掌村打包清單
+            </h3>
+            <p class="text-sm text-ink-sub mt-1">勾選狀態自動儲存於瀏覽器中，針對 3–4 月春季日夜溫差、合掌村山區與吉卜力公園預約門票整理重點清單。</p>
+          </div>
+          <button type="button" onclick="resetChecklist()"
+            class="self-start sm:self-center text-xs sm:text-sm font-bold text-ink-main hover:bg-mist-border/60 bg-nagoya-tint px-4 py-2 rounded-xl border border-mist-border transition-colors">
+            ↺ 重設勾選紀錄
+          </button>
+        </div>
+
+        <!-- 靛藍純色進度條 -->
+        <div class="bg-mist-bg rounded-2xl p-4 mb-5 border border-mist-border">
+          <div class="flex items-center justify-between text-sm font-bold mb-2">
+            <span class="text-ink-main">打包完成進度</span>
+            <span id="checklistProgressText" class="text-nagoya-blue font-black">0 / 12 項 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-mist-border">
+            <div id="checklistProgressBar" class="h-full bg-nagoya-blue rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 清單項目列表 -->
+        <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 四大實用攻略折疊卡片 -->
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-xl font-black text-ink-main flex items-center gap-2">
+            <span>📌</span> 四大名古屋＆合掌村實用攻略（點擊展開／收合）
+          </h3>
+          <p class="text-sm text-ink-sub mt-1">包含 KKday 合掌村專車一日遊挑選秘訣、白川鄉展望台接駁小巴搭法、3人市區計程車＋地鐵交通策略，以及赤味噌口味微調技巧。</p>
+        </div>
+
+        <div id="guidesAccordion" class="space-y-3"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="bg-white border-t border-mist-border mt-10 py-6 px-4 text-center">
+    <p class="text-sm font-bold text-ink-main">🏯 祝您與家人 2027 名古屋＆白川鄉合掌村 3人慢旅平安順心、大啖鰻魚飯與飛驒牛 🏯</p>
+    <p class="text-xs text-ink-sub mt-1">小撇步：手機開啟本網頁後可「加入主畫面」，旅途中隨時點開「🚕 給司機看 / 地圖卡」與日文點餐求助卡。</p>
+  </footer>
+
+  <!-- ==================== 彈窗 1：實景照片大圖燈箱 Modal ==================== -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink-main/85" onclick="closeModalOnBackdrop(event, 'photoModal')" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-animate bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-mist-border flex flex-col max-h-[92vh]">
+      <div class="bg-white border-b border-mist-border px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h4 id="photoModalTitle" class="font-black text-ink-main text-base sm:text-lg truncate"></h4>
+          <p id="photoModalJp" class="font-jp text-xs font-bold text-ink-sub truncate"></p>
+        </div>
+        <button type="button" onclick="closeModal('photoModal')" class="w-10 h-10 rounded-full bg-nagoya-tint hover:bg-mist-border flex items-center justify-center font-black text-ink-main text-lg flex-shrink-0" aria-label="關閉大圖">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-mist-bg flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-4">
+        <img id="photoModalImg" src="" alt="" class="max-h-[64vh] w-auto max-w-full object-contain rounded-2xl shadow-sm">
+      </div>
+
+      <div class="bg-white border-t border-mist-border px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="photoModalCaption" class="text-xs sm:text-sm text-ink-sub font-bold leading-relaxed"></p>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" id="photoModalNavBtn"
+            class="bg-torii-accent hover:bg-torii-hover text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+            <span>🚕</span> 給司機看 / 地圖卡
+          </button>
+          <button type="button" onclick="closeModal('photoModal')"
+            class="bg-nagoya-tint hover:bg-mist-border text-ink-main font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：計程車日文指指卡 / Google 地圖卡 Modal ==================== -->
+  <div id="navModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/75" onclick="closeModalOnBackdrop(event, 'navModal')" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
+    <div class="modal-animate bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border-2 border-torii-accent">
+      <div class="bg-torii-accent px-5 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🚕</span>
+          <span id="navModalTitle" class="font-black text-base sm:text-lg">計程車日文指指卡 / Google 地圖卡</span>
+        </div>
+        <button type="button" onclick="closeModal('navModal')" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black text-white text-lg" aria-label="關閉">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="text-center space-y-2 pb-4 border-b border-dashed border-mist-border">
+          <span class="inline-block bg-nagoya-tint text-ink-main border border-mist-border px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold font-jp">
+            運転手さん、ここまでお願いします。（司機您好，請載我們到這裡）
+          </span>
+          <p id="navJpName" class="font-jp text-2xl sm:text-3xl font-black text-ink-main leading-snug break-keep pt-1"></p>
+          <p id="navZhName" class="text-sm font-bold text-ink-sub"></p>
+        </div>
+
+        <div class="bg-mist-bg border border-mist-border rounded-2xl p-4 text-sm text-ink-main space-y-2">
+          <p class="font-jp"><span class="font-black text-ink-main">📍 日文地址：</span><span id="navJpAddress"></span></p>
+          <p id="navTelWrap"><span class="font-black text-ink-main">📞 電話號碼：</span><span id="navTel" class="font-mono font-bold text-nagoya-blue"></span></p>
+          <p id="navNoteWrap" class="hidden"><span class="font-black text-alertBox-text">💡 交通提醒：</span><span id="navNote" class="text-ink-sub"></span></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyJpAddress()"
+            class="bg-torii-accent hover:bg-torii-hover text-white font-bold py-3.5 px-4 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+            <span>📋</span> 一鍵複製日文地址
+          </button>
+          <a id="navGoogleMapsLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
+            class="bg-nagoya-blue hover:bg-nagoya-hover text-white font-bold py-3.5 px-4 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2">
+            <span>🗺️</span>
+            <span>在 Google 地圖開啟</span>
+          </a>
+        </div>
+
+        <button type="button" onclick="closeModal('navModal')"
+          class="w-full bg-mist-bg hover:bg-mist-border/70 text-ink-main font-bold py-3 rounded-2xl text-sm transition-colors border border-mist-border">
+          關閉視窗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：全螢幕高對比日文求助卡 Modal ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-main/80" onclick="closeModalOnBackdrop(event, 'orderModal')" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-animate bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border-2 border-mist-border">
+      <div class="bg-nagoya-tint border-b border-mist-border border-t-4 border-t-nagoya-blue px-5 py-4 flex items-center justify-between text-ink-main">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span id="orderModalTitle" class="font-black text-base sm:text-lg">日文溝通求助卡（直接全螢幕出示給店員／司機）</span>
+        </div>
+        <button type="button" onclick="closeModal('orderModal')" class="w-10 h-10 rounded-full bg-white border border-mist-border hover:bg-mist-border/50 flex items-center justify-center font-black text-ink-main text-lg" aria-label="關閉">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-9 text-center space-y-5 bg-white">
+        <div id="orderEmoji" class="text-5xl sm:text-6xl"></div>
+        <div class="py-5 border-y border-dashed border-mist-border space-y-3">
+          <p id="orderJpText" style="font-size: clamp(1.6rem, 4vw, 2.5rem);" class="font-jp font-black text-ink-main leading-snug break-keep"></p>
+          <p id="orderRomaji" class="text-xs sm:text-sm font-medium text-ink-sub"></p>
+        </div>
+        <div class="bg-nagoya-tint border border-mist-border rounded-2xl p-4">
+          <p id="orderZhText" class="text-lg sm:text-xl font-black text-ink-main"></p>
+          <p id="orderSubText" class="text-sm text-ink-sub mt-1"></p>
+        </div>
+        <button type="button" onclick="closeModal('orderModal')"
+          class="w-full bg-torii-accent hover:bg-torii-hover text-white font-bold py-4 rounded-2xl text-base transition-colors">
+          看完了，關閉卡片
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast（無 alert） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink-main text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[92vw] text-center">
+    <span>✅</span>
+    <span id="toastMsg">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 5天4夜 3人不開車預估旅費基準資料（3–4月春季出發）
+          （3人整團總計：NT$100,500 ～ NT$134,100｜建議 NT$118,000）
+          （每人平均分攤：NT$33,500 ～ NT$44,700｜建議 NT$39,300 / 人）
+       ============================================================ */
+    const budgetItemsData = [
+      {
+        id: "flight",
+        icon: "✈️",
+        title: "1. 台灣 ↔ 名古屋中部機場來回機票（含託運行李）",
+        type: "perPerson",
+        perMin: 12000,
+        perMax: 16500,
+        note: "3人總計 NT$36,000 ～ NT$49,500（平均每人 NT$12,000 ～ NT$16,500，3–4月春季賞櫻季機票略高，建議提早訂票）"
+      },
+      {
+        id: "hotel",
+        icon: "🏨",
+        title: "2. 住宿費（連住名古屋車站旁飯店 4 晚免換房）",
+        type: "accommodation",
+        note: "3人總計 NT$27,000 ～ NT$36,000（每人 NT$9,000 ～ NT$12,000｜可訂 1間三人房 或 1雙床＋1單人房，天天有專人整理）"
+      },
+      {
+        id: "kkday",
+        icon: "🚌",
+        title: "3. Day 3 KKday 飛驒高山＆白川鄉合掌村中文專車一日遊",
+        type: "perPerson",
+        perMin: 2200,
+        perMax: 2800,
+        note: "3人總計 NT$6,600 ～ NT$8,400（每人 NT$2,200 ～ NT$2,800｜含名古屋站專車直達往返與中文領隊導覽）"
+      },
+      {
+        id: "food",
+        icon: "🍱",
+        title: "4. 5日全熟食餐飲（零生魚片｜鰻魚飯三吃・A5飛驒牛・味噌豬排・手羽先）",
+        type: "perPerson",
+        perMin: 6800,
+        perMax: 9200,
+        note: "3人總計 NT$20,400 ～ NT$27,600（每人 NT$6,800 ～ NT$9,200｜含熱田蓬萊軒百年鰻魚飯三吃、高山飛驒牛與喫茶店早餐）"
+      },
+      {
+        id: "transit",
+        icon: "🚕",
+        title: "5. 當地交通＋門票（名鐵特急機場往返＋地鐵計程車＋吉卜力/名花之里門票）",
+        type: "perPerson",
+        perMin: 2900,
+        perMax: 3700,
+        note: "3人總計 NT$8,700 ～ NT$11,100（每人 NT$2,900 ～ NT$3,700｜含市區計程車平分及 Day 4 吉卜力公園或名花之里門票交通）"
+      },
+      {
+        id: "misc",
+        icon: "📱",
+        title: "6. 日本漫遊網卡（eSIM / SIM）＋旅平險／不便險",
+        type: "perPerson",
+        perMin: 600,
+        perMax: 900,
+        note: "3人總計 NT$1,800 ～ NT$2,700（每人 NT$600 ～ NT$900｜日本 5 日高速網路與全方位旅遊平安不便險）"
+      }
+    ];
+
+    const stayNotesByMode = {
+      group3: "【3人同行最佳住宿選法】不需多花錢租包棟 Airbnb，直接連住名古屋站飯店 4 晚：① 想最省錢可訂「和洋室／豪華三人房（Triple Room）」，平均每人每晚僅約 NT$2,250～2,600；② 想睡得最安穩不互相干擾，可訂「1 間雙床房 ＋ 1 間單人房」，3–4月櫻花季建議提早 3–5 個月預訂！",
+      perPerson3: "【3人分攤人均視角｜免自駕更省錢省心】省下租車、油資、過路費與停車費後，3–4月春季每人全程預算約 NT$33,500 ～ NT$44,700（建議抓 NT$39,300 / 人），就能連住 4 晚名古屋車站飯店、搭 KKday 專車直達合掌村並吃遍百年鰻魚飯與飛驒牛！",
+      group2: "【2人同行住宿建議】2 人同行可直接預訂 1 間名古屋車站周邊雙床房（Twin Room）連住 4 晚，市區移動搭地鐵或計程車同樣輕鬆。",
+      group4: "【4人同行住宿建議】4 人同行可直接預訂 2 間名古屋車站周邊雙床房（Twin Room）連住 4 晚，4 人共乘一台計程車分攤車資更划算！"
+    };
+
+    let currentBudgetMode = "group3";
+
+    function formatTWD(num) {
+      return "NT$" + Math.round(num).toLocaleString("zh-TW");
+    }
+
+    function setBudgetMode(mode) {
+      currentBudgetMode = mode;
+      document.querySelectorAll(".budget-mode-btn").forEach((btn) => {
+        const isActive = btn.dataset.mode === mode;
+        btn.className = isActive
+          ? "budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-blue text-white"
+          : "budget-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60";
+      });
+      renderBudget();
+    }
+
+    function getAccommodationRange(people) {
+      if (people === 2) return { min: 18000, max: 24000 };
+      if (people === 3) return { min: 27000, max: 36000 };
+      return { min: 36000, max: 48000 }; // 4人 2間雙床房
+    }
+
+    function renderBudget() {
+      const modeConfig = {
+        group3: { people: 3, isPerPersonView: false, badge: "3人整團總計", unit: "（3人總計）", suggested: 118000 },
+        perPerson3: { people: 3, isPerPersonView: true, badge: "每人平均 (3人分攤)", unit: "/ 人", suggested: 39300 },
+        group2: { people: 2, isPerPersonView: false, badge: "2人整團總計", unit: "（2人總計）", suggested: 79000 },
+        group4: { people: 4, isPerPersonView: false, badge: "4人整團總計", unit: "（4人總計）", suggested: 156000 }
+      };
+
+      const cfg = modeConfig[currentBudgetMode] || modeConfig.group3;
+      const ppl = cfg.people;
+      const acc = getAccommodationRange(ppl);
+
+      let groupTotalMin = 0;
+      let groupTotalMax = 0;
+
+      const itemOutputs = budgetItemsData.map((item) => {
+        let gMin = 0;
+        let gMax = 0;
+        if (item.type === "perPerson") {
+          gMin = item.perMin * ppl;
+          gMax = item.perMax * ppl;
+        } else if (item.type === "accommodation") {
+          gMin = acc.min;
+          gMax = acc.max;
+        }
+        groupTotalMin += gMin;
+        groupTotalMax += gMax;
+
+        const pMin = Math.round(gMin / ppl);
+        const pMax = Math.round(gMax / ppl);
+
+        return {
+          ...item,
+          displayRange: cfg.isPerPersonView
+            ? `${formatTWD(pMin)}～${formatTWD(pMax)}`
+            : `${formatTWD(gMin)}～${formatTWD(gMax)}`,
+          subBadge: cfg.isPerPersonView
+            ? `3人整團約 ${formatTWD(gMin)}～${formatTWD(gMax)}`
+            : `每人約 ${formatTWD(pMin)}～${formatTWD(pMax)}`
+        };
+      });
+
+      const headerMin = cfg.isPerPersonView ? Math.round(groupTotalMin / ppl / 100) * 100 : groupTotalMin;
+      const headerMax = cfg.isPerPersonView ? Math.round(groupTotalMax / ppl / 100) * 100 : groupTotalMax;
+
+      document.getElementById("budgetModeBadge").textContent = cfg.badge;
+      document.getElementById("budgetTotalRange").textContent = `${formatTWD(headerMin)} ～ ${formatTWD(headerMax)}${cfg.unit}`;
+
+      if (cfg.isPerPersonView) {
+        document.getElementById("budgetSuggested").innerHTML =
+          `✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-nagoya-blue decoration-2 underline-offset-4">NT$39,300 / 人</span>｜3人整團總計約 <span class="text-nagoya-blue font-black">NT$118,000</span>（區間 NT$100,500 ～ NT$134,100）`;
+      } else {
+        const perAvgSuggested = Math.round(cfg.suggested / ppl / 100) * 100;
+        const perAvgMin = Math.round(groupTotalMin / ppl / 100) * 100;
+        const perAvgMax = Math.round(groupTotalMax / ppl / 100) * 100;
+        document.getElementById("budgetSuggested").innerHTML =
+          `✨ 建議寬裕預算抓 <span class="text-ink-main underline decoration-nagoya-blue decoration-2 underline-offset-4">${formatTWD(cfg.suggested)}${cfg.unit}</span>｜平均每人約 <span class="text-nagoya-blue font-black">${formatTWD(perAvgSuggested)} / 人</span>（區間 ${formatTWD(perAvgMin)} ～ ${formatTWD(perAvgMax)}）`;
+      }
+
+      document.getElementById("budgetItemsGrid").innerHTML = itemOutputs.map((item) => `
+        <div class="bg-mist-bg rounded-2xl border border-mist-border p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="text-xl flex-shrink-0 mt-0.5">${item.icon}</span>
+              <h4 class="font-black text-ink-main text-sm sm:text-base leading-snug">${item.title}</h4>
+            </div>
+            <div class="flex-shrink-0 text-right">
+              <span class="font-black text-ink-main text-sm sm:text-base whitespace-nowrap">${item.displayRange}</span>
+              <span class="block text-[11px] font-bold text-nagoya-blue mt-0.5">${item.subBadge}</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-sub pl-8 leading-relaxed">${item.note}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("budgetStayNote").textContent = stayNotesByMode[currentBudgetMode] || stayNotesByMode.group3;
+    }
+
+    /* ============================================================
+       2. 每日行程資料（連住名古屋站4晚＋Day 3 KKday合掌村專車一日遊）
+       ============================================================ */
+    const itineraryData = [
+      {
+        day: 1,
+        area: "連住名古屋站飯店 第 1 晚（免換房）",
+        title: "抵達名古屋・大須商店街慢逛＆熱騰騰熟食（依班機彈性調整）",
+        subtitle: "中部國際機場搭名鐵特急 28 分鐘直達名古屋站，早午班機可逛全遮雨棚「大須商店街」，晚班機直接進飯店休息",
+        dayNotice: "✈️ 交通超省力：中部國際機場（NGO）出關後直接搭「名鐵特急 μ-SKY」全車對號座，僅需 28 分鐘就直達名古屋站，完全不用拖行李轉車！",
+        items: [
+          {
+            time: "早／午班機抵達（首選行程）",
+            nameZh: "飯店寄放行李 → 大須商店街＆大須觀音周邊散步（全室內遮雨棚老街）",
+            nameJp: "大須商店街（おおすしょうてんがい）・大須観音",
+            address: "愛知県名古屋市中区大須2-21-47",
+            tel: "052-261-2287",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Main_shopping_street_(Osu_in_Nagoya,_Japan).jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Osu_Higashi_Niomon_Street_shop_2021-07_ac_(4).jpg?width=1000",
+            imageCaption: "大須商店街・高挑室內遮雨棚平地老街與各式熱騰騰熟食小吃",
+            badges: ["🏮 全程高挑遮雨棚平地好走", "🍗 招牌日式炸雞・鯛魚燒・現烤糰子", "🚕 3人搭計程車回名古屋站僅10分鐘"],
+            transport: "從名古屋站搭地鐵東山線至「伏見站」轉鶴舞線 1 站至「大須觀音站」2 號出口即達；或 3 人直接招計程車前往（車程約 10 分鐘、車資約 ¥1,300）。",
+            highlight: "全程有高挑遮雨棚、路面完全平坦且不怕日曬雨淋或吹風！沿途有許多老字號和菓子店、現烤醬油糰子、李桑的台灣名物屋台炸雞與熟食餐廳（如矢場頓味噌豬排總店也在大須），氣氛熱鬧又輕鬆。",
+            navNote: "大須觀音正門前有少量階梯，建議計程車直接停在「大須商店街（万松寺通／仁王門通入口）」全平地好走"
+          },
+          {
+            time: "晚班機抵達（彈性備案）",
+            nameZh: "直達名古屋車站飯店入住 → 車站內「驛麵通」熱騰騰拉麵或熟食定食",
+            nameJp: "名古屋駅 宿泊ホテル・名古屋驛麺通り",
+            address: "愛知県名古屋市中村区名駅1-1-4",
+            tel: "052-561-1111",
+            badges: ["🛏️ 連住4晚第1晚安心入住", "🍜 車站內免吹風享用熱騰騰晚餐", "🔋 養足精神迎接隔天經典慢遊"],
+            transport: "搭名鐵特急直達名古屋站後步行進飯店辦理入住，不排戶外行程。",
+            highlight: "名古屋車站連通地下街與美食街非常發達，不用在外面吹風就能輕鬆吃到熱拉麵、炸豬排或烏龍麵。",
+            navNote: "建議預訂 1 間三人房 或 1 雙床房＋1 單人房"
+          }
+        ]
+      },
+      {
+        day: 2,
+        area: "連住名古屋站飯店 第 2 晚",
+        title: "名古屋經典慢旅（喫茶店早餐 × 名古屋城賞櫻 × 百年鰻魚飯 × 熱田神宮）",
+        subtitle: "全天平緩無坡度經典路線！3–4 月名古屋城正值春季花季，3 人搭配地鐵與短程計程車輕鬆移動",
+        dayNotice: "🚕 3人搭車小撇步：名古屋站到名古屋城、名古屋城到熱田神宮、熱田神宮回名古屋站，每趟計程車資僅約 ¥1,200～¥1,800，3 個人平分一人只要台幣一百多元，完全免爬地鐵樓梯！",
+        items: [
+          {
+            time: "早餐",
+            nameZh: "體驗名古屋特色「喫茶店早餐」（點咖啡送厚片吐司與水煮蛋）",
+            nameJp: "コメダ珈琲店 名古屋駅周辺店舗 / コンパル",
+            address: "愛知県名古屋市中村区名駅3-14-15",
+            tel: "052-586-2511",
+            badges: ["☕ 點飲料免費送吐司與水煮蛋", "🥪 必試老舖炸蝦三明治", "🪑 沙發卡座舒適悠閒"],
+            transport: "名古屋站周邊與地下街有多家客美多咖啡（Komeda's）與老字號喫茶店コンパル，步行即可享用。",
+            highlight: "來到名古屋必體驗的「モーニング（Morning Service）」文化，點一杯熱咖啡或熱牛奶就免費附贈烤厚片吐司、水煮蛋或紅豆泥。",
+            navNote: "老舖喫茶店コンパル（Konparu）的現炸大蝦三明治是全熟招牌名物"
+          },
+          {
+            time: "上午",
+            nameZh: "名古屋城＆金碧輝煌「本丸御殿」（全園區平坦寬闊・3–4月春花賞櫻）",
+            nameJp: "名古屋城・本丸御殿",
+            address: "愛知県名古屋市中区本丸1-1",
+            tel: "052-231-1700",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nagoya_Castle_01.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nagoya_Castle.jpg?width=1000",
+            imageCaption: "名古屋城與金鯱・園區平緩寬廣並可參觀華麗復原的本丸御殿",
+            badges: ["🌸 3–4月春季護城河畔賞櫻名所", "🏯 參觀金碧輝煌本丸御殿", "🍵 二之丸茶亭歇腳喝抹茶"],
+            transport: "從名古屋站搭計程車約 10 分鐘直達正門（或搭地鐵名城線至「名古屋城站」7 號出口步行 5 分鐘）。",
+            highlight: "天守閣目前整修中不開放登塔，長輩完全不用爬樓梯！園區全平緩且 3 月底～4 月初櫻花盛開極美，重點參觀華麗復原的「本丸御殿」，逛完在園區茶亭喝熱抹茶吃和菓子。",
+            navNote: "本丸御殿入內需脫鞋（提供免費置物櫃），建議穿好穿脫的鞋子"
+          },
+          {
+            time: "中午",
+            nameZh: "熱田蓬萊軒（本店 / 神宮店）百年炭烤鰻魚飯三吃（ひつまぶし）",
+            nameJp: "あつた蓬莱軒 本店 / 神宮店",
+            address: "愛知県名古屋市熱田区神戸町503",
+            tel: "052-671-8686",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hitsumabushi.jpg?width=1000",
+            imageCaption: "熱田蓬萊軒・百年秘傳醬汁炭烤鰻魚飯三吃（ひつまぶし）",
+            badges: ["🍱 創業逾150年鰻魚飯三吃發源店", "🔥 備長炭現烤全熟焦香", "🍵 第三吃淋熱高湯變茶泡飯"],
+            transport: "從名古屋城搭計程車約 20 分鐘直達熱田蓬萊軒（建議 11:00 前先到現場登記候位時間，再到旁邊熱田神宮散步）。",
+            highlight: "全熟炭烤鰻魚外酥內嫩、醬汁鹹甜不膩！第一碗吃原味、第二碗加蔥花海苔、第三碗倒入熱柴魚高湯變成暖呼呼鰻魚茶泡飯，長輩接受度 100%。",
+            navNote: "本店週三公休、神宮店週二公休，兩間店步行僅差 5 分鐘可互相備援"
+          },
+          {
+            time: "下午",
+            nameZh: "熱田神宮（全趟唯一代表神宮｜全平地千年巨木森林參道）",
+            nameJp: "熱田神宮（あつたじんぐう）",
+            address: "愛知県名古屋市熱田区神宮1-1-1",
+            tel: "052-671-4151",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Atsuta_Shrine_01.JPG?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Atsuta_Shrine.jpg?width=1000",
+            imageCaption: "熱田神宮・高聳楠木林蔭與全平緩碎石參道",
+            shrineTag: "⛩️ 全趟唯一代表神宮",
+            badges: ["🌲 千年大楠木森林步道", "🚶 全程平地零階梯負擔", "🍜 境內宮きしめん寬扁麵點心"],
+            transport: "就在熱田蓬萊軒步行 3 分鐘旁，參拜完可從神宮正門外直接搭計程車或名鐵返回名古屋站。",
+            highlight: "日本三大神宮之一，全境為平坦林蔭大道，空氣清新莊嚴。走累了可在神宮內的露天茶席「宮きしめん」點一碗熱騰騰的名古屋名物寬扁烏龍麵歇腳。",
+            navNote: "參道為碎石子路，建議穿著防滑平底運動鞋"
+          }
+        ]
+      },
+      {
+        day: 3,
+        area: "連住名古屋站飯店 第 3 晚",
+        title: "KKday 中文專車一日遊｜飛驒高山老街 × 白川鄉合掌村",
+        subtitle: "名古屋站集合上專車免轉車！上午漫步高山老街大啖全熟 A5 飛驒牛，下午走進童話白川鄉合掌村（搭接駁小巴上展望台免爬坡）",
+        dayNotice: "🚌 KKday 挑選 3 大重點：① 選「名古屋站太閤通口集合」；② 選「高山老街＋白川鄉合掌村」經典雙點路線（不趕路）；③ 3–4 月山區氣候轉暖、積雪漸融更好走，但早晚仍涼記得帶防風外套！",
+        items: [
+          {
+            time: "上午集合",
+            nameZh: "名古屋站太閤通口集合上專車 → 車上補眠直達飛驒高山",
+            nameJp: "名古屋駅 太閤通口 ツアー集合場所",
+            address: "愛知県名古屋市中村区椿町6-9",
+            tel: "052-561-1111",
+            badges: ["🚌 專車直達免轉JR與濃飛巴士", "😴 車程約2.5小時可安心休息", "🌸 3–4月春季山區清新舒爽"],
+            transport: "從名古屋站飯店步行 3–5 分鐘至太閤通口集合上車，中途停靠高速公路休息站上洗手間。",
+            highlight: "省去自己搶濃飛巴士票與轉車搬運的麻煩，長輩在專車上舒舒服服看沿途山景即可。",
+            navNote: "建議前晚先買好飲料與小點心帶上車"
+          },
+          {
+            time: "中午",
+            nameZh: "飛驒高山「上三之町古街」平緩散步 ＆ 全熟 A5 飛驒牛午餐",
+            nameJp: "飛騨高山 古い町並（上三之町）",
+            address: "岐阜県高山市上三之町",
+            tel: "0577-32-3333",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Quartier_Sanmachi_Takayama.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanmachi_Takayama_201706.jpg?width=1000",
+            imageCaption: "飛驒高山上三之町古街・江戶風情木造老屋與全熟飛驒牛美食",
+            badges: ["🥩 必吃全熟A5飛驒牛烤肉串／朴葉味噌燒", "🍡 現烤醬油糰子＆五平餅", "🚶 全平地江戶風情木造老街"],
+            transport: "專車停靠高山停車場，步行 5 分鐘即進入平坦的江戶時代木造老街。",
+            highlight: "保留完整江戶風情的古街完全平緩好走！中午推薦進餐廳吃全熟的「飛驒牛朴葉味噌燒」或「飛驒牛燒肉定食」（避開生牛肉握壽司，選擇現烤全熟牛肉串最安心）。",
+            navNote: "老街沿途有多家清酒釀造廠與傳統工藝小店，可買飛驒娃娃伴手禮"
+          },
+          {
+            time: "下午",
+            nameZh: "白川鄉合掌村（童話茅草屋聚落＋搭接駁小巴上城山展望台）",
+            nameJp: "白川郷 合掌造り集落・城山天守閣展望台",
+            address: "岐阜県大野郡白川村荻町",
+            tel: "05769-6-1013",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Shirakawa-go_001.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Shirakawago_Ogimachi,_february_2008_(2274408982).jpg?width=1000",
+            imageCaption: "白川鄉合掌村・世界文化遺產茅草屋聚落全景",
+            badges: ["🏡 世界遺產童話合掌造聚落", "🚐 上展望台務必搭¥200接駁小巴免爬坡", "👟 3–4月雪融路面乾爽好走"],
+            transport: "從高山搭專車約 50 分鐘直達白川鄉，下車走過平緩的相逢橋即進入合掌村。",
+            highlight: "想俯瞰合掌村經典全景，千萬不要走山坡步道！直接在村內「和田家」附近搭乘單程 ¥200 的「展望台接駁小巴」（約 5 分鐘直達山頂），輕鬆拍完全家福再搭小巴下山喝熱茶。",
+            navNote: "若 3 月初出發山陰處仍有殘雪，穿著抓地力好的運動鞋即可"
+          },
+          {
+            time: "晚上",
+            nameZh: "專車直達返回名古屋站 → 車站內吃熱騰騰「山本屋總本家 味噌燉煮烏龍麵」",
+            nameJp: "山本屋総本家 名古屋駅周辺店舗",
+            address: "愛知県名古屋市中村区名駅1-1-4",
+            tel: "052-581-2501",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Miso_nikomi_udon_by_shibainu_in_Suginami.jpg?width=1000",
+            imageCaption: "山本屋總本家・土鍋滾燙味噌燉煮烏龍麵（味噌煮込みうどん）",
+            badges: ["🍲 滾燙土鍋八丁味噌烏龍麵", "🔥 從山區回市區喝熱湯最暖身", "🏨 吃完直接上樓回飯店休息"],
+            transport: "約 18:30–19:30 專車返回名古屋站下車，直接在車站百貨或地下街用餐。",
+            highlight: "從山區回到名古屋，來一鍋滾燙濃郁的土鍋味噌燉煮烏龍麵（配嫩雞肉與全熟蛋），全身立刻暖起來！",
+            navNote: "若長輩喜歡較軟的麵條，可請店員煮軟一點（麺を柔らかめで）"
+          }
+        ]
+      },
+      {
+        day: 4,
+        area: "連住名古屋站飯店 第 4 晚（雙路線並列供選擇）",
+        title: "Day 4 雙方案自由二選一｜路線 A（吉卜力公園） OR 路線 B（犬山城下町×名花之里）",
+        subtitle: "先把兩條路線完整列出來方便討論！若想體驗宮崎駿世界選「路線 A」；想免搶票、輕鬆賞櫻與看鬱金香花海燈海選「路線 B」",
+        dayNotice: "📌 兩條路線怎麼選？【路線 A 吉卜力公園】需在入場日 2 個月前的 10 日 13:00 準時搶票（週二休園），步行量較大；【路線 B 犬山＋名花之里】完全免搶票、3–4月有櫻花＋鬱金香花海＋夜間燈海，對長輩腳力最輕鬆！",
+        items: [
+          {
+            time: "路線 A（吉卜力公園慢旅線）",
+            nameZh: "【路線 A】吉卜力公園（預約 10:00 入場・專攻「吉卜力大倉庫＋魔女之谷」）→ 傍晚回名古屋站吃大餐",
+            nameJp: "ジブリパーク（愛・地球博記念公園内）",
+            address: "愛知県長久手市茨ケ廻間乙1533-1",
+            tel: "0570-089-154",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_APM_Catbus.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Linimo_train_advertising_Ghibli_Park_at_Yakusa_Station.jpg?width=1000",
+            imageCaption: "吉卜力公園（愛・地球博記念公園）・園內貓巴士接駁車與夢幻動畫場景",
+            shrineTag: "🎬 路線 A（需2個月前搶票）",
+            badges: ["🎫 3月票2027/1/10開賣・4月票2027/2/10開賣", "⚠️ 固定每週二休園", "🏛️ 只逛「大倉庫＋魔女之谷」避開爬坡龍貓森林"],
+            transport: "去程：名古屋站搭地鐵東山線至終點「藤丘站」，站內轉乘磁浮列車 Linimo 至「愛・地球博記念公園站」下車即達（約 45–50 分鐘）。回程：若逛累了可直接搭計程車回名古屋站（約 35 分鐘）。",
+            highlight: "3–4 月氣候不冷不熱最適合逛園區！考量同行有長輩，建議購買「吉卜力大倉庫＋魔女之谷」區域票券即可（大倉庫為室內有空調座椅，避開需要爬山坡的どんどこ森龍貓森林），逛到約 14:30 返回名古屋站吃燒肉或鰻魚飯休息，不要再排其他景點避免鐵腿。",
+            navNote: "嚴格採指定入場時段預約制（現場無售票），請務必設定鬧鐘於台灣時間 13:00 官網搶票"
+          },
+          {
+            time: "路線 B 上午（免搶票・賞櫻老街）",
+            nameZh: "【路線 B 上午】犬山城下町（名鐵電車 25 分鐘直達｜全平地懷舊老街＆春季賞櫻）",
+            nameJp: "犬山城下町（昭和横丁・本町通り）",
+            address: "愛知県犬山市犬山東古券",
+            tel: "0568-61-6000",
+            imageUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Castle_in_Inuyama.JPG",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Inuyama_castle.jpg?width=1000",
+            imageCaption: "犬山城與城下町・3–4月木曾川畔賞櫻與全平地懷舊老街",
+            shrineTag: "🌸 路線 B（免搶票・最輕鬆）",
+            badges: ["🌸 3月底4月初木曾川畔滿開櫻花", "🍡 現烤五平餅・醬油糰子・飛驒牛串", "⚠️ 長輩留在平地老街不用爬天守閣陡梯"],
+            transport: "從名鐵名古屋站搭犬山線特急／急行僅 25 分鐘至「犬山站」或「犬山口站」，步行即達平坦的本町通老街。",
+            highlight: "完全不用搶票、步調超悠閒！3 月底～4 月初可沿平緩的木曾川河畔賞櫻，老街內有現烤愛心仙貝、五平餅、全熟飛驒牛串與室內座位區「昭和橫丁」。提醒：犬山城天守閣內部為陡峭木梯，長輩在下方平地老街散步吃點心最安全。",
+            navNote: "中午可在犬山老街吃鄉土定食，或回名古屋站吃午餐並稍作午休"
+          },
+          {
+            time: "路線 B 下午～晚上（花海＋燈海）",
+            nameZh: "【路線 B 下午～晚上】名花之里（名古屋站直達巴士 30 分鐘｜春季鬱金香花海＆夜間燈海）",
+            nameJp: "なばなの里（チューリップまつり・イルミネーション）",
+            address: "三重県桑名市長島町駒江漆畑270",
+            tel: "0594-41-0787",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nabana_no_Sato_Chapel_Illumination.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Nabana-no-sato,_Nagoya,_Japan,_June_2025.jpg?width=1000",
+            imageCaption: "名花之里・春季鬱金香花海與光之隧道夜間燈海秀",
+            shrineTag: "🌷 路線 B 壓軸（花海＋燈海）",
+            badges: ["🌷 3–4月春季超壯觀鬱金香花海", "💡 日本最大級光之隧道夜間燈海", "🚌 名鐵巴士中心直達巴士30分鐘"],
+            transport: "下午從名古屋站旁的「名鐵巴士中心（3樓4號乘車處）」搭直達高速巴士僅 30 分鐘直達名花之里門口。",
+            highlight: "3–4 月造訪名花之里一次看雙重美景！白天先看滿園盛開的春季鬱金香花海與室內「秋海棠溫室花園」，園內還有免費天然溫泉足湯可泡腳；天黑點燈後漫步 200 公尺「光之隧道」，晚餐直接在園內和食餐廳吃炸豬排或烏龍麵定食再搭直達巴士回名古屋站。",
+            navNote: "入園門票內含 ¥1,000 園內折價券，可直接折抵晚餐或溫室花園門票"
+          }
+        ]
+      },
+      {
+        day: 5,
+        area: "返程日・彈性留白（名鐵直達機場）",
+        title: "彈性留白・自在返台（依實際班機時段調整）",
+        subtitle: "班機時間確定前保留彈性！午晚班機可漫步紅磚花園「則武之森」與 AEON Mall 吃熟食午餐採買伴手禮",
+        dayNotice: "✈️ 返程交通超輕鬆：從名鐵名古屋站搭「名鐵特急 μ-SKY」僅需 28 分鐘直達中部國際機場，建議於班機起飛前 2.5～3 小時抵達機場即可。",
+        items: [
+          {
+            time: "早班機建議",
+            nameZh: "飯店早餐後從容退房 → 名鐵特急 28 分鐘直達中部國際機場",
+            nameJp: "名鉄名古屋駅 → 中部国際空港（セントレア）",
+            address: "愛知県常滑市セントレア1-1",
+            tel: "0569-38-1195",
+            badges: ["🚄 全車對號座28分鐘直達航廈", "🛍️ 機場4樓藍天城還有蝦餅與美食街", "💖 滿載回憶平安返台"],
+            transport: "將行李寄放或直接推入名鐵名古屋站月台，搭全車指定席 μ-SKY 直達機場航廈。",
+            highlight: "中部國際機場 4 樓「藍天城（Sky Town）」本身就很好逛，出境前還能最後補買坂角總本舖蝦餅與吃熱食。",
+            navNote: "請確認航空公司位於第 1 航廈（T1）或第 2 航廈（T2，廉航多在 T2）"
+          },
+          {
+            time: "午／晚班機建議",
+            nameZh: "則武之森（紅磚花園＆AEON Mall）→ 雞三和親子丼／矢場頓熟食午餐＆採買伴手禮",
+            nameJp: "ノリタケの森 ＆ イオンモール Nagoya Noritake Garden",
+            address: "愛知県名古屋市西区則武新町3-1-36",
+            tel: "052-561-7290",
+            badges: ["🧱 百年陶瓷紅磚花園平緩散步", "🍗 雞三和名古屋交趾雞親子丼（可點全熟蛋）", "🛒 室內大型商場一次買齊伴手禮"],
+            transport: "退房後將行李寄放在名古屋站飯店，步行約 10–12 分鐘（或 3 人搭計程車 5 分鐘）即達則武之森。",
+            highlight: "明治時期紅磚建築與大草坪花園優美清幽，緊鄰全新室內購物中心 AEON Mall，午餐吃名古屋交趾雞親子丼或炸豬排，吹冷氣輕鬆採買伴手禮再回飯店拿行李去機場。",
+            navNote: "若點親子丼不想吃半熟滑蛋，可出示日文卡請店員將蛋煮至全熟"
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       3. 分頁二：五大名古屋＆飛驒熟食美食分類資料（100%全熟・零生魚片）
+       ============================================================ */
+    const foodCategories = [
+      {
+        id: "unagi",
+        icon: "🍱",
+        title: "1. 炭烤鰻魚飯三吃 (熱田蓬萊軒)",
+        restaurants: [
+          {
+            nameZh: "熱田蓬萊軒（本店 / 神宮店）",
+            nameJp: "あつた蓬莱軒 本店 / 神宮店",
+            address: "愛知県名古屋市熱田区神戸町503",
+            tel: "052-671-8686",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hitsumabushi.jpg?width=1000",
+            imageCaption: "熱田蓬萊軒・百年秘傳醬汁炭烤鰻魚飯三吃",
+            hours: "11:30–14:00、16:30–20:30（本店週三休／神宮店週二休）",
+            tags: ["創業逾150年鰻魚飯三吃發源店", "備長炭現烤全熟焦香", "加高湯變茶泡飯長輩超愛"],
+            desc: "名古屋最具代表性的百年老舖！嚴選肥美鰻魚以備長炭烤至外皮微酥、魚肉鬆軟，刷上百年秘傳醬汁，一桶三吃（原味、加蔥花海苔、淋熱柴魚高湯茶泡飯）層次豐富。",
+            tip: "不吃芥末的話，第二吃只要加海苔絲與蔥花就非常香甜；建議 11:00 前先到現場登記第一輪。"
+          }
+        ]
+      },
+      {
+        id: "hida",
+        icon: "🥩",
+        title: "2. A5飛驒牛＆五平餅 (高山・白川鄉)",
+        restaurants: [
+          {
+            nameZh: "飛驒高山「丸明 飛驒高山店」＆ 老街全熟飛驒牛烤肉串・五平餅",
+            nameJp: "飛騨牛料理 匠家 安川店 / 味の与平 / 丸明",
+            address: "岐阜県高山市天満町6-8",
+            tel: "0577-35-5858",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Quartier_Sanmachi_Takayama.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanmachi_Takayama_201706.jpg?width=1000",
+            imageCaption: "飛驒高山老街・全熟A5飛驒牛燒肉與鄉土朴葉味噌燒",
+            hours: "11:00–15:00（老街小吃約 09:30–16:30）",
+            tags: ["頂級A5飛驒牛燒肉・朴葉味噌燒", "現烤核桃味噌五平餅", "全程全熟・避開生牛肉握壽司"],
+            desc: "岐阜飛驒地區最自豪的頂級黑毛和牛「飛驒牛」，油花如雪花般細緻。在高山老街推薦品嚐全熟「飛驒牛燒肉定食」、「飛驒牛朴葉味噌燒」與現烤香甜五平餅。",
+            tip: "老街最知名的「飛驒牛握壽司」表面為炙燒半熟生牛肉，建議幫家人改點「現烤全熟飛驒牛串燒」或進餐廳吃燒肉。"
+          }
+        ]
+      },
+      {
+        id: "misokatsu",
+        icon: "🍗",
+        title: "3. 味噌炸豬排＆手羽先 (矢場頓・山將)",
+        restaurants: [
+          {
+            nameZh: "矢場頓 名古屋站名鐵店（味噌炸豬排）＆ 世界的小山將／風來坊（手羽先炸雞翅）",
+            nameJp: "矢場とん 名古屋駅名鉄店 ＆ 世界の山ちゃん",
+            address: "愛知県名古屋市中村区名駅1-2-1 名鉄百貨店メンズ館9F",
+            tel: "052-563-7373",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Miso_katsu_by_OiMax.jpg?width=1000",
+            backupImageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Miso_katsu_don_and_miso_soup_by_yosshi.jpg?width=1000",
+            imageCaption: "矢場頓・名古屋名物秘傳味噌厚切炸豬排",
+            hours: "11:00–22:00（全年無休）",
+            tags: ["酥脆多汁厚切全熟炸豬排", "可請店員味噌醬汁分開放", "鹹香酥脆手羽先炸雞翅"],
+            desc: "矢場頓使用甘甜豆味噌醬汁淋在現炸酥脆豬排上，搭配爽口高麗菜絲超下飯；晚上回飯店前還可外帶名古屋名物「手羽先（胡椒醬香炸雞翅）」回房間配茶。",
+            tip: "擔心赤味噌偏鹹的話，點餐時出示分頁二日文卡請店員「味噌醬分開放（味噌だれは別添えで）」即可自由沾取！"
+          }
+        ]
+      },
+      {
+        id: "udon",
+        icon: "🍲",
+        title: "4. 味噌燉煮烏龍麵＆親子丼 (山本屋・雞三和)",
+        restaurants: [
+          {
+            nameZh: "山本屋總本家（土鍋味噌烏龍麵）＆ 雞三和（名古屋交趾雞親子丼）",
+            nameJp: "山本屋総本家 ＆ 鶏三和 名古屋駅店",
+            address: "愛知県名古屋市中村区名駅1-1-4 JRセントラルタワーズ13F",
+            tel: "052-581-2501",
+            imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Miso_nikomi_udon_by_shibainu_in_Suginami.jpg?width=1000",
+            imageCaption: "山本屋總本家・土鍋現煮八丁味噌烏龍麵",
+            hours: "11:00–22:00（全年無休）",
+            tags: ["土鍋滾燙暖胃味噌烏龍麵", "彈牙名古屋交趾雞親子丼", "名古屋車站樓上免吹風"],
+            desc: "山本屋總本家以濃郁八丁味噌高湯在個人土鍋中燉煮烏龍麵與嫩雞肉；雞三和則主打日本三大地雞之一的「名古屋交趾雞（名古屋コーチン）」滑蛋親子丼與炸雞定食。",
+            tip: "山本屋烏龍麵傳統口感偏有嚼勁，長輩同行可請店員煮軟一點；吃親子丼不吃半熟蛋亦可請廚房煮至全熟。"
+          }
+        ]
+      },
+      {
+        id: "morning",
+        icon: "☕",
+        title: "5. 名古屋喫茶店早餐＆蝦餅伴手禮",
+        restaurants: [
+          {
+            nameZh: "客美多咖啡 Komeda's / 喫茶店コンパル ＆ 坂角總本舖「ゆかり」黃金蝦餅",
+            nameJp: "コメダ珈琲店・コンパル ＆ 坂角総本舗",
+            address: "愛知県名古屋市中村区名駅3-14-15",
+            tel: "052-586-2511",
+            hours: "07:00–21:00（早餐優惠時段通常至 11:00）",
+            tags: ["點咖啡送厚片吐司水煮蛋", "老舖現炸大蝦三明治", "名古屋第一伴手禮坂角蝦餅"],
+            desc: "早晨體驗名古屋獨有的喫茶店早餐文化，點飲料就送烤吐司與水煮蛋；伴手禮首推名古屋百年老舖「坂角總本舖」的炭烤鮮蝦仙貝（ゆかり），每片使用 7 隻鮮蝦烘焙，香脆不油膩，長輩親友收到都超喜歡。",
+            tip: "坂角總本舖在名古屋站高島屋百貨 B1 與中部國際機場免稅店皆設有專櫃，回國前再買免提重物！"
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       5. 12 項 3人春季名古屋＆合掌村打包清單資料
+       ============================================================ */
+    const checklistItems = [
+      { id: "n1", text: "護照正本（效期 6 個月以上）、Visit Japan Web 入境 QR Code 與電子機票", tag: "證件" },
+      { id: "n2", text: "KKday 飛驒高山＆白川鄉合掌村專車一日遊電子憑證（手機截圖＋紙本備份）", tag: "票券" },
+      { id: "n3", text: "名古屋車站飯店連住 4 晚訂房確認單（備註 1 間三人房 或 1 雙床＋1 單人房）", tag: "住宿" },
+      { id: "n4", text: "【若 Day 4 選路線 A】吉卜力公園預約制 QR Code 門票（3月票1/10開賣・4月票2/10開賣）", tag: "路線A必備" },
+      { id: "n5", text: "洋蔥式春季穿搭＋防風保暖外套（3–4月市區約 12–20°C、高山與合掌村早晚約 3–12°C）", tag: "衣物" },
+      { id: "n6", text: "好穿防滑平底運動鞋（名古屋城、熱田神宮碎石參道與吉卜力/老街散步必備）", tag: "衣物" },
+      { id: "n7", text: "輕巧保溫瓶＋防曬遮陽帽／太陽眼鏡（3–4月白天陽光充足，隨時幫長輩補充溫水）", tag: "長輩必備" },
+      { id: "n8", text: "長輩個人常備藥、慢性病處方藥與暈車藥（Day 3 搭專車往返山區備用）", tag: "醫藥" },
+      { id: "n9", text: "日幣現金（白川鄉展望台接駁小巴 ¥200、大須與高山老街小吃使用）", tag: "金錢" },
+      { id: "n10", text: "實體海外回饋信用卡＆交通 IC 卡（Suica / ICOCA / manaca，搭地鐵、名鐵與 Linimo 超方便）", tag: "金錢" },
+      { id: "n11", text: "日本 5 日高速 eSIM / SIM 卡＆行動電源（隨時開啟本網頁指指卡與拍照不斷電）", tag: "3C" },
+      { id: "n12", text: "摺疊晴雨傘＆輕便購物袋（裝坂角總本舖蝦餅與大須商店街伴手禮）", tag: "生活" }
+    ];
+
+    /* ============================================================
+       6. 四大實用攻略資料
+       ============================================================ */
+    const practicalGuidesData = [
+      {
+        icon: "🚌",
+        title: "① KKday 合掌村專車一日遊挑選＆白川鄉展望台接駁小巴攻略",
+        badge: "Day 3 必讀",
+        points: [
+          "【選擇名古屋站太閤通口集合】：住名古屋站周邊飯店走路 3–5 分鐘即達集合點，不用一早趕地鐵轉車。",
+          "【挑選「高山老街＋白川鄉合掌村」雙點經典團】：建議避開一天硬塞 3–4 個景點的趕路行程，雙點路線讓長輩在高山老街吃午餐、合掌村喝下午茶都有充裕時間。",
+          "【上展望台務必搭接駁小巴】：白川鄉平地聚落非常平緩，但通往「城山天守閣展望台」的步道為斜坡；直接在村內「和田家」旁搭乘單程 ¥200 的「展望台接駁小巴」（約 5 分鐘直達山頂），輕鬆俯瞰三間小屋全景。"
+        ]
+      },
+      {
+        icon: "🎬",
+        title: "② Day 4「路線 A 吉卜力公園」vs.「路線 B 犬山×名花之里」比較指南",
+        badge: "Day 4 決策必讀",
+        points: [
+          "【路線 A｜吉卜力公園（適合宮崎駿粉絲・需搶票）】：固定每週二休園，門票於入場日 2 個月前的每月 10 日台灣時間 13:00 官網開賣（2027年3月票於 1/10 開賣、4月票於 2/10 開賣）。建議買「吉卜力大倉庫＋魔女之谷」即可，避開需爬坡的龍貓森林，逛完直接回名古屋站吃大餐休息。",
+          "【路線 B｜犬山城下町＋名花之里（免搶票・長輩體力最輕鬆）】：完全免預約搶票！3–4 月犬山城下町與木曾川畔可賞櫻，下午搭直達巴士去名花之里一次看「春季鬱金香花海＋室內秋海棠溫室＋夜間光之隧道燈海」，園內還有免費溫泉足湯。"
+        ]
+      },
+      {
+        icon: "🚕",
+        title: "③ 3人同行不開車最佳交通攻略（名鐵特急＋地鐵＋3人分攤計程車）",
+        badge: "省力省錢",
+        points: [
+          "【機場 ↔ 名古屋站搭名鐵特急 μ-SKY】：全車對號座、設有大型行李放置架，僅需 28 分鐘直達名鐵名古屋站，長輩坐著休息就進市區。",
+          "【3人搭市區計程車超划算】：名古屋市區景點距離都很近（名古屋站 → 大須商店街／名古屋城約 10 分鐘、名古屋城 → 熱田神宮約 20 分鐘），一趟車資約 ¥1,200～¥1,800，3 個人平分一人只要台幣一百多元，免上下地鐵樓梯、點對點門口上下車最輕鬆。",
+          "【善用交通 IC 卡】：台灣常用的西瓜卡（Suica）或 ICOCA 在名古屋地鐵、名鐵電車、Linimo 磁浮列車與名花之里直達巴士皆可直接使用，免每次排隊買票。"
+        ]
+      },
+      {
+        icon: "🌸",
+        title: "④ 3–4 月春季賞花時機、溫差穿搭與赤味噌口味微調秘訣",
+        badge: "春季與飲食",
+        points: [
+          "【3–4 月春季洋蔥式穿搭】：名古屋市區白天約 12～20°C 溫暖舒適，但早晚及岐阜高山、白川鄉合掌村仍偏涼（約 3～12°C），建議採「薄長袖＋針織/刷毛背心＋防風外套」好穿脫洋蔥式穿搭。",
+          "【連住 4 晚選「JR名古屋站」周邊】：推薦挑選靠近「太閤通口（新幹線口）」或「櫻通口」步行 5 分鐘內的飯店，無須天天打包換飯店。",
+          "【赤味噌口味調整技巧】：名古屋傳統八丁味噌風味濃厚偏鹹，吃味噌炸豬排時可出示分頁二日文卡請店員「味噌醬分開放（味噌だれは別添えで）」，就能自由調整濃淡。"
+        ]
+      }
+    ];
+
+    /* ============================================================
+       7. 狀態管理、內聯 SVG 備援圖與安全 localStorage
+       ============================================================ */
+    const STORAGE_KEY_FONT = "japan_nagoya_2027_3p_font";
+    const STORAGE_KEY_CHECKLIST = "japan_nagoya_2027_3p_checklist";
+
+    let currentDayFilter = "all";
+    let currentFoodFilter = "all";
+    let currentNavData = { address: "", tel: "", name: "" };
+    let toastTimer = null;
+
+    // 內聯名古屋靛藍 (#EBF1F6 / #2B5B84) SVG 風景插畫備援，保證任何網路環境都不破圖
+    function getFallbackSvgDataUri(titleText) {
+      const safeLabel = String(titleText || "名古屋＆白川鄉合掌村慢旅")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="562" viewBox="0 0 1000 562">
+        <rect width="1000" height="562" fill="#EBF1F6"/>
+        <circle cx="770" cy="130" r="42" fill="#B84A39" opacity="0.22"/>
+        <polygon points="500,140 660,340 340,340" fill="#2B5B84"/>
+        <polygon points="500,140 545,196 455,196" fill="#FFFFFF"/>
+        <rect x="370" y="340" width="260" height="75" fill="#2B5B84" opacity="0.85"/>
+        <rect x="240" y="415" width="520" height="6" rx="3" fill="#2B5B84" opacity="0.35"/>
+        <text x="500" y="472" font-family="sans-serif" font-size="25" font-weight="bold" fill="#2B5B84" text-anchor="middle">${safeLabel}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 忽略受限環境儲存錯誤
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    /* ============================================================
+       8. 字體切換（標準字 / 大字體 A+）
+       ============================================================ */
+    function setFontSize(mode) {
+      const htmlEl = document.documentElement;
+      const btnNormal = document.getElementById("btnFontNormal");
+      const btnLarge = document.getElementById("btnFontLarge");
+
+      if (mode === "large") {
+        htmlEl.classList.add("large-font");
+        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-nagoya-blue text-white";
+        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
+      } else {
+        htmlEl.classList.remove("large-font");
+        btnNormal.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors bg-nagoya-blue text-white";
+        btnLarge.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors text-ink-sub hover:text-ink-main hover:bg-white";
+      }
+      safeSetStorage(STORAGE_KEY_FONT, mode);
+    }
+
+    /* ============================================================
+       9. 主分頁切換
+       ============================================================ */
+    function switchMainTab(tabName) {
+      const tabs = ["itinerary", "food", "prep"];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-nagoya-blue text-white";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 rounded-2xl text-xs sm:text-base font-bold transition-colors bg-nagoya-tint text-ink-main hover:bg-mist-border/60";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       10. 共用實景照片卡片產生器（16:9 圓角裁切＋點擊放大燈箱＋雙重防破圖備援）
+       ============================================================ */
+    function handleImgFallback(imgEl, backupUrl, fallbackUri) {
+      if (backupUrl && !imgEl.dataset.triedBackup) {
+        imgEl.dataset.triedBackup = "true";
+        imgEl.src = backupUrl;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = fallbackUri;
+      }
+    }
+
+    function buildPhotoCardHtml(obj) {
+      if (!obj.imageUrl) return "";
+      const fallbackUri = getFallbackSvgDataUri(obj.imageCaption || obj.nameZh);
+      const backupUrl = obj.backupImageUrl || "";
+      return `
+        <div class="mb-4">
+          <button type="button"
+            onclick="openPhotoModal('${escapeAttr(obj.imageUrl)}', '${escapeAttr(backupUrl)}', '${escapeAttr(fallbackUri)}', '${escapeAttr(obj.nameZh)}', '${escapeAttr(obj.nameJp || '')}', '${escapeAttr(obj.imageCaption || '')}', '${escapeAttr(obj.address || '')}', '${escapeAttr(obj.tel || '')}', '${escapeAttr(obj.navNote || '')}')"
+            class="group relative w-full aspect-video rounded-2xl overflow-hidden border border-mist-border bg-nagoya-tint block text-left focus:outline-none focus:ring-2 focus:ring-nagoya-blue">
+            <img
+              src="${escapeAttr(obj.imageUrl)}"
+              alt="${escapeAttr(obj.imageCaption || obj.nameZh)}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              onerror="handleImgFallback(this, '${escapeAttr(backupUrl)}', '${escapeAttr(fallbackUri)}')"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+            <span class="absolute bottom-3 right-3 bg-ink-main/85 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <span>🔍</span>
+              <span>點擊看大圖</span>
+            </span>
+          </button>
+          ${obj.imageCaption ? `<p class="text-xs text-ink-sub mt-1.5 px-1 font-medium">${obj.imageCaption}</p>` : ""}
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       11. 渲染每日行程
+       ============================================================ */
+    function filterDay(dayVal) {
+      currentDayFilter = dayVal;
+      document.querySelectorAll(".day-filter-btn").forEach((btn) => {
+        const isActive = String(btn.dataset.day) === String(dayVal);
+        btn.className = isActive
+          ? "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-nagoya-blue text-white"
+          : "day-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint";
+      });
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById("itineraryContainer");
+      const filtered = currentDayFilter === "all"
+        ? itineraryData
+        : itineraryData.filter((d) => String(d.day) === String(currentDayFilter));
+
+      container.innerHTML = filtered.map((dayObj) => {
+        const itemsHtml = dayObj.items.map((item) => {
+          const shrineTagHtml = item.shrineTag
+            ? `<span class="inline-block bg-torii-tint text-torii-accent border border-torii-accent/20 font-black text-xs px-2.5 py-1 rounded-full">${item.shrineTag}</span>`
+            : "";
+
+          const badgesHtml = item.badges.map((b) =>
+            `<span class="inline-flex items-center bg-nagoya-tint text-ink-main border border-mist-border px-2.5 py-1 rounded-xl text-xs font-bold">${b}</span>`
+          ).join("");
+
+          const photoHtml = buildPhotoCardHtml(item);
+
+          return `
+            <article class="bg-white rounded-3xl border border-mist-border p-5 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3.5">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block bg-nagoya-tint text-nagoya-blue border border-mist-border font-bold text-xs px-3 py-1 rounded-full">${item.time}</span>
+                    ${shrineTagHtml}
+                  </div>
+                  <h4 class="text-lg sm:text-xl font-black text-ink-main leading-snug">${item.nameZh}</h4>
+                  <p class="font-jp text-xs sm:text-sm font-bold text-ink-sub">${item.nameJp}</p>
+                </div>
+                <button type="button"
+                  onclick="openNavModal('${escapeAttr(item.nameZh)}', '${escapeAttr(item.nameJp)}', '${escapeAttr(item.address)}', '${escapeAttr(item.tel)}', '${escapeAttr(item.navNote)}')"
+                  class="flex-shrink-0 bg-torii-accent hover:bg-torii-hover text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+                  <span>🚕</span>
+                  <span>給司機看 / 地圖卡</span>
+                </button>
+              </div>
+
+              ${photoHtml}
+
+              <div class="flex flex-wrap gap-1.5 mb-3.5">${badgesHtml}</div>
+
+              <div class="space-y-2 text-sm text-ink-main leading-relaxed bg-mist-bg rounded-2xl p-4 border border-mist-border">
+                <p><span class="font-black text-ink-main">🧭 交通與動線：</span><span class="text-ink-sub">${item.transport}</span></p>
+                <p><span class="font-black text-alertBox-text">✨ 長輩＆重點亮點：</span>${item.highlight}</p>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-4">
+            <div class="bg-white border border-mist-border border-l-4 border-l-nagoya-blue rounded-3xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="inline-block bg-nagoya-blue text-white px-3 py-1 rounded-full text-xs font-black tracking-wide">
+                  DAY ${dayObj.day}
+                </span>
+                <span class="inline-block bg-nagoya-tint text-nagoya-blue border border-mist-border px-3 py-1 rounded-full text-xs font-bold">
+                  🏨 ${dayObj.area}
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black leading-snug text-ink-main">${dayObj.title}</h3>
+              <p class="text-ink-sub text-sm mt-1.5 font-medium">${dayObj.subtitle}</p>
+              ${dayObj.dayNotice ? `
+                <div class="mt-3.5 bg-alertBox-bg border border-alertBox-border text-alertBox-text rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold leading-relaxed">
+                  ${dayObj.dayNotice}
+                </div>
+              ` : ""}
+            </div>
+            <div class="space-y-4">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       12. 渲染分頁二：五大名古屋＆飛驒熟食美食分類＆日文求助卡
+       ============================================================ */
+    function filterFood(catId) {
+      currentFoodFilter = catId;
+      document.querySelectorAll(".food-filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.food === catId;
+        btn.className = isActive
+          ? "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-nagoya-blue text-white"
+          : "food-filter-btn flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors bg-white text-ink-main border border-mist-border hover:bg-nagoya-tint";
+      });
+      renderFoodSection();
+    }
+
+    function renderFoodSection() {
+      const container = document.getElementById("mustEatContainer");
+      const filtered = currentFoodFilter === "all"
+        ? foodCategories
+        : foodCategories.filter((c) => c.id === currentFoodFilter);
+
+      container.innerHTML = filtered.map((cat) => {
+        const cardsHtml = cat.restaurants.map((r) => {
+          const tagsHtml = r.tags.map((t) =>
+            `<span class="bg-nagoya-tint text-ink-main border border-mist-border text-xs font-bold px-2.5 py-0.5 rounded-lg">${t}</span>`
+          ).join("");
+
+          const photoHtml = buildPhotoCardHtml({
+            imageUrl: r.imageUrl,
+            backupImageUrl: r.backupImageUrl,
+            imageCaption: r.imageCaption,
+            nameZh: r.nameZh,
+            nameJp: r.nameJp,
+            address: r.address,
+            tel: r.tel,
+            navNote: "營業時間：" + r.hours
+          });
+
+          return `
+            <div class="bg-white rounded-3xl border border-mist-border p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="bg-mist-bg text-ink-main border border-mist-border text-xs font-bold px-2.5 py-1 rounded-xl">🕒 ${r.hours}</span>
+                </div>
+                <div>
+                  <h5 class="text-lg font-black text-ink-main">${r.nameZh}</h5>
+                  <p class="font-jp text-xs sm:text-sm font-bold text-ink-sub mt-0.5">${r.nameJp}</p>
+                </div>
+                ${photoHtml}
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <p class="text-sm text-ink-sub leading-relaxed">${r.desc}</p>
+                <div class="bg-alertBox-bg border border-alertBox-border rounded-2xl p-3 text-xs sm:text-sm text-alertBox-text leading-relaxed">
+                  <span class="font-black">💡 點餐與貼心提醒：</span>${r.tip}
+                </div>
+              </div>
+
+              <button type="button"
+                onclick="openNavModal('${escapeAttr(r.nameZh)}', '${escapeAttr(r.nameJp)}', '${escapeAttr(r.address)}', '${escapeAttr(r.tel)}', '${escapeAttr('營業時間：' + r.hours)}')"
+                class="w-full bg-torii-accent hover:bg-torii-hover text-white font-bold py-3 px-4 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+                <span>🚕</span> 給司機看 / 地圖卡
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-3">
+            <h4 class="text-lg sm:text-xl font-black text-ink-main flex items-center gap-2 pl-1">
+              <span>${cat.icon}</span>
+              <span>${cat.title}</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderOrderingCards() {
+      const grid = document.getElementById("orderingCardsGrid");
+      grid.innerHTML = orderingCardsData.map((card, idx) => `
+        <button type="button" onclick="openOrderModal(${idx})"
+          class="text-left bg-mist-bg hover:bg-white border border-mist-border hover:border-nagoya-blue rounded-2xl p-4 transition-colors flex flex-col justify-between gap-2.5 active:scale-95">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <span class="text-2xl">${card.emoji}</span>
+            <span class="text-xs font-bold bg-white text-nagoya-blue border border-mist-border px-2.5 py-1 rounded-full">點擊放大 ↗</span>
+          </div>
+          <div>
+            <p class="font-black text-ink-main text-base leading-snug">${card.zh}</p>
+            <p class="font-jp text-sm font-bold text-ink-sub mt-1.5 leading-snug">${card.jp}</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    /* ============================================================
+       13. 分頁三：12項互動打包清單＆四大折疊攻略
+       ============================================================ */
+    function loadChecklistState() {
+      const saved = safeGetStorage(STORAGE_KEY_CHECKLIST);
+      if (!saved) return {};
+      try {
+        return JSON.parse(saved) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function renderChecklist() {
+      const state = loadChecklistState();
+      const grid = document.getElementById("checklistGrid");
+      let checkedCount = 0;
+
+      grid.innerHTML = checklistItems.map((item) => {
+        const isChecked = Boolean(state[item.id]);
+        if (isChecked) checkedCount++;
+        const isHighlightTag = item.tag === "路線A必備" || item.tag === "長輩必備";
+
+        return `
+          <label class="flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-colors select-none ${
+            isChecked
+              ? "bg-nagoya-tint border-mist-border text-ink-sub"
+              : "bg-white border-mist-border hover:bg-mist-bg text-ink-main"
+          }">
+            <input type="checkbox" ${isChecked ? "checked" : ""}
+              onchange="toggleChecklistItem('${item.id}', this.checked)"
+              class="mt-1 w-5 h-5 accent-[#2B5B84] rounded flex-shrink-0 cursor-pointer">
+            <div class="space-y-1">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-lg ${
+                isChecked
+                  ? "bg-nagoya-blue text-white"
+                  : isHighlightTag
+                    ? "bg-torii-tint text-torii-accent border border-torii-accent/20"
+                    : "bg-nagoya-tint text-nagoya-blue border border-mist-border"
+              }">${item.tag}</span>
+              <p class="text-sm font-bold leading-snug ${isChecked ? "line-through opacity-75" : ""}">${item.text}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const total = checklistItems.length;
+      const pct = Math.round((checkedCount / total) * 100);
+      document.getElementById("checklistProgressText").textContent = `${checkedCount} / ${total} 項 (${pct}%)`;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const state = loadChecklistState();
+      state[id] = checked;
+      safeSetStorage(STORAGE_KEY_CHECKLIST, JSON.stringify(state));
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      safeSetStorage(STORAGE_KEY_CHECKLIST, JSON.stringify({}));
+      renderChecklist();
+      showToast("已重設所有行前清單勾選紀錄");
+    }
+
+    function renderGuidesAccordion() {
+      const container = document.getElementById("guidesAccordion");
+      container.innerHTML = practicalGuidesData.map((g, idx) => {
+        const openByDefault = idx === 0;
+        const listHtml = g.points.map((pt) => `<li class="leading-relaxed">${pt}</li>`).join("");
+        return `
+          <div class="bg-white border border-mist-border rounded-3xl overflow-hidden shadow-sm">
+            <button type="button" onclick="toggleGuideItem(${idx})" id="guide-btn-${idx}" aria-expanded="${openByDefault}"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-mist-bg transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-2xl flex-shrink-0">${g.icon}</span>
+                <div class="min-w-0">
+                  <span class="inline-block text-[11px] font-black bg-nagoya-tint text-nagoya-blue border border-mist-border px-2 py-0.5 rounded-md mb-0.5">${g.badge}</span>
+                  <h4 class="font-black text-ink-main text-base sm:text-lg leading-snug">${g.title}</h4>
+                </div>
+              </div>
+              <span id="guide-arrow-${idx}" class="text-ink-sub font-bold text-xs sm:text-sm flex-shrink-0">${openByDefault ? "▲ 收合" : "▼ 展開"}</span>
+            </button>
+            <div id="guide-body-${idx}" class="${openByDefault ? "" : "hidden"} px-5 pb-5 pt-1 border-t border-mist-border bg-mist-bg">
+              <ul class="list-disc pl-5 space-y-2 text-sm text-ink-main pt-2">
+                ${listHtml}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleGuideItem(idx) {
+      const body = document.getElementById(`guide-body-${idx}`);
+      const arrow = document.getElementById(`guide-arrow-${idx}`);
+      const btn = document.getElementById(`guide-btn-${idx}`);
+      const isHidden = body.classList.contains("hidden");
+      if (isHidden) {
+        body.classList.remove("hidden");
+        arrow.textContent = "▲ 收合";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        body.classList.add("hidden");
+        arrow.textContent = "▼ 展開";
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    /* ============================================================
+       14. 彈窗控制：實景大圖燈箱 Modal ＆ 計程車／地圖卡 ＆ 日文求助卡
+       ============================================================ */
+    function openPhotoModal(imgUrl, backupUrl, fallbackUri, zhName, jpName, caption, address, tel, navNote) {
+      const imgEl = document.getElementById("photoModalImg");
+      delete imgEl.dataset.triedBackup;
+      imgEl.referrerPolicy = "no-referrer";
+      imgEl.onerror = function () {
+        handleImgFallback(this, backupUrl, fallbackUri);
+      };
+      imgEl.src = imgUrl;
+      imgEl.alt = caption || zhName;
+
+      document.getElementById("photoModalTitle").textContent = zhName;
+      document.getElementById("photoModalJp").textContent = jpName;
+      document.getElementById("photoModalCaption").textContent = caption || zhName;
+
+      const navBtn = document.getElementById("photoModalNavBtn");
+      navBtn.onclick = function () {
+        closeModal("photoModal");
+        openNavModal(zhName, jpName, address, tel, navNote);
+      };
+
+      const modal = document.getElementById("photoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openNavModal(zhName, jpName, jpAddress, tel, note) {
+      currentNavData = { address: jpAddress, tel: tel, name: jpName };
+      document.getElementById("navZhName").textContent = zhName;
+      document.getElementById("navJpName").textContent = jpName;
+      document.getElementById("navJpAddress").textContent = jpAddress;
+
+      const telWrap = document.getElementById("navTelWrap");
+      if (tel) {
+        document.getElementById("navTel").textContent = tel;
+        telWrap.classList.remove("hidden");
+      } else {
+        telWrap.classList.add("hidden");
+      }
+
+      const mapsQuery = encodeURIComponent(`${jpName} ${jpAddress}`.trim());
+      document.getElementById("navGoogleMapsLink").href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+      const noteWrap = document.getElementById("navNoteWrap");
+      if (note) {
+        document.getElementById("navNote").textContent = note;
+        noteWrap.classList.remove("hidden");
+      } else {
+        noteWrap.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("navModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openOrderModal(idx) {
+      const card = orderingCardsData[idx];
+      if (!card) return;
+      document.getElementById("orderEmoji").textContent = card.emoji;
+      document.getElementById("orderJpText").textContent = card.jp;
+      document.getElementById("orderRomaji").textContent = card.romaji;
+      document.getElementById("orderZhText").textContent = card.zh;
+      document.getElementById("orderSubText").textContent = card.sub;
+
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    // 相容 iFrame 與手機瀏覽器的剪貼簿複製函式（使用 execCommand）
+    function copyJpAddress() {
+      const text = currentNavData.address;
+      if (!text) return;
+
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.top = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        if (ok) {
+          showToast(`已複製日文地址：${text}`);
+        } else {
+          showToast("請長按上方日文地址手動複製");
+        }
+      } catch (e) {
+        showToast("請長按上方日文地址手動複製");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2600);
+    }
+
+    // 支援 ESC 鍵關閉所有彈窗
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("photoModal");
+        closeModal("navModal");
+        closeModal("orderModal");
+      }
+    });
+
+    /* ============================================================
+       15. 頁面初始化
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedFont = safeGetStorage(STORAGE_KEY_FONT);
+      if (savedFont === "large") {
+        setFontSize("large");
+      }
+      renderBudget();
+      renderItinerary();
+      renderFoodSection();
+      renderOrderingCards();
+      renderChecklist();
+      renderGuidesAccordion();
+    });
+  </script>
+</body>
+</html>
